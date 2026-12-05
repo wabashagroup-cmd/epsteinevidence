@@ -1,2 +1,2 @@
 [build]
-  publish = "site_v27"
+  publish = "."

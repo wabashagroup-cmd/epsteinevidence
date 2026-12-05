@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Epstein Evidence">
 <meta name="theme-color" content="#0F2942">
-<link rel="manifest" href="../manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
-<title>US Congress — Oversight &amp; Enforcement Hub — Version 3.0</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<title>Epstein Evidence, Oversight and Enforcement — Version 3.0</title>
 <style>
 
 :root {
@@ -271,10 +271,268 @@ footer.site-footer {
   .wm-layer { opacity: 0.07; }
 }
 
-.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
-.track-card { border-left: 4px solid var(--green); margin-bottom: 0; }
-.track-card h3 { font-size: 0.98rem; color: var(--navy); margin-bottom: 0.35rem; }
-.track-card p { font-size: 0.84rem; color: var(--slate); }
+
+/* Quote + Live Counter Side-by-Side Hero Band */
+.quote-counter-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.85rem;
+  align-items: stretch;
+}
+.quote-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--navy);
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(15, 41, 66, 0.05);
+}
+.quote-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  margin-bottom: 0.45rem;
+}
+.quote-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 0.65rem;
+}
+.quote-attr {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.counter-card {
+  background: linear-gradient(145deg, #0F2942 0%, #1E3A5F 100%);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(15, 41, 66, 0.14);
+  border: 1px solid #1E3A5F;
+}
+.counter-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #93C5FD;
+  margin-bottom: 0.65rem;
+}
+.counter-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+.c-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  border-radius: 8px;
+  padding: 0.65rem 0.4rem;
+  text-align: center;
+}
+.c-num {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+.c-unit {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #BFDBFE;
+  font-weight: 700;
+}
+.counter-sub {
+  font-size: 0.75rem;
+  color: #DBEAFE;
+  line-height: 1.4;
+}
+
+/* 5 Primary Landing Page Buttons Grid */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+.portal-btn-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+  padding: 1.2rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+}
+.portal-btn-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 41, 66, 0.10);
+  border-color: var(--blue);
+}
+.portal-btn-card.red-top { border-top-color: var(--crimson); }
+.portal-btn-card.amber-top { border-top-color: var(--amber); }
+.portal-btn-card.green-top { border-top-color: var(--green); }
+.portal-btn-card.navy-top { border-top-color: var(--navy); }
+.p-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.p-desc {
+  font-size: 0.8rem;
+  color: var(--slate);
+  line-height: 1.45;
+  flex: 1;
+}
+.p-cta {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.portal-btn-card.red-top .p-cta { color: var(--crimson); }
+
+/* Interactive 5-Metric Accountability Chart */
+.chart-section {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 12px rgba(15, 41, 66, 0.05);
+  margin-bottom: 1.75rem;
+}
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.chart-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.metric-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.m-row {
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: #F8FAFC;
+}
+.m-row:hover { border-color: #93C5FD; background: #FFFFFF; }
+.m-row.active { border-color: var(--blue); background: #EFF6FF; box-shadow: 0 2px 8px rgba(29, 78, 216, 0.08); }
+.m-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.m-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.m-val {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--crimson);
+}
+.m-val.green { color: var(--green); }
+.m-track {
+  height: 14px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.m-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+.detail-drawer {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  background: #0F2942;
+  color: #F8FAFC;
+  border-radius: 10px;
+  border-left: 5px solid #3B82F6;
+}
+.detail-drawer h3 {
+  font-size: 0.98rem;
+  margin-bottom: 0.4rem;
+  color: #FFFFFF;
+}
+.detail-drawer p {
+  font-size: 0.84rem;
+  color: #E2E8F0;
+  margin-bottom: 0.65rem;
+  line-height: 1.5;
+}
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.detail-links a {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #93C5FD;
+  border-bottom: 1px dotted #93C5FD;
+}
+.detail-links a:hover { color: #FFFFFF; }
+
+/* Quick Install Hint for iOS */
+.ios-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--navy);
+}
+
+@media (max-width: 820px) {
+  .quote-counter-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -294,70 +552,143 @@ footer.site-footer {
 </div>
 <nav class="top-nav" aria-label="Main Navigation">
   <div class="top-nav-inner">
-    <a class="brand" href="../index.html">EPSTEIN EVIDENCE • V3.0</a>
-    <a class="nav-link" href="../index.html">Home</a>
-    <a class="nav-link" href="../people-institutions/index.html">People & Institutions</a>
-    <a class="nav-link" href="../top-10-missing/index.html">Top 10 Missing</a>
-    <a class="nav-link" href="../top-5-destroyed/index.html">Top 5 Destroyed</a>
-    <a class="nav-link active" href="../us-congress/index.html">US Congress</a>
-    <a class="nav-link" href="../phang-v-blanche/index.html">Phang v Blanche</a>
+    <a class="brand" href="index.html">EPSTEIN EVIDENCE • V3.0</a>
+    <a class="nav-link active" href="index.html">Home</a>
+    <a class="nav-link" href="people-institutions/index.html">People & Institutions</a>
+    <a class="nav-link" href="top-10-missing/index.html">Top 10 Missing</a>
+    <a class="nav-link" href="top-5-destroyed/index.html">Top 5 Destroyed</a>
+    <a class="nav-link" href="us-congress/index.html">US Congress</a>
+    <a class="nav-link" href="phang-v-blanche/index.html">Phang v Blanche</a>
   </div>
 </nav>
+
 <header class="hero">
   <div class="wrap">
-    <h1>US Congress: Oversight &amp; Enforcement</h1>
-    <p class="lead">Bipartisan statutory action under EFTA I (Pub. L. 119-38) and EFTA II (H.R. 185), Four-Track Article I enforcement, and countermeasures to Executive Order 14438.</p>
+    <h1>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT</h1>
+    <p class="lead">Plain-English public-records verification portal tracking withheld Epstein evidence, destroyed holdings, congressional enforcement under EFTA II (H.R. 185), and federal court proceedings in <em>Phang v. Blanche</em>.</p>
   </div>
 </header>
+
 <main class="wrap">
-  <div class="card" style="border-left:4px solid var(--blue);">
-    <span class="badge badge-green">Passed House 419&ndash;4 (Dec. 1, 2026) &bull; Passed Senate Unanimous Consent (Dec. 2, 2026)</span>
-    <h2 style="font-size:1.12rem; color:var(--navy); margin:0.45rem 0;">Epstein Files Transparency Act II (H.R. 185)</h2>
-    <p style="font-size:0.86rem; color:var(--slate); margin-bottom:0.75rem;">Following the 218th House discharge signature, Congress passed EFTA II overwhelmingly to close every DOJ withholding loophole:</p>
-    <ul style="padding-left:1.2rem; font-size:0.85rem; color:var(--slate); display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.9rem;">
-      <li><strong>7-Day Unredacted Member Access (Sec. 4(e)):</strong> Any Member of Congress may demand full unredacted access within 7 calendar days, backed by expedited federal mandamus relief after a 30-day cure window.</li>
-      <li><strong>Abrogation of Common-Law &amp; Law-Enforcement Privileges (Sec. 2(b)(2)):</strong> Bars DOJ from invoking deliberative-process, attorney-client, work-product, or law-enforcement privileges to withhold EFTA records.</li>
-      <li><strong>Per-Redaction Written Justification (Sec. 2(c)(2)):</strong> Replaces bulk summaries with mandatory item-by-item written justifications for each redaction.</li>
-      <li><strong>State AG &amp; Survivor Standing + Touhy Bar (Sec. 4(a)&ndash;(d)):</strong> Grants State Attorneys General, prosecutors, and survivors direct federal standing and unredacted FD-302 access.</li>
-      <li><strong>Explicit Criminal Obstruction Triggers (Sec. 4(f)):</strong> Applies 18 U.S.C. &sect;&sect; 1001, 1505, 1519, and 2071 directly to DOJ and FBI leadership for concealing, destroying, or falsely certifying EFTA compliance.</li>
-    </ul>
-    <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-      <a class="btn btn-primary" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener noreferrer">EFTA I Statute (Pub. L. 119-38) &nearr;</a>
-      <a class="btn btn-navy" href="https://docs.google.com/document/d/1lRQgfe6DcdoxD7ax6unDqr-OEw21Ict1b22XqQUmmTQ/edit" target="_blank" rel="noopener noreferrer">Congressional Enforcement Memo &nearr;</a>
-      <a class="btn btn-outline" href="https://docs.google.com/document/d/1XjOnYZVAofgPU01NUfpX-UXFsSTN2CyAlMErjxspUqg/edit" target="_blank" rel="noopener noreferrer">Subpoena Duces Tecum Protocol &nearr;</a>
+  <!-- Trump Quote (Left) + Live EFTA II Counter (Right) -->
+  <section class="quote-counter-grid" aria-label="Public Record Statement and EFTA II Elapsed Counter">
+    <div class="quote-card">
+      <div class="quote-label">Public Record Context &bull; December 2026</div>
+      <div class="quote-text">&ldquo;We have nothing to hide&mdash;release the files, full transparency for the American people.&rdquo;</div>
+      <div class="quote-attr">Public transparency benchmark contrasted against DOJ&rsquo;s EFTA compliance record (~3.5M of &gt;6M responsive pages released; 67,784 HTTP 404 portal removals; House passed EFTA II 419&ndash;4 on Dec. 1, 2026; Senate passed by unanimous consent Dec. 2, 2026).</div>
     </div>
-  </div>
 
-  <h2 class="section-heading">Four-Track Article I Enforcement Blueprint</h2>
-  <div class="two-col">
-    <div class="card track-card">
-      <h3>Track 1: Sergeant-at-Arms SCIF Subpoenas</h3>
-      <p>Direct Legislative Branch subpoenas served by Senate and House Sergeants at Arms (2 U.S.C. &sect;&sect; 6597, 5604) compelling physical delivery of duplicate drives, 1D1&ndash;1D6 4-CD copies, Series 1E manifests, and SHA-256 hash registries into a Joint Congressional SCIF Evidence Vault.</p>
+    <div class="counter-card" aria-live="polite">
+      <div class="counter-label">Time Since Congress Passed EFTA II (H.R. 185)</div>
+      <div class="counter-boxes">
+        <div class="c-box"><span class="c-num" id="cnt-days">--</span><span class="c-unit">Days</span></div>
+        <div class="c-box"><span class="c-num" id="cnt-hours">--</span><span class="c-unit">Hours</span></div>
+        <div class="c-box"><span class="c-num" id="cnt-mins">--</span><span class="c-unit">Minutes</span></div>
+      </div>
+      <div class="counter-sub">Elapsed since final Senate unanimous-consent passage on <strong>December 2, 2026</strong> (following the 419&ndash;4 House vote on Dec. 1, 2026).</div>
     </div>
-    <div class="card track-card">
-      <h3>Track 2: Contractor Subpoenas &amp; Countering EO 14438</h3>
-      <p>Overrides Executive Order 14438 (Nov. 20, 2026) contractor-gag threats using 28 U.S.C. &sect; 1365(a), 41 U.S.C. &sect; 4712 whistleblower safe harbors, and All Writs Act court orders securing Everlaw, Relativity, and cloud portal deletion logs.</p>
-    </div>
-    <div class="card track-card">
-      <h3>Track 3: Bipartisan Amicus &amp; Special Counsel Recusal</h3>
-      <p>Supports judicial USMS custodial protection in <em>Phang v. Blanche</em> and mandatory 28 C.F.R. &sect; 600.1 Special Counsel recusal based on AG Todd Blanche&rsquo;s 2023&ndash;2025 personal criminal-defense representation of President Trump.</p>
-    </div>
-    <div class="card track-card">
-      <h3>Track 4: NARA, GAO &amp; Appropriations Fencing</h3>
-      <p>Invokes Archivist unlawful-removal recovery (44 U.S.C. &sect; 3106), Comptroller General / GAO 20-day demand suits (31 U.S.C. &sect; 716), and FY2027 CJS appropriations riders barring funds to enforce EO 14438.</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="card" style="border-left:4px solid var(--crimson);">
-    <h2 style="font-size:1rem; color:var(--navy); margin-bottom:0.4rem;">Key Congressional Oversight Filings &amp; Letters</h2>
-    <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.65rem;">
-      <a class="btn btn-outline" href="https://oversightdemocrats.house.gov/imo/media/doc/2026-11-18garciatoblanchedojre120thcongressefta.pdf" target="_blank" rel="noopener noreferrer">Rep. Garcia Preservation Demand (Nov. 18, 2026) &nearr;</a>
-      <a class="btn btn-outline" href="https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-10.hjc-dems-staff-report-epstein-and-trump.pdf" target="_blank" rel="noopener noreferrer">House Judiciary Staff Report (Oct. 21, 2026) &nearr;</a>
-      <a class="btn btn-outline" href="https://www.wisdoj.gov/PressReleases/AGs%20Letter%20to%20Congress%20on%20Epstein%20Files%20Transparency%20Act%20II.pdf" target="_blank" rel="noopener noreferrer">17-State AG Coalition Letter &nearr;</a>
-      <a class="btn btn-outline" href="https://docs.google.com/document/d/14OEs-bfXsQQs7DcljCdf82KjA8Gy4brIdygIIVT_x34/edit" target="_blank" rel="noopener noreferrer">Model Referrals &amp; Impeachment Drafts &nearr;</a>
+  <!-- 5 Main Landing Page Navigation Buttons -->
+  <section class="portal-grid" aria-label="Primary Evidence and Oversight Sections">
+    <a class="portal-btn-card navy-top" href="people-institutions/index.html">
+      <span class="badge badge-slate">12+ Tracked Profiles</span>
+      <div class="p-title">People and Institutions Linked with Epstein</div>
+      <div class="p-desc">Banks, law firms, executors, and key individuals documented in DOJ Data Sets, congressional reports, and court filings.</div>
+      <span class="p-cta">Explore Directory &rarr;</span>
+    </a>
+
+    <a class="portal-btn-card amber-top" href="top-10-missing/index.html">
+      <span class="badge badge-amber">10 Custody Gaps</span>
+      <div class="p-title">Top 10 Missing Epstein Evidence</div>
+      <div class="p-desc">Unacknowledged, unreviewed, and unreconciled holdings from FBI file 50D-NY-3027571&mdash;from seizure to current resting spot.</div>
+      <span class="p-cta">View Top 10 Missing &rarr;</span>
+    </a>
+
+    <a class="portal-btn-card red-top" href="top-5-destroyed/index.html">
+      <span class="badge badge-red">5 Spoliation Cases</span>
+      <div class="p-title">Top 5 Destroyed Epstein Evidence</div>
+      <div class="p-desc">Destroyed MCC master tapes, server-wiping inquiries, silent portal deletions, overwritten cell video, and pre-warrant PC removals.</div>
+      <span class="p-cta">View Top 5 Destroyed &rarr;</span>
+    </a>
+
+    <a class="portal-btn-card green-top" href="us-congress/index.html">
+      <span class="badge badge-green">Article I Enforcement</span>
+      <div class="p-title">US Congress</div>
+      <div class="p-desc">EFTA I &amp; EFTA II (H.R. 185), Four-Track enforcement blueprint, EO 14438 contractor rules, and 7-day Member access triggers.</div>
+      <span class="p-cta">Open Congressional Hub &rarr;</span>
+    </a>
+
+    <a class="portal-btn-card" href="phang-v-blanche/index.html">
+      <span class="badge badge-blue">D.D.C. 1:26-cv-01417</span>
+      <div class="p-title">Phang v Blanche</div>
+      <div class="p-desc">Federal court docket before Judge Emmet G. Sullivan, Special Master &amp; USMS custodial relief, and AG conflict timeline.</div>
+      <span class="p-cta">Open Court Suite &rarr;</span>
+    </a>
+  </section>
+
+  <!-- Interactive 5-Metric Accountability Chart -->
+  <section class="chart-section" aria-label="Interactive Epstein Accountability Chart">
+    <div class="chart-header">
+      <div>
+        <h2 class="section-heading" style="margin-bottom:0.25rem;">Interactive Accountability Snapshot</h2>
+        <div class="chart-sub">Click any bar below to inspect the primary-source baseline, methodology, and verification tag.</div>
+      </div>
+      <span class="badge badge-blue">Interactive &bull; Click Any Metric</span>
     </div>
+
+    <div class="metric-bars" id="metricBars">
+      <div class="m-row active" data-idx="0" role="button" tabindex="0">
+        <div class="m-top">
+          <span class="m-label">1. Verified Pieces of Evidence Not Produced</span>
+          <span class="m-val">10 Major Blocks &bull; 67,784 Removals &bull; ~2.5M Pages</span>
+        </div>
+        <div class="m-track"><div class="m-fill" style="width:94%; background:#B91C1C;"></div></div>
+      </div>
+
+      <div class="m-row" data-idx="1" role="button" tabindex="0">
+        <div class="m-top">
+          <span class="m-label">2. Estimated Hours of Videos Not Produced</span>
+          <span class="m-val">1,000+ Est. Hours (10.5+ TB Unreviewed Tapes &amp; Discs)</span>
+        </div>
+        <div class="m-track"><div class="m-fill" style="width:78%; background:#D97706;"></div></div>
+      </div>
+
+      <div class="m-row" data-idx="2" role="button" tabindex="0">
+        <div class="m-top">
+          <span class="m-label">3. Estimated Co-Conspirators Not Indicted</span>
+          <span class="m-val">10+ Tracked Individuals (0 New Indictments)</span>
+        </div>
+        <div class="m-track"><div class="m-fill" style="width:62%; background:#1D4ED8;"></div></div>
+      </div>
+
+      <div class="m-row" data-idx="3" role="button" tabindex="0">
+        <div class="m-top">
+          <span class="m-label">4. Estimated Lies / False Statements Under Oath (Blanche, Bondi &amp; Patel)</span>
+          <span class="m-val">12+ Tracked Contradictions (Oversight-Flagged)</span>
+        </div>
+        <div class="m-track"><div class="m-fill" style="width:68%; background:#7C2D12;"></div></div>
+      </div>
+
+      <div class="m-row" data-idx="4" role="button" tabindex="0">
+        <div class="m-top">
+          <span class="m-label">5. Persons Currently in Prison for Epstein Crimes</span>
+          <span class="m-val green">1 Person (Ghislaine Maxwell — FPC Bryan)</span>
+        </div>
+        <div class="m-track"><div class="m-fill" style="width:6%; background:#047857;"></div></div>
+      </div>
+    </div>
+
+    <div class="detail-drawer" id="detailDrawer" aria-live="polite"></div>
+  </section>
+
+  <!-- iOS Home Screen Install Tip -->
+  <div class="ios-hint no-print">
+    <div><strong>Save as an iPhone / iPad App:</strong> Open this site in Safari, tap the <strong>Share</strong> icon, and choose <strong>Add to Home Screen</strong> for a full-screen app icon.</div>
+    <button class="btn btn-navy" onclick="window.print()">Print / Save PDF</button>
   </div>
 </main>
+
 <footer class="site-footer">
   <div class="footer-grid">
     <div>
@@ -369,5 +700,88 @@ footer.site-footer {
     </div>
   </div>
 </footer>
+
+<script>
+// 1. Live Counter since EFTA II (H.R. 185) Senate passage on Dec 2, 2026 (17:00 UTC)
+const efta2Passed = new Date("2026-12-02T17:00:00Z").getTime();
+function updateCounter() {
+  const now = Date.now();
+  const diff = Math.max(0, now - efta2Passed);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  document.getElementById("cnt-days").textContent = days;
+  document.getElementById("cnt-hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("cnt-mins").textContent = String(mins).padStart(2, "0");
+}
+updateCounter();
+setInterval(updateCounter, 30000);
+
+// 2. Interactive 5-Metric Chart Data (Primary-Source Grounded)
+const metrics = [
+  {
+    title: "1. Verified Pieces of Evidence Not Produced [Primary Verified + Forensic Audit]",
+    body: "Sworn litigation records in Phang v. Blanche confirm over 6 million responsive pages were identified while DOJ released roughly 3.5 million pages (~2.5 million pages still unproduced). Across the 152-item 50D-NY-3027571 master audit, 10 major custody blocks remain unacknowledged or unproduced—including 0% of Series 1E, 0% of Series 1D1–1D6 ELSUR recordings, 10.5 TB of unreviewed LTO-6 tapes (1B144–1B145), ~124 unreturned grand jury subpoenas, and 67,784 HTTP 404 removals from justice.gov/epstein.",
+    links: [
+      { text: "Inspect Top 10 Missing Evidence", href: "top-10-missing/index.html" },
+      { text: "DOJ EFTA Public Portal", href: "https://www.justice.gov/epstein" },
+      { text: "DOJ Removal Audit", href: "https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" }
+    ]
+  },
+  {
+    title: "2. Estimated Hours of Videos Not Produced [Oversight Estimate — Exact Runtime Unverified]",
+    body: "Because DOJ has not published a native media runtime index, total withheld video duration is conservatively estimated at 1,000+ hours across: (a) 10.5 TB of unreviewed LTO-6 magnetic tape backups (1B144 & 1B145, stalled at 0% reviewed at FBI WFO CART); (b) 50+ unscanned optical discs logged on 21 'NOT SCANNED' slips in FBI Book 17 (EFTA00004800); (c) withheld 1D5 Bradford, NH FLIR footage; and (d) overwritten July 23, 2019 and failed Aug. 8–10, 2019 MCC New York SHU surveillance footage.",
+    links: [
+      { text: "View Top 10 Missing (1B144/145 & Book 17)", href: "top-10-missing/index.html" },
+      { text: "View Top 5 Destroyed (MCC Video)", href: "top-5-destroyed/index.html" }
+    ]
+  },
+  {
+    title: "3. Estimated Co-Conspirators Not Indicted [Tracked Oversight Estimate]",
+    body: "Zero additional co-conspirators have been federally indicted beyond Jeffrey Epstein (deceased) and Ghislaine Maxwell. This estimate reflects 10+ unindicted figures documented across: (a) the four named co-conspirators shielded by the 2007 Florida NPA; (b) the six previously redacted men read onto the U.S. House floor on Feb. 10, 2026 by Reps. Ro Khanna and Thomas Massie; and (c) financial/estate enablers tracked in Congressional Oversight and DOJ Data Sets.",
+    links: [
+      { text: "Explore People & Institutions Directory", href: "people-institutions/index.html" },
+      { text: "US Congress Oversight Hub", href: "us-congress/index.html" }
+    ]
+  },
+  {
+    title: "4. Estimated Lies / Materially False Statements Under Oath or Official Record (Blanche, Bondi & Patel) [Oversight-Flagged Estimate]",
+    body: "Congressional letters, Senate QFRs, and federal court records flag 12+ documented contradictions between sworn/official statements by AG Todd Blanche, former AG Pam Bondi, and FBI leadership (Kash Patel) and underlying primary records—including DOJ's March 6, 2026 'full compliance' certification despite ~2.5M withheld pages, Rep. Ted Lieu's Feb. 20, 2026 letter regarding false statements by AG Bondi, Blanche's July 15, 2026 Senate QFRs, and undisclosed July 2025 Maxwell transfer/review directives. Formal perjury or EFTA II Sec. 4(f) adjudication remains pending.",
+    links: [
+      { text: "Rep. Lieu Letter on False Statements (PDF)", href: "https://lieu.house.gov/sites/evo-subsites/lieu.house.gov/files/evo-media-document/final-letter-to-dag-todd-blanche-re-false-statements-by-ag-bondi-2.20.26-10.pdf" },
+      { text: "Phang v. Blanche & Conflict Timeline", href: "phang-v-blanche/index.html" }
+    ]
+  },
+  {
+    title: "5. Persons Currently in Prison for Epstein Crimes [Primary Verified: 1]",
+    body: "Exactly one person—Ghislaine Maxwell—is currently incarcerated for federal Epstein trafficking offenses. Following then-DAG Todd Blanche's two-day July 2025 Florida interview of Maxwell, she was transferred on Aug. 1, 2025 from low-security FCI Tallahassee to minimum-security FPC Bryan, Texas, triggering ongoing bicameral oversight inquiries from Sens. Whitehouse and Booker and Reps. Raskin and Garcia.",
+    links: [
+      { text: "View Maxwell & FPC Bryan Record", href: "people-institutions/index.html" },
+      { text: "View Conflict Timeline (Chart 07)", href: "charts/chart-07.html" }
+    ]
+  }
+];
+
+const rows = document.querySelectorAll(".m-row");
+const drawer = document.getElementById("detailDrawer");
+
+function renderDetail(idx) {
+  const m = metrics[idx];
+  const linksHtml = m.links.map(l => {
+    const ext = l.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${l.href}"${ext}>${l.text} &nearr;</a>`;
+  }).join("");
+  drawer.innerHTML = `<h3>${m.title}</h3><p>${m.body}</p><div class="detail-links">${linksHtml}</div>`;
+  rows.forEach((r, i) => r.classList.toggle("active", i === idx));
+}
+
+rows.forEach(r => {
+  r.addEventListener("click", () => renderDetail(Number(r.dataset.idx)));
+  r.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); renderDetail(Number(r.dataset.idx)); }
+  });
+});
+renderDetail(0);
+</script>
 </body>
 </html>
