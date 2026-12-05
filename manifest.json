@@ -1,0 +1,29 @@
+{
+  "name": "Epstein Evidence, Oversight and Enforcement",
+  "short_name": "Epstein Evidence",
+  "description": "Independent primary-source evidence, congressional oversight, and federal court verification portal.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0F2942",
+  "theme_color": "#0F2942",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
