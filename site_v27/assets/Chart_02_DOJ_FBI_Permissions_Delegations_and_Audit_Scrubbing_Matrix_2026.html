@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart 02 — DOJ / FBI Permissions, Delegations &amp; Audit Scrubbing Matrix (2026)</title>
+<style>
+ :root { --navy: #1B365D; --navy-dark: #0F172A; --blue: #1D4ED8; --blue-light: #EFF6FF; --teal: #0F766E; --slate: #334155; --muted: #64748B; --bg: #F8FAFC; --card: #FFFFFF; --border: #CBD5E1; --amber: #B45309; --amber-bg: #FFFBEB; --red: #B91C1C; --red-bg: #FEF2F2; --green: #047857; --green-bg: #ECFDF5; }
+ * { box-sizing: border-box; }
+ html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--navy-dark); line-height: 1.5; max-width: 100vw; overflow-x: hidden; }
+ .watermark-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; display: flex; flex-direction: column; justify-content: space-around; align-items: center; opacity: 0.075; user-select: none; }
+ .watermark-text { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); transform: rotate(-28deg); white-space: nowrap; }
+ .ip-banner { background: var(--navy-dark); color: #E2E8F0; font-size: 0.75rem; padding: 0.5rem 1rem; border-bottom: 1px solid #334155; text-align: center; }
+ .ip-banner strong { color: #93C5FD; }
+ header { background: var(--navy); color: #FFFFFF; padding: 1.35rem 1rem; border-bottom: 4px solid #3B82F6; }
+ .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
+ .kicker { font-size: 0.74rem; font-weight: 800; color: #93C5FD; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem; }
+ h1 { margin: 0 0 0.4rem; font-size: 1.45rem; line-height: 1.25; }
+ .sub { margin: 0; font-size: 0.9rem; color: #DBEAFE; }
+ .nav-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.95rem; }
+ .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.85rem; border-radius: 0.45rem; font-size: 0.8rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+ .btn-primary { background: var(--blue); color: #FFFFFF; border: 1px solid #3B82F6; }
+ .btn-outline { background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+ main.wrap { padding: 1.35rem 1rem 2.5rem; position: relative; z-index: 1; }
+ .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin-bottom: 1.4rem; }
+ .kpi { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--navy); border-radius: 0.65rem; padding: 0.85rem; }
+ .kpi.alert { border-top-color: var(--red); background: var(--red-bg); }
+ .kpi.warn { border-top-color: var(--amber); background: var(--amber-bg); }
+ .kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--navy-dark); }
+ .kpi.alert .kpi-val { color: var(--red); }
+ .kpi.warn .kpi-val { color: var(--amber); }
+ .kpi-lbl { font-size: 0.76rem; font-weight: 600; color: var(--slate); margin-top: 0.25rem; }
+ .matrix-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: 0.75rem; padding: 1.15rem; margin-top: 1.2rem; }
+ .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; }
+ .filter-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+ .fbtn { appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--navy); font-size: 0.76rem; font-weight: 700; padding: 0.38rem 0.7rem; border-radius: 0.4rem; cursor: pointer; }
+ .fbtn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+ .fbtn-print { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+ .table-wrap { overflow-x: auto; }
+ table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+ th { background: var(--navy); color: #FFFFFF; text-align: left; padding: 0.65rem 0.7rem; font-size: 0.74rem; text-transform: uppercase; white-space: nowrap; }
+ td { padding: 0.7rem; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+ tr:nth-child(even) td { background: #F8FAFC; }
+ tr.hidden-row { display: none; }
+ .pm-id { font-weight: 800; color: var(--navy); white-space: nowrap; }
+ .ctrl-title { font-weight: 700; color: var(--navy-dark); display: block; margin-bottom: 0.15rem; }
+ .ctrl-actor { font-size: 0.75rem; color: var(--muted); }
+ a.src-link { color: var(--blue); font-weight: 700; text-decoration: none; white-space: nowrap; }
+ a.src-link:hover { text-decoration: underline; }
+ .remedy-box { margin-top: 1.4rem; background: var(--green-bg); border: 1px solid #A7F3D0; border-left: 5px solid var(--green); border-radius: 0.75rem; padding: 1.05rem 1.15rem; }
+ .remedy-box h2 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--green); }
+ .remedy-box ul { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.86rem; }
+ footer { background: var(--navy-dark); color: #CBD5E1; border-top: 2px solid #3B82F6; padding: 1.2rem 1rem; font-size: 0.78rem; }
+ footer strong { color: #FFFFFF; }
+ @media print { .toolbar { display: none; } .watermark-layer { opacity: 0.08; } }
+
+/* Category 1 Wabasha Group Large Full-Page Diagonal Watermark */
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+  opacity: 0.09;
+  user-select: none;
+}
+.watermark-text {
+  font-size: clamp(1.1rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1B365D;
+  transform: rotate(-28deg);
+  white-space: nowrap;
+  text-align: center;
+}
+.ip-banner {
+  background: #0F172A;
+  color: #E2E8F0;
+  font-size: 0.74rem;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid #334155;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.ip-banner strong { color: #93C5FD; }
+@media print { .watermark-layer { opacity: 0.11 !important; } }
+
+</style>
+</head>
+<body>
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+</div>
+<div class="ip-banner"><strong>CATEGORY 1 WABASHA GROUP IP WATERMARK:</strong> &copy; 2026 C. Turner | The Wabasha Group LLC &mdash; Original Analytical Compilation &amp; Visual Architecture. All Rights Reserved.</div>
+
+<div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+</div>
+<header>
+ <div class="wrap">
+  <div class="kicker">Chart 02 &bull; Standalone Text-Native HTML Master &bull; Part 1: DOJ/FBI Forensic Stack (Tab 03: PM-01 to PM-14)</div>
+  <h1>DOJ &amp; FBI Software Permissions, Delegations &amp; Audit Scrubbing Matrix (2026)</h1>
+  <p class="sub">Executive Privilege Gag Gates (EO 14438), Contractor Taskings (CACI &amp; Amentum/PAE), Disabled Everlaw Notes, 1B136 Reviewer-Name Scrubbing &amp; Statutory Override Remedies</p>
+  <div class="nav-bar">
+   <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">Open Master TECH Sheet (Tab 03) &#8599;</a>
+   <a class="btn btn-outline" href="Chart_01_DOJ_FBI_Forensic_Custody_and_Redaction_Pipeline_2026.html">Chart 01 (Custody) &rarr;</a>
+   <a class="btn btn-outline" href="Chart_03_DOJ_EFTA_Deletions_Alterations_and_Forensic_Gaps_Audit_2026.html">Chart 03 (Deletions) &rarr;</a>
+   <a class="btn btn-outline" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener">Pub. L. 119-38 (EFTA) &#8599;</a>
+   <a class="btn btn-outline" href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener">EO 14438 Text &#8599;</a>
+   <a class="btn btn-outline" href="../index.html">&larr; Back to Portal</a>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="kpi-strip">
+  <div class="kpi"><div class="kpi-val">14 Controls</div><div class="kpi-lbl">Verified Governance &amp; Policy Gates (Tab 03: PM-01 to PM-14)</div></div>
+  <div class="kpi alert"><div class="kpi-val">96 &rarr; 34 &rarr; 4</div><div class="kpi-lbl">WFO/NY Reviewer Staffing Cut (Leaving 10.5 TB LTO-6 at 0%)</div></div>
+  <div class="kpi warn"><div class="kpi-val">30 Tabs Scrubbed</div><div class="kpi-lbl">Apr. 4, 2025 1B136 Excel Order + Disabled Everlaw Notes</div></div>
+  <div class="kpi alert"><div class="kpi-val">43 / 47 Exposed</div><div class="kpi-lbl">Tested Survivors Exposed via Unsegregated Victim Lists</div></div>
+ </div>
+
+ <section class="matrix-card">
+  <h2>Complete Tab 03 Permissions, Delegations &amp; Policy Gates Ledger (PM-01 to PM-14)</h2>
+  <div class="toolbar">
+   <div class="filter-group">
+    <button class="fbtn active" onclick="filterPM('all', this)">All Controls (14)</button>
+    <button class="fbtn" onclick="filterPM('exec', this)">Executive &amp; Contractors (3)</button>
+    <button class="fbtn" onclick="filterPM('scrub', this)">E-Discovery &amp; Audit Scrubbing (4)</button>
+    <button class="fbtn" onclick="filterPM('exempt', this)">Exemptions, SIPRNET &amp; Gates (6)</button>
+    <button class="fbtn" onclick="filterPM('riparian', this)">Riparian Protocol (1)</button>
+   </div>
+   <button class="fbtn fbtn-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <div class="table-wrap">
+   <table id="pm-table">
+    <thead><tr><th>ID</th><th>Control &amp; Executing Actor</th><th>System / Scope</th><th>Operational Mechanics</th><th>Statutory &amp; Oversight Impact</th><th>Primary Anchor</th></tr></thead>
+    <tbody>
+     <tr data-cat="exec"><td class="pm-id">PM-01</td><td><span class="ctrl-title">Executive Order 14438 Contractor Gag Gate</span><span class="ctrl-actor">White House / Executive Branch</span></td><td>All Federal Prime &amp; Subcontractors</td><td>Directs contractors to notify White House of Congressional inquiries and obey executive withholding orders under debarment threat.</td><td>Nullified in statutory/judicial oversight by Pub. L. 119-38 (<em>Youngstown</em> Cat. 3), 41 U.S.C. &sect; 4712, and FRCP 45.</td><td><a class="src-link" href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener">EO 14438 &#8599;</a></td></tr>
+     <tr data-cat="exec"><td class="pm-id">PM-02</td><td><span class="ctrl-title">Litigation &amp; E-Discovery Support Delegation</span><span class="ctrl-actor">CACI, Inc. &ndash; Federal</span></td><td>DOJ Litigation / Discovery Systems</td><td>Prime contractor tasked under GSA Schedule Contract GS-25F-0131M supporting federal litigation and discovery processing.</td><td>Named corporate custodian subject to Article I &amp; FRCP 45 audit-log subpoenas notwithstanding EO 14438.</td><td><a class="src-link" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00016155.pdf" target="_blank" rel="noopener">EFTA00016155 &#8599;</a></td></tr>
+     <tr data-cat="exec"><td class="pm-id">PM-03</td><td><span class="ctrl-title">Winchester Physical &amp; Optical Scanning Ops</span><span class="ctrl-actor">Amentum / PAE</span></td><td>Winchester IMD IPOU &mdash; ROC, R-12</td><td>Contractor personnel operating Winchester Records Operations Center Unit R-12 handling NYFO physical photo/box scanning.</td><td>Named custodial contractor holding intake, box-renumbering, and TIF scanning logs.</td><td><a class="src-link" href="https://media-cdn.rollcall.com/epstein-files/EFTA00173844.pdf" target="_blank" rel="noopener">EFTA00173844 &#8599;</a></td></tr>
+     <tr data-cat="scrub"><td class="pm-id">PM-04</td><td><span class="ctrl-title">Everlaw 5-Tag Mutually Exclusive Routing</span><span class="ctrl-actor">DOJ ODAG / CIO Shantrell Collier</span></td><td>Everlaw Cloud Platform</td><td>Configured 5 exclusive tags (Responsive, Non-Responsive, Duplicate, Error, Foreign language) segregating non-English records.</td><td>Refuted in ECF No. 43 &amp; D.C. Cir. No. 26-5299 because Everlaw includes built-in AI translation.</td><td><a class="src-link" href="https://drive.google.com/file/d/1mKhZnYHJpZJzJspclH2UwrwQfCUqo34l/view?usp=drivesdk" target="_blank" rel="noopener">Vault Part 14 &#8599;</a></td></tr>
+     <tr data-cat="scrub"><td class="pm-id">PM-05</td><td><span class="ctrl-title">Deliberate Disabling of Everlaw Redaction Notes</span><span class="ctrl-actor">DOJ / FBI Review Management</span></td><td>Everlaw Redaction Interface</td><td>Instructed reviewers not to use Everlaw's redaction Notes field when applying blackouts across EFTA pages.</td><td>Prevented creation of itemized EFTA &sect; 2(c)(1)&ndash;(2) per-redaction statutory justifications.</td><td><a class="src-link" href="https://drive.google.com/file/d/1EpLIqSu_Ij9g5CEcqmvfdMro6qdXMBT_/view?usp=drivesdk" target="_blank" rel="noopener">Vector 3 Audit &#8599;</a></td></tr>
+     <tr data-cat="scrub"><td class="pm-id">PM-06</td><td><span class="ctrl-title">1B136 30-Tab Reviewer-Name Scrubbing Order</span><span class="ctrl-actor">FBI / IMD Supervisors</span></td><td>M365 30-Tab 1B136 Excel Tracker</td><td>April 4, 2025 directive ordering deletion of FBI agent reviewer names across all 30 Excel tabs of 1B136 review tracker.</td><td>Severed internal audit accountability alongside disabled Everlaw Notes.</td><td><a class="src-link" href="https://www.plainsite.org/documents/3o1q3873/usdoj-epstein-files-document-efta01649024/" target="_blank" rel="noopener">EFTA01649024 &#8599;</a></td></tr>
+     <tr data-cat="exempt"><td class="pm-id">PM-07</td><td><span class="ctrl-title">24-FOIA-Exemption &amp; 26-Vaughn Coding Rules</span><span class="ctrl-actor">FBI RIDS / IMD Training Unit</span></td><td>Sentinel / Redaction Tool (~26k pp.)</td><td>Trained 11 NYFO and 12 RIDS staff (90 RIDS total) to apply 24 FOIA exemptions in 16 categories and 26 Vaughn codes.</td><td>Violates EFTA &sect; 2(b)&ndash;(c), which supersedes broad FOIA/deliberative exemptions (~200k pages withheld on privilege).</td><td><a class="src-link" href="https://drive.google.com/file/d/1RgKlyAAAiepD3y8syVgQWryj-cZrGxcW/view?usp=drivesdk" target="_blank" rel="noopener">EFTA01649016 &#8599;</a></td></tr>
+     <tr data-cat="exempt"><td class="pm-id">PM-08</td><td><span class="ctrl-title">FOIA / Privacy Act 5 U.S.C. &sect; 552a Crosswalk</span><span class="ctrl-actor">DOJ Office of Information Policy (OIP)</span></td><td>Department-Wide EFTA Review</td><td>Mapped FOIA (b)(5)&ndash;(b)(7)(C) and Privacy Act &sect; 552a onto EFTA productions; Judge Sullivan rebuked silent repeal but enforced EFTA via court order.</td><td>Necessitates express 5 U.S.C. &sect; 552a(b)(11) routine/court-ordered disclosure language in proposed orders.</td><td><a class="src-link" href="https://www.justice.gov/oip/media/1438931/dl?inline" target="_blank" rel="noopener">DOJ OIP PDF &#8599;</a></td></tr>
+     <tr data-cat="exempt"><td class="pm-id">PM-09</td><td><span class="ctrl-title">Unsegregated Victim vs. Family-Member Lists</span><span class="ctrl-actor">SDNY USANYS / FBI CID / IMD</span></td><td>50D-NY-3027571 Redaction Workflow</td><td>March 18&ndash;20, 2025 emails admit government lacked a clean list separating minor victims from family members and ignored 350-victim counsel list.</td><td>Caused exposure of 43/47 tested survivors while redacting non-victim associates without proof.</td><td><a class="src-link" href="https://drive.google.com/file/d/1Hryz_7sdqI9zaYdA_l776S04vCLbjECa/view?usp=drivesdk" target="_blank" rel="noopener">Vault Part 12 &#8599;</a></td></tr>
+     <tr data-cat="scrub"><td class="pm-id">PM-10</td><td><span class="ctrl-title">WFO CART 34-to-4 Reviewer Staffing Cut</span><span class="ctrl-actor">FBI HQ / NYFO / WFO Leadership</span></td><td>WFO CART LTO-6 &amp; 1B Review</td><td>Cut active NY/HQ review staffing from 96 (Mar. 15) and 34 (Mar. 28) down to 4 personnel on March 31, 2025.</td><td>Left 10.5 TB of restored LTO-6 archives (1B144 &amp; 1B145) stranded at 0% reviewed.</td><td><a class="src-link" href="https://drive.google.com/file/d/1ssfzCrQ88xLIRYQFwNDiJ9eQJ2vUnDI8/view?usp=drivesdk" target="_blank" rel="noopener">IMD DRV_03 &#8599;</a></td></tr>
+     <tr data-cat="exempt"><td class="pm-id">PM-11</td><td><span class="ctrl-title">TIS SIPRNET &amp; SECRET//NOFORN Compartmentation</span><span class="ctrl-actor">FBI NSCOU / OTD</span></td><td>Serials 538, 539, 684 &amp; 10-p. NSCOU</td><td>Routed classified holdings via TIS SIPRNET and National Security &amp; Classification Operations Unit review.</td><td>Withheld classified serials without publishing mandatory EFTA &sect; 2(c)(3)(A) unclassified summaries.</td><td><a class="src-link" href="https://epstein-data.com/pdf/EFTA01660622.pdf" target="_blank" rel="noopener">EFTA01660622 &#8599;</a></td></tr>
+     <tr data-cat="exempt"><td class="pm-id">PM-12</td><td><span class="ctrl-title">Pre-EFTA Case Closure Concurrence Request</span><span class="ctrl-actor">FBI NY ('Warden') &amp; SDNY USANYS</span></td><td>Case File 50D-NY-3027571</td><td>Oct. 23&ndash;24, 2025 request to formally close 50D-NY-3027571 post-Maxwell cert denial&mdash;26 days before EFTA enactment.</td><td>Refutes blanket EFTA &sect; 2(c)(1)(C) &ldquo;active investigation&rdquo; withholding claims and Blanche QFR assertions.</td><td><a class="src-link" href="https://epsteinexposed.com/documents/efta-01660645" target="_blank" rel="noopener">EFTA01660645 &#8599;</a></td></tr>
+     <tr data-cat="exempt"><td class="pm-id">PM-13</td><td><span class="ctrl-title">Site-Wide 18+ Cookie &amp; Akamai IP Blockade</span><span class="ctrl-actor">DOJ OCIO / Akamai Edge</span></td><td>justice.gov/epstein Public Library</td><td>Applies interactive 18+ session cookie and data-center IP blocking across entire library rather than explicit media folders only.</td><td>Defeats EFTA &sect; 2(a) machine-searchable mandate and produces corrupted 55,354-byte HTML stubs on cold saves.</td><td><a class="src-link" href="https://docs.google.com/document/d/10xh36MUe-Eh7YZVk7tWiDwqYr7VToJVWLxjuMMYA1jc/edit?usp=drivesdk" target="_blank" rel="noopener">Walking the Walk &#8599;</a></td></tr>
+     <tr data-cat="riparian"><td class="pm-id">PM-14</td><td><span class="ctrl-title">Riparian Adult Delegation &amp; Zero-Noble-Cause Rule</span><span class="ctrl-actor">The Wabasha Group LLC / Co-Stewards</span></td><td>Research &amp; Verification Workflow</td><td>Rejects raw ID uploads to chat and covert gate-bypassing (avoiding CFAA 18 U.S.C. &sect; 1030 disputes); pairs open OCR screening with human Safari saves.</td><td>Preserves unimpeachable court chain of custody while advocating OWASP ACS zero-knowledge adult tokens &amp; open .gov APIs.</td><td><a class="src-link" href="https://docs.google.com/document/d/1IGuylyAHWrBqyINuU090VoHCiozUY8uzIK7I9sGwS7Y/edit?usp=drivesdk" target="_blank" rel="noopener">Gov Protocol &#8599;</a></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <div class="remedy-box">
+  <h2>Statutory &amp; Article III Override Remedies Anchored in Tab 03</h2>
+  <ul>
+   <li><strong>Contractor Subpoena Supremacy (PM-01 to PM-03):</strong> Compel CACI (GS-25F-0131M) and Amentum/PAE (Winchester R-12) audit, intake, and TIF scanning logs under Article I &amp; FRCP 45, overriding EO 14438 via Pub. L. 119-38 and 41 U.S.C. &sect; 4712.</li>
+   <li><strong>Audit-Trail Restoration (PM-04 to PM-06, PM-10):</strong> Compel native Everlaw audit metadata, unredacted pre-April 4, 2025 1B136 30-tab reviewer logs, and TS/SCI Rule 53 Special Master review of the 10.5 TB LTO-6 backlog.</li>
+   <li><strong>Clean-Room PII Firewall &amp; Statutory Disclosure (PM-07 to PM-09, PM-11 to PM-13):</strong> Enforce 5 U.S.C. &sect; 552a(b)(11) court-ordered disclosure, clean-room victim screening against the 350-victim list, mandatory &sect; 2(c)(3)(A) unclassified summaries for Serials 538/539/684, and open machine-searchable .gov access.</li>
+  </ul>
+ </div>
+</main>
+<footer><div class="wrap"><strong>Category 1 Wabasha Group IP &amp; Non-Practicing Governance Provenance:</strong> Prepared by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors (December 5, 2026). Strictly independent non-practicing technical and primary-source research; not legal advice.</div></footer>
+<script>
+function filterPM(cat, btn) {
+ document.querySelectorAll('#pm-table tbody tr').forEach(function(r) {
+  if (cat === 'all' || r.getAttribute('data-cat') === cat) r.classList.remove('hidden-row');
+  else r.classList.add('hidden-row');
+ });
+ document.querySelectorAll('.filter-group .fbtn').forEach(function(b) { b.classList.remove('active'); });
+ if (btn) btn.classList.add('active');
+}
+</script>
+</body>
+</html>

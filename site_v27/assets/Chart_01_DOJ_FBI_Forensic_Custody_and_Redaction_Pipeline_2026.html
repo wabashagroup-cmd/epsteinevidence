@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart 01 — DOJ / FBI Forensic Custody &amp; Redaction Pipeline (2026)</title>
+<style>
+ :root {
+  --navy: #1B365D; --navy-dark: #0F172A; --blue: #1D4ED8; --blue-light: #EFF6FF;
+  --slate: #334155; --muted: #64748B; --bg: #F8FAFC; --card: #FFFFFF; --border: #CBD5E1;
+  --amber: #B45309; --amber-bg: #FFFBEB; --red: #B91C1C; --red-bg: #FEF2F2;
+  --green: #047857; --green-bg: #ECFDF5;
+ }
+ * { box-sizing: border-box; }
+ html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--navy-dark); line-height: 1.5; max-width: 100vw; overflow-x: hidden; }
+ .watermark-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; display: flex; flex-direction: column; justify-content: space-around; align-items: center; opacity: 0.075; user-select: none; }
+ .watermark-text { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); transform: rotate(-28deg); white-space: nowrap; }
+ .ip-banner { background: var(--navy-dark); color: #E2E8F0; font-size: 0.75rem; padding: 0.5rem 1rem; border-bottom: 1px solid #334155; text-align: center; }
+ .ip-banner strong { color: #93C5FD; }
+ header { background: var(--navy); color: #FFFFFF; padding: 1.35rem 1rem; border-bottom: 4px solid #3B82F6; }
+ .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+ .kicker { font-size: 0.74rem; font-weight: 800; color: #93C5FD; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem; }
+ h1 { margin: 0 0 0.4rem; font-size: 1.45rem; line-height: 1.25; }
+ .sub { margin: 0; font-size: 0.9rem; color: #DBEAFE; }
+ .nav-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.95rem; }
+ .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.85rem; border-radius: 0.45rem; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: background 0.15s ease; }
+ .btn-primary { background: var(--blue); color: #FFFFFF; border: 1px solid #3B82F6; }
+ .btn-primary:hover { background: #1E40AF; }
+ .btn-outline { background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+ .btn-outline:hover { background: rgba(255,255,255,0.2); }
+ main.wrap { padding: 1.35rem 1rem 2.5rem; position: relative; z-index: 1; }
+ .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.4rem; }
+ .kpi { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--navy); border-radius: 0.65rem; padding: 0.85rem; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+ .kpi.alert { border-top-color: var(--red); background: var(--red-bg); }
+ .kpi.warn { border-top-color: var(--amber); background: var(--amber-bg); }
+ .kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--navy-dark); line-height: 1.2; }
+ .kpi.alert .kpi-val { color: var(--red); }
+ .kpi.warn .kpi-val { color: var(--amber); }
+ .kpi-lbl { font-size: 0.76rem; font-weight: 600; color: var(--slate); margin-top: 0.25rem; }
+ .sec-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy); margin: 1.4rem 0 0.85rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--border); }
+ .pipeline { display: flex; flex-direction: column; gap: 0.5rem; }
+ .stage { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 0.75rem; padding: 1.15rem; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+ .stage.stage-2 { border-left-color: var(--blue); }
+ .stage.stage-3 { border-left-color: var(--amber); }
+ .stage.stage-4 { border-left-color: var(--red); background: #FFFDFD; }
+ .stage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.65rem; }
+ .badge { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.18rem 0.55rem; border-radius: 0.35rem; background: var(--blue-light); color: var(--blue); }
+ .stage-3 .badge { background: #FEF3C7; color: var(--amber); }
+ .stage-4 .badge { background: #FEE2E2; color: var(--red); }
+ .stage h2 { margin: 0.2rem 0 0; font-size: 1.08rem; color: var(--navy-dark); }
+ .tab-link { font-size: 0.78rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+ .tab-link:hover { text-decoration: underline; }
+ .cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin-top: 0.75rem; }
+ .node { background: var(--bg); border: 1px solid #E2E8F0; border-radius: 0.55rem; padding: 0.85rem; }
+ .node.danger { background: var(--red-bg); border-color: #FECACA; }
+ .node h3 { margin: 0 0 0.35rem; font-size: 0.92rem; color: var(--navy); }
+ .node.danger h3 { color: var(--red); }
+ .node p { margin: 0 0 0.45rem; font-size: 0.84rem; color: var(--slate); }
+ .anchor-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+ .chip { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 0.3rem; background: #FFFFFF; border: 1px solid var(--border); color: var(--navy); text-decoration: none; }
+ .chip:hover { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+ .arrow { text-align: center; font-size: 1.25rem; font-weight: 800; color: var(--muted); line-height: 1; padding: 0.15rem 0; }
+ .remedy-box { margin-top: 1.4rem; background: var(--green-bg); border: 1px solid #A7F3D0; border-left: 5px solid var(--green); border-radius: 0.75rem; padding: 1.05rem 1.15rem; }
+ .remedy-box h2 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--green); }
+ .remedy-box ul { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.86rem; color: var(--navy-dark); }
+ .remedy-box li { margin-bottom: 0.35rem; }
+ .note-box { margin-top: 1rem; background: #FFFFFF; border: 1px solid var(--border); border-radius: 0.65rem; padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--slate); }
+ footer { background: var(--navy-dark); color: #CBD5E1; border-top: 2px solid #3B82F6; padding: 1.2rem 1rem; font-size: 0.78rem; }
+ footer strong { color: #FFFFFF; }
+ @media (max-width: 640px) { header { padding: 1.05rem 0.75rem; } .wrap, main.wrap { padding-left: 0.75rem; padding-right: 0.75rem; } h1 { font-size: 1.25rem; } }
+ @media print { body { background: #FFFFFF; } .watermark-layer { opacity: 0.08; } .stage, .kpi, .remedy-box { break-inside: avoid; box-shadow: none; } .btn { border: 1px solid #94A3B8; color: #0F172A; background: #F8FAFC; } }
+
+/* Category 1 Wabasha Group Large Full-Page Diagonal Watermark */
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+  opacity: 0.09;
+  user-select: none;
+}
+.watermark-text {
+  font-size: clamp(1.1rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1B365D;
+  transform: rotate(-28deg);
+  white-space: nowrap;
+  text-align: center;
+}
+.ip-banner {
+  background: #0F172A;
+  color: #E2E8F0;
+  font-size: 0.74rem;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid #334155;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.ip-banner strong { color: #93C5FD; }
+@media print { .watermark-layer { opacity: 0.11 !important; } }
+
+</style>
+</head>
+<body>
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+  <div class="watermark-text">CATEGORY 1 IP &bull; THE WABASHA GROUP LLC &bull; C. TURNER</div>
+</div>
+<div class="ip-banner"><strong>CATEGORY 1 WABASHA GROUP IP WATERMARK:</strong> &copy; 2026 C. Turner | The Wabasha Group LLC &mdash; Original Analytical Compilation &amp; Visual Architecture. All Rights Reserved.</div>
+
+
+<div class="watermark-text">CATEGORY 1 IP • THE WABASHA GROUP LLC • C. TURNER • PROPRIETARY ANALYSIS</div>
+ <div class="watermark-text">CATEGORY 1 IP • THE WABASHA GROUP LLC • C. TURNER • PROPRIETARY ANALYSIS</div>
+</div>
+
+<header>
+ <div class="wrap">
+  <div class="kicker">Chart 01 • Standalone Text-Native HTML Master • Part 1: DOJ/FBI Forensic Stack (71 Verified Entries)</div>
+  <h1>DOJ / FBI Forensic Custody, Contractor &amp; Redaction Pipeline (2026)</h1>
+  <p class="sub">End-to-End Custodial Flow, Technical Defects, Contractor Gates &amp; Post-Publication EFTA Corpus Attrition (Tabs 01–04)</p>
+  <div class="nav-bar">
+   <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">Open Master TECH Sheet (Live) &#8599;</a>
+   <a class="btn btn-outline" href="Chart_02_DOJ_FBI_Permissions_Delegations_and_Audit_Scrubbing_Matrix_2026.html">Chart 02 (Permissions) &rarr;</a>
+   <a class="btn btn-outline" href="Chart_03_DOJ_EFTA_Deletions_Alterations_and_Forensic_Gaps_Audit_2026.html">Chart 03 (Deletions) &rarr;</a>
+   <a class="btn btn-outline" href="Chart_07_Trump_EFTA_Alteration_and_Blanche_Maxwell_Timeline_2026.html">Chart 07 (EFTA Audit) &rarr;</a>
+   <a class="btn btn-outline" href="../index.html">&larr; Back to Portal</a>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="kpi-strip">
+  <div class="kpi"><div class="kpi-val">71 Entries</div><div class="kpi-lbl">Verified Part 1 DOJ/FBI Forensic Stack (Tabs 01–04)</div></div>
+  <div class="kpi warn"><div class="kpi-val">10.5 TB / 0%</div><div class="kpi-lbl">LTO-6 Tapes (1B144 &amp; 1B145) Restored, 0% Reviewed</div></div>
+  <div class="kpi warn"><div class="kpi-val">616,233</div><div class="kpi-lbl">bad_overlay OCR Redaction Bleed Intersections</div></div>
+  <div class="kpi alert"><div class="kpi-val">67,784</div><div class="kpi-lbl">Silent Post-Publication HTTP 404 Removals</div></div>
+ </div>
+
+ <div class="sec-title">End-to-End Custodial &amp; Processing Flow (Stages 1 &rarr; 4)</div>
+
+ <div class="pipeline">
+  <section class="stage stage-1">
+   <div class="stage-head">
+    <div><span class="badge">Stage 1 • Tab 02 (16 Entries)</span><h2>Hardware Seizure, Physical Vaults &amp; Forensic Storage Custody</h2></div>
+    <a class="tab-link" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">Verify Tab 02 in Master Sheet &#8599;</a>
+   </div>
+   <div class="cards-row">
+    <div class="node">
+     <h3>HW-01: Arcserve Ultrium LTO-6 Tapes (10.5 TB)</h3>
+     <p>5 magnetic tapes (1B144: 6–8 TB on 2 tapes; 1B145: 2.5 TB on 3 tapes; 14.6 TB unpacked) routed WFO V St. ECR / NVRA &rarr; WFO CART. Restored (100% / 83%) but <strong>0% reviewed</strong> after WFO/NY staff cut from 34 to 4.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://drive.google.com/file/d/1ssfzCrQ88xLIRYQFwNDiJ9eQJ2vUnDI8/view?usp=drivesdk" target="_blank" rel="noopener">IMD Dashboard (DRV_03) &#8599;</a>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">EFTA01657136 / 01649116 &#8599;</a>
+      <a class="chip" href="Chart_08A_Top10_Unacknowledged_Evidence_Custody_Timeline_2026.html">Chart 08A Item 2 &rarr;</a>
+     </div>
+    </div>
+    <div class="node danger">
+     <h3>HW-02: Destroyed MCC Master LTO-6 Tapes</h3>
+     <p>Two Ultrium LTO-6 master video archive tapes from MCC death file (90A-NY-3151227 1B60 / NYC033797, distinct from 50D-NY 1B60 80GB HDD) at FBI NY / Bronx Warehouse. <strong>Destroyed</strong> via 06/25/2024 authorization with retroactive 08/26/2024 AUSA concurrence.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://assets1.cbsnewsstatic.com/hub/hub/cms/prod_cms_alt/file/2026/02/12/f73711e3-52a5-4531-ace0-6be498b06fa2/efta00131726-pg_474_482.pdf" target="_blank" rel="noopener">CBS 1B60 EC PDF &#8599;</a>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">EFTA00132199 / 00132207 &#8599;</a>
+      <a class="chip" href="Chart_08B_Top5_Destroyed_BadFaith_Evidence_Timeline_2026.html">Chart 08B Item 1 &rarr;</a>
+     </div>
+    </div>
+    <div class="node">
+     <h3>HW-03: FBI CART SAN &amp; Unimaged Media</h3>
+     <p>NYFO (26 Federal Plaza) &amp; WFO CART digital forensics SAN hosts bit-stream images for Kitchen Mac (1B80), JE Big Laptop (1B81), and 1B67–72. Unlisted 1B147–148 and unimaged <strong>Item 1B39 4GB USB</strong> remain absent from SAN.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://epsteinexposed.com/documents/efta-01660646" target="_blank" rel="noopener">EFTA01660646 (1B147–148) &#8599;</a>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">EFTA00038465 (Tab 02) &#8599;</a>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <section class="stage stage-2">
+   <div class="stage-head">
+    <div><span class="badge">Stage 2 • Tab 03 (14 Entries)</span><h2>Contractor Delegations, Access Controls &amp; Policy Gates</h2></div>
+    <a class="tab-link" href="Chart_02_DOJ_FBI_Permissions_Delegations_and_Audit_Scrubbing_Matrix_2026.html">Open Full Chart 02 Matrix &rarr;</a>
+   </div>
+   <div class="cards-row">
+    <div class="node">
+     <h3>PM-02: CACI, Inc. - Federal (Litigation Support)</h3>
+     <p>Prime contractor operating under GSA Schedule Contract <strong>GS-25F-0131M</strong> supporting DOJ litigation and e-discovery systems. Named corporate custodian subject to Article I &amp; FRCP 45 audit-log subpoenas.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00016155.pdf" target="_blank" rel="noopener">EFTA00016155 PDF &#8599;</a>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">GS-25F-0131M (Tab 03) &#8599;</a>
+     </div>
+    </div>
+    <div class="node">
+     <h3>PM-03: Amentum / PAE (Winchester ROC Unit R-12)</h3>
+     <p>Contractor personnel operating Winchester IMD IPOU Records Operations Center Unit R-12 handling NYFO physical photo/box intake, box-renumbering, and TIF scanning logs.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://media-cdn.rollcall.com/epstein-files/EFTA00173844.pdf" target="_blank" rel="noopener">EFTA00173844 PDF &#8599;</a>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">Winchester R-12 &#8599;</a>
+     </div>
+    </div>
+    <div class="node danger">
+     <h3>PM-01 &amp; Review Gates: EO 14438, 5-Tag &amp; Name Scrubbing</h3>
+     <p><strong>EO 14438 (Nov. 20, 2026)</strong> contractor gag gate directs White House notice on Congressional inquiries (nullified by Pub. L. 119-38, 41 U.S.C. &sect; 4712 &amp; FRCP 45). Paired with Everlaw 5-tag bypass and 1B136 30-tab reviewer-name scrubbing.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener">EO 14438 Text &#8599;</a>
+      <a class="chip" href="https://www.plainsite.org/documents/3o1q3873/usdoj-epstein-files-document-efta01649024/" target="_blank" rel="noopener">EFTA01649024 &#8599;</a>
+      <a class="chip" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener">Pub. L. 119-38 &#8599;</a>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <section class="stage stage-3">
+   <div class="stage-head">
+    <div><span class="badge">Stage 3 • Tab 01 (24 Entries)</span><h2>OCR Conversion, PDF Rasterization &amp; Redaction Pipeline</h2></div>
+    <a class="tab-link" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">Verify Tab 01 in Master Sheet &#8599;</a>
+   </div>
+   <div class="cards-row">
+    <div class="node">
+     <h3>SW-01 &amp; SW-02: OmniPage CSDK 21.1 + pypdf</h3>
+     <p>Capture SDK 21.1 ran a ~36-hour Dec. 18–19, 2025 batch conversion into 96 DPI bitmaps alongside open-source <code>pypdf</code> assembly. Exposed ad-hoc scripted PDF assembly without enterprise sanitization; left 8 Dec. 2025 PDFs with copy-pasteable hidden text.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://pdfa.org/is-the-epstein-pdf-redaction-failure-real/" target="_blank" rel="noopener">PDF Association Study &#8599;</a>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">EFTA00000001.pdf (Tab 01) &#8599;</a>
+     </div>
+    </div>
+    <div class="node">
+     <h3>SW-03: PDF XObject / FlateDecode Rasterization</h3>
+     <p>Image XObject streams compressed via FlateDecode (DEFLATE) storing 96 DPI, 256-color rasterized page bitmaps—replacing native searchable vector text across mass EFTA releases.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener">SW-03 (96 DPI / FLATE) &#8599;</a>
+      <a class="chip" href="https://www.justice.gov/epstein" target="_blank" rel="noopener">DOJ EFTA Portal &#8599;</a>
+     </div>
+    </div>
+    <div class="node danger">
+     <h3>Redaction Defects &amp; Core E-Discovery Stack</h3>
+     <p><strong>bad_overlay</strong> documented 616,233 OCR bleed intersections; 51 Apple Mail PLIST leaks; 43 of 47 tested survivors exposed. Full ingestion &amp; review stack spans Everlaw, Relativity, EnCase, Sentinel, DCAP, and SHA-256 verification anchors.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://github.com/rhowardstone/Epstein-research" target="_blank" rel="noopener">GitHub Redaction Audit &#8599;</a>
+      <a class="chip" href="https://www.wisdoj.gov/PressReleases/press-release-epstein-files.pdf" target="_blank" rel="noopener">WisDOJ 15-AG Release &#8599;</a>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <section class="stage stage-4">
+   <div class="stage-head">
+    <div><span class="badge">Stage 4 • Tab 04 (17 Entries)</span><h2>Public Portal Release, Silent Attrition &amp; Spoliation Record</h2></div>
+    <a class="tab-link" href="Chart_03_DOJ_EFTA_Deletions_Alterations_and_Forensic_Gaps_Audit_2026.html">Open Full Chart 03 Ledger &rarr;</a>
+   </div>
+   <div class="cards-row">
+    <div class="node danger">
+     <h3>DEL-01: 67,784 Silent HTTP 404 Removals</h3>
+     <p>Post-publication deletion of live PDFs on <code>justice.gov/epstein</code> (~64,259 genuine removals; 97% in Data Set 9), including BOP TRUINTEL (EFTA00053963) and Form 583 (EFTA00120010).</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener">DOJ Removal Audit &#8599;</a>
+      <a class="chip" href="Chart_07_Trump_EFTA_Alteration_and_Blanche_Maxwell_Timeline_2026.html">Chart 07 Audit &rarr;</a>
+     </div>
+    </div>
+    <div class="node danger">
+     <h3>DEL-02: 23,989 Silent Byte-Size Modifications</h3>
+     <p>Retroactive replacement and re-processing of 42,782 PDFs (23,989 silent byte-size shifts) on the published EFTA corpus with zero version history or Federal Register notice.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener">DOJ Removal Audit &#8599;</a>
+      <a class="chip" href="https://www.federalregister.gov/documents/2026/08/27/2026-17533/report-under-public-law-119-38" target="_blank" rel="noopener">91 FR 55356 &#8599;</a>
+     </div>
+    </div>
+    <div class="node danger">
+     <h3>DEL-03: NARA Server Inquiry &amp; Subpoena Gaps</h3>
+     <p>Formal National Archives unauthorized-disposition inquiry <strong>Case UD-2025-0040</strong> (opened Apr. 1, 2025) into alleged wiping/destruction of FBI Epstein servers, alongside <strong>48.2% unreturned Grand Jury subpoenas</strong>.</p>
+     <div class="anchor-row">
+      <a class="chip" href="https://epsteinexposed.com/documents/efta-efta00172146" target="_blank" rel="noopener">EFTA00172146 (NARA) &#8599;</a>
+      <a class="chip" href="https://github.com/rhowardstone/Epstein-research/blob/main/pqg_lines_of_investigation/03_TECH_COMPANY_GAPS.md" target="_blank" rel="noopener">Subpoena Gaps (48.2%) &#8599;</a>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <div class="remedy-box">
+  <h2>Statutory &amp; Judicial Preservation Remedies Anchored in Part 1</h2>
+  <ul>
+   <li><strong>72-Hour SHA-256 Hash Lock &amp; Deletion Logs:</strong> Enforce EFTA &sect; 2(c)(2) portal deletion-log subpoenas and out-of-band WORM compliance ledgers with native version history.</li>
+   <li><strong>Archivist Recovery &amp; Mandatory Disclosure:</strong> Compel NARA Case UD-2025-0040 server-disposition disclosures under EFTA &sect; 2(a)(8) and 44 U.S.C. &sect; 3106.</li>
+   <li><strong>Contractor Audit-Log Subpoenas:</strong> Issue Article I &amp; FRCP 45 subpoenas to CACI (GS-25F-0131M) and Amentum/PAE (Winchester R-12), overriding EO 14438 under Pub. L. 119-38 and 41 U.S.C. &sect; 4712.</li>
+  </ul>
+ </div>
+
+ <div class="note-box">
+  <strong>Source &amp; Link Verification Note:</strong> Every metric, Bates number, and statutory anchor on this master chart is sourced directly from <a href="https://docs.google.com/spreadsheets/d/199C0lFEmbZmnXAX948z7JIKtMYwgogvllFSSZjLFkHs/edit" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700;">00_Master_Technology_Workflow_and_Forensic_Definitions_2026</a> (Tabs 01–04, 71 verified entries).
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <strong>Category 1 Wabasha Group IP &amp; Non-Practicing Governance Provenance:</strong> Prepared by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors (December 5, 2026). Strictly independent non-practicing technical and primary-source research; not legal advice.
+ </div>
+</footer>
+</body>
+</html>
