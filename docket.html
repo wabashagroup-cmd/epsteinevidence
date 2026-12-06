@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Judicial Docket — Phang v. Blanche (1:26-cv-01417-EGS)</title>
+  <style>
+:root {
+  --navy: #0f172a;
+  --navy-mid: #1e293b;
+  --slate: #334155;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --crimson: #991b1b;
+  --emerald: #065f46;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.55;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 1px solid #334155;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand {
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.nav a {
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+.nav a:hover, .nav a.active {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 2.25rem 1.25rem;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  margin: 0;
+  color: #cbd5e1;
+  max-width: 78ch;
+  font-size: 0.98rem;
+}
+.quote-counter-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 820px) {
+  .quote-counter-grid { grid-template-columns: 1fr; }
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.panel-dark {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.panel-dark .eyebrow { color: #93c5fd; }
+.quote-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0.25rem 0 0.4rem 0;
+}
+.quote-attr {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin: 0 0 0.6rem 0;
+}
+.counter-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+.cbox {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+}
+.cbox-num { font-size: 1.65rem; font-weight: 800; color: #fff; line-height: 1.1; }
+.cbox-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-top: 0.2rem; }
+.cards-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+@media (max-width: 1050px) { .cards-5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards-5 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card h3 { margin: 0.25rem 0 0.45rem 0; font-size: 1rem; color: var(--navy); }
+.card p { margin: 0 0 0.85rem 0; font-size: 0.85rem; color: var(--slate); }
+.card-link { font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem 0;
+  padding-left: 0.65rem;
+  border-left: 4px solid var(--accent);
+}
+.chart-bar-row {
+  margin-bottom: 0.85rem;
+}
+.chart-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.bar-track {
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.bar-fill.crimson { background: var(--crimson); }
+.bar-fill.emerald { background: var(--emerald); }
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 850px) { .grid-3 { grid-template-columns: 1fr; } }
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+.badge.red { background: #fee2e2; color: #991b1b; }
+.badge.green { background: #d1fae5; color: #065f46; }
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+.search-bar input, .search-bar select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  background: #fff;
+}
+.search-bar input { flex: 1; min-width: 220px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.86rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+footer {
+  margin-top: 2.5rem;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 1.5rem 1.25rem;
+  font-size: 0.8rem;
+}
+footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">EPSTEIN EVIDENCE &bull; V3.1</div>
+    <nav class="nav">
+      <a href="/index.html" class="">Home</a>
+      <a href="/people-institutions/index.html" class="">People &amp; Institutions</a>
+      <a href="/top-10-missing/index.html" class="">Top 10 Missing</a>
+      <a href="/silent-removals/index.html" class="">Silent Removals</a>
+      <a href="/top-5-destroyed/index.html" class="">Top 5 Destroyed</a>
+      <a href="/us-congress/index.html" class="">US Congress</a>
+      <a href="/phang-v-blanche/index.html" class="">Phang v Blanche</a>
+      <a href="/phang-v-blanche/docket.html" class="active">Full Phang Docket</a>
+      <a href="/master-manifest/index.html" class="">3-Page Manifest</a>
+      <a href="/pdfs/index.html" class="">PDF Vault</a>
+      <a href="/ai-collaboration/index.html" class="">AI Collaboration</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>FULL JUDICIAL DOCKET: <em>PHANG v. BLANCHE</em></h1>
+    <p>U.S. District Court for the District of Columbia &bull; Civil Action No. 1:26-cv-01417-EGS (Hon. Emmet G. Sullivan) &bull; Related D.C. Circuit Appeals: Nos. 26-5299, 26-5334, 26-5389.</p>
+  </div>
+</section>
+<main class="container">
+  <div class="panel" style="margin-bottom:1.25rem;">
+    <div class="eyebrow">Primary Docket Mirrors &amp; Statutory Authorities</div>
+    <p style="margin:0; font-size:0.88rem;">
+      <a href="https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE" target="_blank" rel="noopener">PacerMonitor Live Docket</a> &bull;
+      <a href="https://clearinghouse.net/case/48180/" target="_blank" rel="noopener">Civil Rights Litigation Clearinghouse</a> &bull;
+      <a href="https://dockets.justia.com/docket/district-of-columbia/dcdce/1:2026cv01417/291779" target="_blank" rel="noopener">Justia Dockets</a> &bull;
+      <a href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener">EFTA (Pub. L. No. 119-38)</a> &bull;
+      <a href="https://www.law.cornell.edu/uscode/text/5/706" target="_blank" rel="noopener">APA (5 U.S.C. &sect; 706)</a> &bull;
+      <a href="/pdfs/Phang_v_Blanche_Full_Docket_Summary.pdf">Standalone Docket PDF &rarr;</a>
+    </p>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="docketSearch" placeholder="Filter docket by ECF number, date, party, or keyword..." onkeyup="filterTable('docketSearch','docketTable')" />
+  </div>
+  <div class="table-wrap">
+    <table id="docketTable">
+      <thead>
+        <tr><th>ECF / Appeal #</th><th>Date</th><th>Actor</th><th>Filing / Judicial Action</th><th>Live Primary Link</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ECF No. 1</strong></td><td style='white-space:nowrap;'>2026-04-27</td><td><span class='badge '>Plaintiff</span></td><td>Complaint against Todd Blanche (Acting Attorney General) under APA (5 U.S.C. § 706) & EFTA (Pub. L. No. 119-38) with Jury Demand.</td><td><a href='https://clearinghouse.net/doc/171038/' target='_blank' rel='noopener'>Clearinghouse Doc 171038 &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 9</strong></td><td style='white-space:nowrap;'>2026-05-28</td><td><span class='badge '>Plaintiff</span></td><td>Motion for Preliminary Injunction seeking immediate systematic disclosure under EFTA.</td><td><a href='https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE' target='_blank' rel='noopener'>PacerMonitor Docket &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 12</strong></td><td style='white-space:nowrap;'>2026-06-11</td><td><span class='badge red'>Defendant</span></td><td>Opposition to Motion for Preliminary Injunction (relying solely on jurisdictional arguments; no substantive merits opposition).</td><td><a href='https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2026cv01417/291779/16/' target='_blank' rel='noopener'>Cited in ECF No. 16 &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 15 / 16</strong></td><td style='white-space:nowrap;'>2026-06-25</td><td><span class='badge green'>Court (Sullivan, J.)</span></td><td>Memorandum Opinion & Preliminary Injunction Order: Holds Phang has Article III standing and APA right of action; orders systematic EFTA compliance.</td><td><a href='https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2026cv01417/291779/16/' target='_blank' rel='noopener'>Justia Full Opinion (ECF 16) &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 19</strong></td><td style='white-space:nowrap;'>2026-07-02</td><td><span class='badge red'>Defendant</span></td><td>Response to Order to Show Cause regarding Preliminary Injunction compliance, redactions, and foreign-language document refusal.</td><td><a href='https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/3ziwz03ecu-1/' target='_blank' rel='noopener'>PlainSite Docket Record &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 27</strong></td><td style='white-space:nowrap;'>2026-07-25</td><td><span class='badge '>Plaintiff</span></td><td>Motion to Compel Administrative Record and enforce Preliminary Injunction deadlines.</td><td><a href='https://www.casemine.com/judgement/us/6aabfbb3bb489a1c8474f63d' target='_blank' rel='noopener'>CaseMine Order Summary &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 28</strong></td><td style='white-space:nowrap;'>2026-08-05</td><td><span class='badge red'>Defendant</span></td><td>Motion to Stay Nunc Pro Tunc & Motion for Briefing Schedule.</td><td><a href='https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/3r664ti8v6/' target='_blank' rel='noopener'>PlainSite Full Filing (ECF 28) &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 34</strong></td><td style='white-space:nowrap;'>2026-08-13</td><td><span class='badge green'>Court / Hearing</span></td><td>Status Hearing Transcript: Judge Sullivan warns of potential contempt proceedings ('It's not a threat. It's a promise.').</td><td><a href='https://en.wikipedia.org/wiki/Phang_v._Blanche' target='_blank' rel='noopener'>Public Hearing Record &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 42 / 43</strong></td><td style='white-space:nowrap;'>2026-09-16</td><td><span class='badge green'>Court (Sullivan, J.)</span></td><td>Memorandum Opinions & Orders: Grants Motion to Compel; Denies Stay; Orders Certified List by Oct. 1 & Administrative Record by Oct. 15; rejects DOJ refusal to review foreign-language records.</td><td><a href='https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2026cv01417/291779/43/' target='_blank' rel='noopener'>Justia Full Opinion (ECF 43) &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 44 / 45</strong></td><td style='white-space:nowrap;'>2026-09-17</td><td><span class='badge red'>Defendant / Clerk</span></td><td>Notice of Appeal to D.C. Circuit (docketed as USCA No. 26-5299) and Transmission of Notice of Appeal & Docket Sheet.</td><td><a href='https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/3ziwz03ecu-1/' target='_blank' rel='noopener'>PlainSite Docket Record &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 46 / 49</strong></td><td style='white-space:nowrap;'>2026-09-21</td><td><span class='badge green'>Court (Sullivan, J.)</span></td><td>Order Denying Defendant's Partial Motion to Stay Pending Appeal.</td><td><a href='https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/3ziwz03ecu-1/' target='_blank' rel='noopener'>PlainSite Docket Record &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 57</strong></td><td style='white-space:nowrap;'>2026-10-09</td><td><span class='badge green'>Court (Sullivan, J.)</span></td><td>In Camera Review Order covering handwritten FBI notes (EFTA01245620, EFTA02858481, EFTA02858491); finds improper redaction of chain-of-custody numbers.</td><td><a href='https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/40e7kyhs1n/' target='_blank' rel='noopener'>PlainSite Record (ECF 57) &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 58</strong></td><td style='white-space:nowrap;'>2026-10-13</td><td><span class='badge red'>Defendant</span></td><td>Reply to Opposition to Motion for Miscellaneous Relief (re ECF No. 51).</td><td><a href='https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/3ziwz03ecu-1/' target='_blank' rel='noopener'>PlainSite Full Filing (ECF 58) &rarr;</a></td></tr>
+<tr><td><strong>USCA 26-5299 / 26-5334</strong></td><td style='white-space:nowrap;'>2026-10-28</td><td><span class='badge green'>D.C. Circuit</span></td><td>Per Curiam Order Denying Defendant's Emergency Motion for Stay Pending Appeal.</td><td><a href='https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf' target='_blank' rel='noopener'>Official D.C. Cir. Order PDF &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 64</strong></td><td style='white-space:nowrap;'>2026-11-12</td><td><span class='badge green'>Court (Sullivan, J.)</span></td><td>District Court Enforcement Order (appealed by Defendant in ECF No. 67; underlying PDF pending direct PACER retrieval).</td><td><a href='https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE' target='_blank' rel='noopener'>PacerMonitor Docket &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 67 / 68</strong></td><td style='white-space:nowrap;'>2026-11-17</td><td><span class='badge red'>Defendant</span></td><td>Third Notice of Appeal (as to ECF No. 64) & Filing of Administrative Record with Certification and List of Contents.</td><td><a href='https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE' target='_blank' rel='noopener'>PacerMonitor Docket &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 69 / USCA 26-5389</strong></td><td style='white-space:nowrap;'>2026-11-19</td><td><span class='badge green'>Clerk / D.C. Circuit</span></td><td>Transmission of Third Notice of Appeal & Docket Sheet; docketed as USCA Case No. 26-5389.</td><td><a href='https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE' target='_blank' rel='noopener'>PacerMonitor Docket &rarr;</a></td></tr>
+<tr><td><strong>ECF No. 70 / 71</strong></td><td style='white-space:nowrap;'>2026-12-01</td><td><span class='badge red'>Defendant / Clerk</span></td><td>Notice of Appeal to D.C. Circuit & Transmission of Notice of Appeal, Order Appealed (Memorandum Opinion), and Docket Sheet to USCA.</td><td><a href='https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE' target='_blank' rel='noopener'>PacerMonitor Docket (Dec. 1, 2026) &rarr;</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0 0 0.5rem 0; color:#fff; font-weight:700;">EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT &mdash; VERSION 3.1 (2026)</p>
+    <p style="margin:0;"><strong>Non-Practicing Research &amp; Governance Notice:</strong> Independent primary-source public-records research and statutory tracking compiled by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors (2026). This portal does not constitute legal advice, formal legal representation, or an official court filing. All cited statutory, judicial, and archival authorities include direct live links to primary sources or standalone PDFs.</p>
+  </div>
+</footer>
+
+<script>
+function filterTable(inputId, tableId) {
+  const q = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

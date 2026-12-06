@@ -1,787 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Epstein Evidence">
-<meta name="theme-color" content="#0F2942">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<title>Epstein Evidence, Oversight and Enforcement — Version 3.0</title>
-<style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Congress — Article I Enforcement &mdash; EPSTEIN EVIDENCE V3.1</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
 :root {
-  --navy: #0F2942;
-  --navy-dark: #0B192C;
-  --blue: #1D4ED8;
-  --blue-soft: #EFF6FF;
-  --crimson: #B91C1C;
-  --crimson-soft: #FEF2F2;
-  --amber: #B45309;
-  --amber-soft: #FFFBEB;
-  --green: #047857;
-  --green-soft: #ECFDF5;
+  --navy: #0f172a;
+  --navy-mid: #1e293b;
   --slate: #334155;
-  --muted: #64748B;
-  --border: #CBD5E1;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --crimson: #991b1b;
+  --emerald: #065f46;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
-  color: #0F172A;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-
-/* Subtle Diagonal Watermark Layer (No visible label text) */
-.wm-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  align-items: center;
-  justify-items: center;
-  opacity: 0.048;
-}
-.wm-item {
-  transform: rotate(-28deg);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--navy);
-  white-space: nowrap;
-  user-select: none;
+  line-height: 1.55;
 }
-
-/* Top Navigation */
-.top-nav {
-  background: var(--navy-dark);
-  border-bottom: 1px solid #1E293B;
-  padding: 0.65rem 1rem;
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 1px solid #334155;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 50;
 }
-.top-nav-inner {
-  max-width: 1180px;
+.topbar-inner {
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0.75rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 .brand {
-  color: #93C5FD;
-  font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #e2e8f0;
   text-transform: uppercase;
-  margin-right: auto;
-  padding-right: 0.75rem;
 }
-.nav-link {
-  color: #E2E8F0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.32rem 0.7rem;
-  border-radius: 6px;
-  transition: background 0.15s;
-}
-.nav-link:hover { background: rgba(255,255,255,0.12); }
-.nav-link.active { background: var(--blue); color: #FFFFFF; }
-
-/* Page Header */
-.hero {
-  background: linear-gradient(135deg, var(--navy) 0%, #163A5F 100%);
-  color: #FFFFFF;
-  padding: 2rem 1rem 1.85rem;
-  border-bottom: 4px solid #3B82F6;
-}
-.wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-.hero h1 {
-  font-size: clamp(1.45rem, 3vw, 2.05rem);
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  margin-bottom: 0.45rem;
-}
-.hero .lead {
-  font-size: 0.95rem;
-  color: #DBEAFE;
-  max-width: 820px;
-}
-
-main.wrap {
-  padding: 1.75rem 1rem 3rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* Cards & Buttons */
-.section-heading {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--navy);
-  margin: 0 0 0.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.section-heading::before {
-  content: "";
-  width: 4px;
-  height: 20px;
-  background: var(--blue);
-  border-radius: 2px;
-  display: inline-block;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
-  margin-bottom: 1.15rem;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.58rem 1rem;
-  border-radius: 8px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.15s ease;
-}
-.btn-primary { background: var(--blue); color: #FFFFFF; }
-.btn-primary:hover { background: #1E40AF; }
-.btn-navy { background: var(--navy); color: #FFFFFF; }
-.btn-navy:hover { background: #0B192C; }
-.btn-crimson { background: var(--crimson); color: #FFFFFF; }
-.btn-crimson:hover { background: #991B1B; }
-.btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
-.btn-outline:hover { background: #F1F5F9; }
-
-.badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-}
-.badge-blue { background: var(--blue-soft); color: var(--blue); }
-.badge-red { background: var(--crimson-soft); color: var(--crimson); }
-.badge-amber { background: var(--amber-soft); color: var(--amber); }
-.badge-green { background: var(--green-soft); color: var(--green); }
-.badge-slate { background: #F1F5F9; color: var(--slate); }
-
-.filter-bar {
+.nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
-  padding: 0.75rem 1rem;
-  background: #F1F5F9;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 1.25rem;
+  gap: 0.35rem;
 }
-.filter-btn {
-  background: #FFFFFF;
-  color: var(--slate);
-  border: 1px solid var(--border);
-  padding: 0.4rem 0.75rem;
-  border-radius: 7px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.filter-btn:hover { background: #E2E8F0; }
-.filter-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-.search-input {
-  margin-left: auto;
-  padding: 0.42rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 7px;
+.nav a {
+  color: #cbd5e1;
   font-size: 0.82rem;
-  min-width: 220px;
-  background: #FFFFFF;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
 }
-
-/* Static Bottom Footer with 2026 & Non-Practicing Notice */
-footer.site-footer {
-  background: var(--navy-dark);
-  color: #CBD5E1;
-  border-top: 3px solid #1E293B;
-  padding: 1.5rem 1rem;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  position: relative;
-  z-index: 2;
+.nav a:hover, .nav a.active {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
 }
-.footer-grid {
-  max-width: 1180px;
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 2.25rem 1.25rem;
+}
+.container {
+  max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+  padding: 1.5rem 1.25rem;
 }
-.footer-bottom-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid #1E293B;
-  color: #94A3B8;
-  font-weight: 700;
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-
-@media (max-width: 768px) {
-  .search-input { width: 100%; margin-left: 0; }
-  .brand { width: 100%; margin-bottom: 0.25rem; }
+.hero p {
+  margin: 0;
+  color: #cbd5e1;
+  max-width: 78ch;
+  font-size: 0.98rem;
 }
-@media print {
-  .top-nav, .filter-bar, .no-print { display: none !important; }
-  body { background: #FFFFFF; }
-  .wm-layer { opacity: 0.07; }
-}
-
-
-/* Quote + Live Counter Side-by-Side Hero Band */
 .quote-counter-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 1.25rem;
-  margin-bottom: 1.85rem;
-  align-items: stretch;
+  margin-bottom: 1.5rem;
 }
-.quote-card {
-  background: #FFFFFF;
+@media (max-width: 820px) {
+  .quote-counter-grid { grid-template-columns: 1fr; }
+}
+.panel {
+  background: var(--card);
   border: 1px solid var(--border);
-  border-left: 5px solid var(--navy);
-  border-radius: 12px;
-  padding: 1.35rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-shadow: 0 2px 10px rgba(15, 41, 66, 0.05);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
-.quote-label {
+.panel-dark {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.eyebrow {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--blue);
-  margin-bottom: 0.45rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
 }
+.panel-dark .eyebrow { color: #93c5fd; }
 .quote-text {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--navy-dark);
-  font-style: italic;
-  line-height: 1.5;
-  margin-bottom: 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0.25rem 0 0.4rem 0;
 }
 .quote-attr {
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.counter-card {
-  background: linear-gradient(145deg, #0F2942 0%, #1E3A5F 100%);
-  color: #FFFFFF;
-  border-radius: 12px;
-  padding: 1.35rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(15, 41, 66, 0.14);
-  border: 1px solid #1E3A5F;
-}
-.counter-label {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #93C5FD;
-  margin-bottom: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin: 0 0 0.6rem 0;
 }
 .counter-boxes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-  margin-bottom: 0.7rem;
+  gap: 0.65rem;
+  margin: 0.75rem 0;
 }
-.c-box {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(147, 197, 253, 0.25);
+.cbox {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid #475569;
   border-radius: 8px;
-  padding: 0.65rem 0.4rem;
+  padding: 0.65rem 0.5rem;
   text-align: center;
 }
-.c-num {
-  display: block;
-  font-size: 1.65rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #FFFFFF;
-  font-variant-numeric: tabular-nums;
-}
-.c-unit {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #BFDBFE;
-  font-weight: 700;
-}
-.counter-sub {
-  font-size: 0.75rem;
-  color: #DBEAFE;
-  line-height: 1.4;
-}
-
-/* 5 Primary Landing Page Buttons Grid */
-.portal-grid {
+.cbox-num { font-size: 1.65rem; font-weight: 800; color: #fff; line-height: 1.1; }
+.cbox-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-top: 0.2rem; }
+.cards-5 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
-  margin-bottom: 2.2rem;
-}
-.portal-btn-card {
-  background: #FFFFFF;
-  border: 1.5px solid var(--border);
-  border-top: 4px solid var(--blue);
-  border-radius: 12px;
-  padding: 1.2rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
-}
-.portal-btn-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(15, 41, 66, 0.10);
-  border-color: var(--blue);
-}
-.portal-btn-card.red-top { border-top-color: var(--crimson); }
-.portal-btn-card.amber-top { border-top-color: var(--amber); }
-.portal-btn-card.green-top { border-top-color: var(--green); }
-.portal-btn-card.navy-top { border-top-color: var(--navy); }
-.p-title {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--navy);
-  line-height: 1.25;
-}
-.p-desc {
-  font-size: 0.8rem;
-  color: var(--slate);
-  line-height: 1.45;
-  flex: 1;
-}
-.p-cta {
-  margin-top: 0.45rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--blue);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-.portal-btn-card.red-top .p-cta { color: var(--crimson); }
-
-/* Interactive 5-Metric Accountability Chart */
-.chart-section {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: 0 3px 12px rgba(15, 41, 66, 0.05);
   margin-bottom: 1.75rem;
 }
-.chart-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-.chart-sub {
-  font-size: 0.84rem;
-  color: var(--muted);
-}
-.metric-bars {
+@media (max-width: 1050px) { .cards-5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards-5 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-}
-.m-row {
-  border: 1.5px solid #E2E8F0;
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  background: #F8FAFC;
-}
-.m-row:hover { border-color: #93C5FD; background: #FFFFFF; }
-.m-row.active { border-color: var(--blue); background: #EFF6FF; box-shadow: 0 2px 8px rgba(29, 78, 216, 0.08); }
-.m-top {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
 }
-.m-label {
-  font-size: 0.88rem;
+.card h3 { margin: 0.25rem 0 0.45rem 0; font-size: 1rem; color: var(--navy); }
+.card p { margin: 0 0 0.85rem 0; font-size: 0.85rem; color: var(--slate); }
+.card-link { font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+.section-title {
+  font-size: 1.15rem;
   font-weight: 800;
-  color: var(--navy);
+  margin: 0 0 0.75rem 0;
+  padding-left: 0.65rem;
+  border-left: 4px solid var(--accent);
 }
-.m-val {
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--crimson);
+.chart-bar-row {
+  margin-bottom: 0.85rem;
 }
-.m-val.green { color: var(--green); }
-.m-track {
-  height: 14px;
-  background: #E2E8F0;
+.chart-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.bar-track {
+  background: #e2e8f0;
   border-radius: 999px;
+  height: 12px;
   overflow: hidden;
 }
-.m-fill {
+.bar-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.5s ease;
+  background: var(--accent);
 }
-.detail-drawer {
-  margin-top: 1.25rem;
-  padding: 1.15rem 1.25rem;
-  background: #0F2942;
-  color: #F8FAFC;
-  border-radius: 10px;
-  border-left: 5px solid #3B82F6;
+.bar-fill.crimson { background: var(--crimson); }
+.bar-fill.emerald { background: var(--emerald); }
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
-.detail-drawer h3 {
-  font-size: 0.98rem;
-  margin-bottom: 0.4rem;
-  color: #FFFFFF;
+@media (max-width: 850px) { .grid-3 { grid-template-columns: 1fr; } }
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #1e3a8a;
 }
-.detail-drawer p {
-  font-size: 0.84rem;
-  color: #E2E8F0;
-  margin-bottom: 0.65rem;
-  line-height: 1.5;
-}
-.detail-links {
+.badge.red { background: #fee2e2; color: #991b1b; }
+.badge.green { background: #d1fae5; color: #065f46; }
+.search-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+  margin-bottom: 1rem;
 }
-.detail-links a {
-  font-size: 0.78rem;
+.search-bar input, .search-bar select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  background: #fff;
+}
+.search-bar input { flex: 1; min-width: 220px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.86rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
   font-weight: 700;
-  color: #93C5FD;
-  border-bottom: 1px dotted #93C5FD;
-}
-.detail-links a:hover { color: #FFFFFF; }
-
-/* Quick Install Hint for iOS */
-.ios-hint {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  border-radius: 10px;
-  padding: 0.85rem 1.1rem;
-  font-size: 0.82rem;
   color: var(--navy);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-
-@media (max-width: 820px) {
-  .quote-counter-grid { grid-template-columns: 1fr; }
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+footer {
+  margin-top: 2.5rem;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 1.5rem 1.25rem;
+  font-size: 0.8rem;
+}
+footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 </style>
 </head>
 <body>
-<div class="wm-layer" aria-hidden="true">
-  <div class="wm-item">THE WABASHA GROUP LLC</div>
-  <div class="wm-item">INDEPENDENT POLICY RESEARCH</div>
-  <div class="wm-item">THE WABASHA GROUP LLC</div>
-  <div class="wm-item">INDEPENDENT POLICY RESEARCH</div>
-  <div class="wm-item">THE WABASHA GROUP LLC</div>
-  <div class="wm-item">INDEPENDENT POLICY RESEARCH</div>
-  <div class="wm-item">THE WABASHA GROUP LLC</div>
-  <div class="wm-item">INDEPENDENT POLICY RESEARCH</div>
-  <div class="wm-item">THE WABASHA GROUP LLC</div>
-  <div class="wm-item">INDEPENDENT POLICY RESEARCH</div>
-  <div class="wm-item">THE WABASHA GROUP LLC</div>
-  <div class="wm-item">INDEPENDENT POLICY RESEARCH</div>
-</div>
-<nav class="top-nav" aria-label="Main Navigation">
-  <div class="top-nav-inner">
-    <a class="brand" href="index.html">EPSTEIN EVIDENCE • V3.0</a>
-    <a class="nav-link active" href="index.html">Home</a>
-    <a class="nav-link" href="people-institutions/index.html">People & Institutions</a>
-    <a class="nav-link" href="top-10-missing/index.html">Top 10 Missing</a>
-    <a class="nav-link" href="top-5-destroyed/index.html">Top 5 Destroyed</a>
-    <a class="nav-link" href="us-congress/index.html">US Congress</a>
-    <a class="nav-link" href="phang-v-blanche/index.html">Phang v Blanche</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT</h1>
-    <p class="lead">Plain-English public-records verification portal tracking withheld Epstein evidence, destroyed holdings, congressional enforcement under EFTA II (H.R. 185), and federal court proceedings in <em>Phang v. Blanche</em>.</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">EPSTEIN EVIDENCE &bull; V3.1</div>
+    <nav class="nav">
+      <a href="/index.html" class="">Home</a>
+      <a href="/people-institutions/index.html" class="">People &amp; Institutions</a>
+      <a href="/top-10-missing/index.html" class="">Top 10 Missing</a>
+      <a href="/silent-removals/index.html" class="">Silent Removals</a>
+      <a href="/top-5-destroyed/index.html" class="">Top 5 Destroyed</a>
+      <a href="/us-congress/index.html" class="active">US Congress</a>
+      <a href="/phang-v-blanche/index.html" class="">Phang v Blanche</a>
+      <a href="/phang-v-blanche/docket.html" class="">Full Phang Docket</a>
+      <a href="/master-manifest/index.html" class="">3-Page Manifest</a>
+      <a href="/pdfs/index.html" class="">PDF Vault</a>
+      <a href="/ai-collaboration/index.html" class="">AI Collaboration</a>
+    </nav>
   </div>
 </header>
-
-<main class="wrap">
-  <!-- Trump Quote (Left) + Live EFTA II Counter (Right) -->
-  <section class="quote-counter-grid" aria-label="Public Record Statement and EFTA II Elapsed Counter">
-    <div class="quote-card">
-      <div class="quote-label">Public Record Context &bull; December 2026</div>
-      <div class="quote-text">&ldquo;We have nothing to hide&mdash;release the files, full transparency for the American people.&rdquo;</div>
-      <div class="quote-attr">Public transparency benchmark contrasted against DOJ&rsquo;s EFTA compliance record (~3.5M of &gt;6M responsive pages released; 67,784 HTTP 404 portal removals; House passed EFTA II 419&ndash;4 on Dec. 1, 2026; Senate passed by unanimous consent Dec. 2, 2026).</div>
-    </div>
-
-    <div class="counter-card" aria-live="polite">
-      <div class="counter-label">Time Since Congress Passed EFTA II (H.R. 185)</div>
-      <div class="counter-boxes">
-        <div class="c-box"><span class="c-num" id="cnt-days">--</span><span class="c-unit">Days</span></div>
-        <div class="c-box"><span class="c-num" id="cnt-hours">--</span><span class="c-unit">Hours</span></div>
-        <div class="c-box"><span class="c-num" id="cnt-mins">--</span><span class="c-unit">Minutes</span></div>
-      </div>
-      <div class="counter-sub">Elapsed since final Senate unanimous-consent passage on <strong>December 2, 2026</strong> (following the 419&ndash;4 House vote on Dec. 1, 2026).</div>
-    </div>
-  </section>
-
-  <!-- 5 Main Landing Page Navigation Buttons -->
-  <section class="portal-grid" aria-label="Primary Evidence and Oversight Sections">
-    <a class="portal-btn-card navy-top" href="people-institutions/index.html">
-      <span class="badge badge-slate">12+ Tracked Profiles</span>
-      <div class="p-title">People and Institutions Linked with Epstein</div>
-      <div class="p-desc">Banks, law firms, executors, and key individuals documented in DOJ Data Sets, congressional reports, and court filings.</div>
-      <span class="p-cta">Explore Directory &rarr;</span>
-    </a>
-
-    <a class="portal-btn-card amber-top" href="top-10-missing/index.html">
-      <span class="badge badge-amber">10 Custody Gaps</span>
-      <div class="p-title">Top 10 Missing Epstein Evidence</div>
-      <div class="p-desc">Unacknowledged, unreviewed, and unreconciled holdings from FBI file 50D-NY-3027571&mdash;from seizure to current resting spot.</div>
-      <span class="p-cta">View Top 10 Missing &rarr;</span>
-    </a>
-
-    <a class="portal-btn-card red-top" href="top-5-destroyed/index.html">
-      <span class="badge badge-red">5 Spoliation Cases</span>
-      <div class="p-title">Top 5 Destroyed Epstein Evidence</div>
-      <div class="p-desc">Destroyed MCC master tapes, server-wiping inquiries, silent portal deletions, overwritten cell video, and pre-warrant PC removals.</div>
-      <span class="p-cta">View Top 5 Destroyed &rarr;</span>
-    </a>
-
-    <a class="portal-btn-card green-top" href="us-congress/index.html">
-      <span class="badge badge-green">Article I Enforcement</span>
-      <div class="p-title">US Congress</div>
-      <div class="p-desc">EFTA I &amp; EFTA II (H.R. 185), Four-Track enforcement blueprint, EO 14438 contractor rules, and 7-day Member access triggers.</div>
-      <span class="p-cta">Open Congressional Hub &rarr;</span>
-    </a>
-
-    <a class="portal-btn-card" href="phang-v-blanche/index.html">
-      <span class="badge badge-blue">D.D.C. 1:26-cv-01417</span>
-      <div class="p-title">Phang v Blanche</div>
-      <div class="p-desc">Federal court docket before Judge Emmet G. Sullivan, Special Master &amp; USMS custodial relief, and AG conflict timeline.</div>
-      <span class="p-cta">Open Court Suite &rarr;</span>
-    </a>
-  </section>
-
-  <!-- Interactive 5-Metric Accountability Chart -->
-  <section class="chart-section" aria-label="Interactive Epstein Accountability Chart">
-    <div class="chart-header">
-      <div>
-        <h2 class="section-heading" style="margin-bottom:0.25rem;">Interactive Accountability Snapshot</h2>
-        <div class="chart-sub">Click any bar below to inspect the primary-source baseline, methodology, and verification tag.</div>
-      </div>
-      <span class="badge badge-blue">Interactive &bull; Click Any Metric</span>
-    </div>
-
-    <div class="metric-bars" id="metricBars">
-      <div class="m-row active" data-idx="0" role="button" tabindex="0">
-        <div class="m-top">
-          <span class="m-label">1. Verified Pieces of Evidence Not Produced</span>
-          <span class="m-val">10 Major Blocks &bull; 67,784 Removals &bull; ~2.5M Pages</span>
-        </div>
-        <div class="m-track"><div class="m-fill" style="width:94%; background:#B91C1C;"></div></div>
-      </div>
-
-      <div class="m-row" data-idx="1" role="button" tabindex="0">
-        <div class="m-top">
-          <span class="m-label">2. Estimated Hours of Videos Not Produced</span>
-          <span class="m-val">1,000+ Est. Hours (10.5+ TB Unreviewed Tapes &amp; Discs)</span>
-        </div>
-        <div class="m-track"><div class="m-fill" style="width:78%; background:#D97706;"></div></div>
-      </div>
-
-      <div class="m-row" data-idx="2" role="button" tabindex="0">
-        <div class="m-top">
-          <span class="m-label">3. Estimated Co-Conspirators Not Indicted</span>
-          <span class="m-val">10+ Tracked Individuals (0 New Indictments)</span>
-        </div>
-        <div class="m-track"><div class="m-fill" style="width:62%; background:#1D4ED8;"></div></div>
-      </div>
-
-      <div class="m-row" data-idx="3" role="button" tabindex="0">
-        <div class="m-top">
-          <span class="m-label">4. Estimated Lies / False Statements Under Oath (Blanche, Bondi &amp; Patel)</span>
-          <span class="m-val">12+ Tracked Contradictions (Oversight-Flagged)</span>
-        </div>
-        <div class="m-track"><div class="m-fill" style="width:68%; background:#7C2D12;"></div></div>
-      </div>
-
-      <div class="m-row" data-idx="4" role="button" tabindex="0">
-        <div class="m-top">
-          <span class="m-label">5. Persons Currently in Prison for Epstein Crimes</span>
-          <span class="m-val green">1 Person (Ghislaine Maxwell — FPC Bryan)</span>
-        </div>
-        <div class="m-track"><div class="m-fill" style="width:6%; background:#047857;"></div></div>
-      </div>
-    </div>
-
-    <div class="detail-drawer" id="detailDrawer" aria-live="polite"></div>
-  </section>
-
-  <!-- iOS Home Screen Install Tip -->
-  <div class="ios-hint no-print">
-    <div><strong>Save as an iPhone / iPad App:</strong> Open this site in Safari, tap the <strong>Share</strong> icon, and choose <strong>Add to Home Screen</strong> for a full-screen app icon.</div>
-    <button class="btn btn-navy" onclick="window.print()">Print / Save PDF</button>
+<section class="hero">
+  <div class="hero-inner">
+    <h1>US CONGRESS: ARTICLE I ENFORCEMENT HUB</h1>
+    <p>Bipartisan statutory mandates (EFTA I & EFTA II), contractor oversight conflicts under EO 14438, and 7-day congressional inspection triggers.</p>
   </div>
-</main>
+</section>
+<main class="container">
 
-<footer class="site-footer">
-  <div class="footer-grid">
+<div class="panel" style="margin-bottom:1.25rem;">
+  <div class="eyebrow">Article I Oversight &amp; Statutory Enforcement</div>
+  <p style="margin:0; font-size:0.9rem;">Tracks enacted statutory mandates under <a href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener">EFTA (Pub. L. No. 119-38)</a>, bipartisan passage of EFTA II (H.R. 185), and congressional countermeasures to <a href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener">Executive Order 14438</a>.</p>
+</div>
+<div class="grid-3">
+  <div class="card">
     <div>
-      <strong>Non-Practicing Research Notice:</strong> Prepared by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors. This portal presents strictly independent, non-practicing public-records and legislative research. Nothing on this site constitutes legal advice, formal legal representation, or an official court filing. Primary-verified government records are distinguished from third-party forensic audits and oversight estimates throughout.
+      <span class="badge green">Enacted Law</span>
+      <h3>EFTA I (Pub. L. No. 119-38)</h3>
+      <p>Passed House 427&ndash;1 and Senate unanimously; signed Nov. 19, 2025 with mandatory 30-day disclosure deadline (Dec. 19, 2025) and sworn § 2(c) redaction logs.</p>
     </div>
-    <div class="footer-bottom-bar">
-      <span>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT — VERSION 3.0</span>
-      <span>2026 &bull; The Wabasha Group LLC</span>
+    <a class="card-link" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener">Read Official Statute PDF &rarr;</a>
+  </div>
+  <div class="card">
+    <div>
+      <span class="badge green">Passed Dec. 1&ndash;2, 2026</span>
+      <h3>EFTA II (H.R. 185)</h3>
+      <p>Passed House 419&ndash;4 (Dec. 1, 2026) and Senate by unanimous consent (Dec. 2, 2026); strengthens Member 7-day inspection rights and closes executive-privilege loopholes.</p>
     </div>
+    <a class="card-link" href="/pdfs/01_PHANG_Core_Distribution_Master_V3.1.pdf">Open Statutory Master PDF &rarr;</a>
+  </div>
+  <div class="card">
+    <div>
+      <span class="badge red">Oversight Conflict</span>
+      <h3>Executive Order 14438 Analysis</h3>
+      <p>Signed Nov. 20, 2026; directs federal contractors to report congressional inquiries to the White House, directly affecting e-discovery vendors holding EFTA audit logs.</p>
+    </div>
+    <a class="card-link" href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener">Read EO 14438 Text &rarr;</a>
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0 0 0.5rem 0; color:#fff; font-weight:700;">EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT &mdash; VERSION 3.1 (2026)</p>
+    <p style="margin:0;"><strong>Non-Practicing Research &amp; Governance Notice:</strong> Independent primary-source public-records research and statutory tracking compiled by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors (2026). This portal does not constitute legal advice, formal legal representation, or an official court filing. All cited statutory, judicial, and archival authorities include direct live links to primary sources or standalone PDFs.</p>
   </div>
 </footer>
-
-<script>
-// 1. Live Counter since EFTA II (H.R. 185) Senate passage on Dec 2, 2026 (17:00 UTC)
-const efta2Passed = new Date("2026-12-02T17:00:00Z").getTime();
-function updateCounter() {
-  const now = Date.now();
-  const diff = Math.max(0, now - efta2Passed);
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const mins = Math.floor((diff / (1000 * 60)) % 60);
-  document.getElementById("cnt-days").textContent = days;
-  document.getElementById("cnt-hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("cnt-mins").textContent = String(mins).padStart(2, "0");
-}
-updateCounter();
-setInterval(updateCounter, 30000);
-
-// 2. Interactive 5-Metric Chart Data (Primary-Source Grounded)
-const metrics = [
-  {
-    title: "1. Verified Pieces of Evidence Not Produced [Primary Verified + Forensic Audit]",
-    body: "Sworn litigation records in Phang v. Blanche confirm over 6 million responsive pages were identified while DOJ released roughly 3.5 million pages (~2.5 million pages still unproduced). Across the 152-item 50D-NY-3027571 master audit, 10 major custody blocks remain unacknowledged or unproduced—including 0% of Series 1E, 0% of Series 1D1–1D6 ELSUR recordings, 10.5 TB of unreviewed LTO-6 tapes (1B144–1B145), ~124 unreturned grand jury subpoenas, and 67,784 HTTP 404 removals from justice.gov/epstein.",
-    links: [
-      { text: "Inspect Top 10 Missing Evidence", href: "top-10-missing/index.html" },
-      { text: "DOJ EFTA Public Portal", href: "https://www.justice.gov/epstein" },
-      { text: "DOJ Removal Audit", href: "https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" }
-    ]
-  },
-  {
-    title: "2. Estimated Hours of Videos Not Produced [Oversight Estimate — Exact Runtime Unverified]",
-    body: "Because DOJ has not published a native media runtime index, total withheld video duration is conservatively estimated at 1,000+ hours across: (a) 10.5 TB of unreviewed LTO-6 magnetic tape backups (1B144 & 1B145, stalled at 0% reviewed at FBI WFO CART); (b) 50+ unscanned optical discs logged on 21 'NOT SCANNED' slips in FBI Book 17 (EFTA00004800); (c) withheld 1D5 Bradford, NH FLIR footage; and (d) overwritten July 23, 2019 and failed Aug. 8–10, 2019 MCC New York SHU surveillance footage.",
-    links: [
-      { text: "View Top 10 Missing (1B144/145 & Book 17)", href: "top-10-missing/index.html" },
-      { text: "View Top 5 Destroyed (MCC Video)", href: "top-5-destroyed/index.html" }
-    ]
-  },
-  {
-    title: "3. Estimated Co-Conspirators Not Indicted [Tracked Oversight Estimate]",
-    body: "Zero additional co-conspirators have been federally indicted beyond Jeffrey Epstein (deceased) and Ghislaine Maxwell. This estimate reflects 10+ unindicted figures documented across: (a) the four named co-conspirators shielded by the 2007 Florida NPA; (b) the six previously redacted men read onto the U.S. House floor on Feb. 10, 2026 by Reps. Ro Khanna and Thomas Massie; and (c) financial/estate enablers tracked in Congressional Oversight and DOJ Data Sets.",
-    links: [
-      { text: "Explore People & Institutions Directory", href: "people-institutions/index.html" },
-      { text: "US Congress Oversight Hub", href: "us-congress/index.html" }
-    ]
-  },
-  {
-    title: "4. Estimated Lies / Materially False Statements Under Oath or Official Record (Blanche, Bondi & Patel) [Oversight-Flagged Estimate]",
-    body: "Congressional letters, Senate QFRs, and federal court records flag 12+ documented contradictions between sworn/official statements by AG Todd Blanche, former AG Pam Bondi, and FBI leadership (Kash Patel) and underlying primary records—including DOJ's March 6, 2026 'full compliance' certification despite ~2.5M withheld pages, Rep. Ted Lieu's Feb. 20, 2026 letter regarding false statements by AG Bondi, Blanche's July 15, 2026 Senate QFRs, and undisclosed July 2025 Maxwell transfer/review directives. Formal perjury or EFTA II Sec. 4(f) adjudication remains pending.",
-    links: [
-      { text: "Rep. Lieu Letter on False Statements (PDF)", href: "https://lieu.house.gov/sites/evo-subsites/lieu.house.gov/files/evo-media-document/final-letter-to-dag-todd-blanche-re-false-statements-by-ag-bondi-2.20.26-10.pdf" },
-      { text: "Phang v. Blanche & Conflict Timeline", href: "phang-v-blanche/index.html" }
-    ]
-  },
-  {
-    title: "5. Persons Currently in Prison for Epstein Crimes [Primary Verified: 1]",
-    body: "Exactly one person—Ghislaine Maxwell—is currently incarcerated for federal Epstein trafficking offenses. Following then-DAG Todd Blanche's two-day July 2025 Florida interview of Maxwell, she was transferred on Aug. 1, 2025 from low-security FCI Tallahassee to minimum-security FPC Bryan, Texas, triggering ongoing bicameral oversight inquiries from Sens. Whitehouse and Booker and Reps. Raskin and Garcia.",
-    links: [
-      { text: "View Maxwell & FPC Bryan Record", href: "people-institutions/index.html" },
-      { text: "View Conflict Timeline (Chart 07)", href: "charts/chart-07.html" }
-    ]
-  }
-];
-
-const rows = document.querySelectorAll(".m-row");
-const drawer = document.getElementById("detailDrawer");
-
-function renderDetail(idx) {
-  const m = metrics[idx];
-  const linksHtml = m.links.map(l => {
-    const ext = l.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `<a href="${l.href}"${ext}>${l.text} &nearr;</a>`;
-  }).join("");
-  drawer.innerHTML = `<h3>${m.title}</h3><p>${m.body}</p><div class="detail-links">${linksHtml}</div>`;
-  rows.forEach((r, i) => r.classList.toggle("active", i === idx));
-}
-
-rows.forEach(r => {
-  r.addEventListener("click", () => renderDetail(Number(r.dataset.idx)));
-  r.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); renderDetail(Number(r.dataset.idx)); }
-  });
-});
-renderDetail(0);
-</script>
 </body>
 </html>
