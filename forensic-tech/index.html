@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Forensic Charts &amp; Tech Hub — Epstein Evidence (V3.3)</title>
+<title>Interactive Forensic Charts &amp; Tech Hub — Epstein Evidence (V3.6)</title>
 <style>
   :root { --navy:#0f2942; --navy-dark:#081624; --blue:#1d4ed8; --crimson:#991b1b; --teal:#0f766e; --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --text:#1e293b; --muted:#475569; }
   * { box-sizing:border-box; }
@@ -90,12 +90,20 @@
     .bar-lbl { text-align:left; }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="../apple-touch-icon-precomposed.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#0f2740">
+<meta name="apple-mobile-web-app-title" content="Epstein Evidence">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <button class="sticky-close-btn" aria-label="Close and return" title="Close and return" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='../index.html';}">✕</button>
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Epstein Evidence, Oversight and Enforcement (V3.3) • Forensic Tech &amp; Visual Audits</div>
+    <div class="kicker">Epstein Evidence, Oversight and Enforcement (V3.6) • Forensic Tech &amp; Visual Audits</div>
     <h1>Interactive Forensic Charts &amp; Custody Matrices</h1>
     <p class="sub">All 6 text-native interactive HTML charts covering DOJ/FBI redaction pipelines, audit scrubbing, 67,784 HTTP 404 removals, Blanche–Maxwell–Trump conflict timeline, top 10 unreconciled items, and top 5 destroyed/spoliated items.</p>
     <div class="tab-bar">
@@ -116,16 +124,16 @@
           <h3>Chart 01 — DOJ / FBI Forensic Custody & Redaction Pipeline (2026)</h3>
           <p>Interactive HTML master mapping the 50D-NY-3027571 custody chain, Winchester U-Haul transfer, and 24-FOIA-exemption redaction pipeline.</p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1uNZ4wsivbr_SccqEaD1kQg86z8MQRIix/view" target="_blank" rel="noopener noreferrer">Open Interactive Chart ↗</a>
+            <a class="btn btn-primary" href="../charts/chart-01.html">Open Interactive Chart ↗</a>
           </div>
         </div>
 
         <div class="card chart-card">
           <div class="card-top"><span class="badge badge-teal">Interactive HTML Chart</span></div>
           <h3>Chart 02 — DOJ / FBI Permissions, Delegations & Audit Scrubbing Matrix (2026)</h3>
-          <p>Interactive HTML matrix detailing EFTA01649024 reviewer-name scrubbing, Everlaw Notes disabling, and delegation gaps.</p>
+          <p>Interactive HTML matrix detailing <a href="../viewer.html?src=primary-pdfs/EFTA01649024.pdf&title=EFTA01649024.pdf">EFTA01649024</a> reviewer-name scrubbing, Everlaw Notes disabling, and delegation gaps.</p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1QOClnt4mJgCbzzjFAEV2BpJ-y4kiJTtp/view" target="_blank" rel="noopener noreferrer">Open Interactive Chart ↗</a>
+            <a class="btn btn-primary" href="../charts/chart-02.html">Open Interactive Chart ↗</a>
           </div>
         </div>
 
@@ -134,7 +142,7 @@
           <h3>Chart 03 — DOJ EFTA Deletions, Byte Alterations & Forensic Gaps Audit (2026)</h3>
           <p>Interactive HTML forensic breakdown of 67,784 HTTP 404 removals, 23,989 unlogged byte shifts, and 10.5 TB unreviewed LTO-6 tapes.</p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1TSCHRoxOtWsNA0Iwn14fKGLGEEzdt7-D/view" target="_blank" rel="noopener noreferrer">Open Interactive Chart ↗</a>
+            <a class="btn btn-primary" href="../charts/chart-03.html">Open Interactive Chart ↗</a>
           </div>
         </div>
 
@@ -143,7 +151,7 @@
           <h3>Chart 07 — EFTA Corpus Alteration Audit & Blanche–Maxwell–Trump Conflict Timeline (2023–2026)</h3>
           <p>Interactive HTML dual-panel timeline pairing corpus attrition metrics with AG Blanche's prior representation, July 2025 Maxwell interview, FPC Bryan transfer, and EFTA II passage.</p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1Y9x1d-12jKLoU0JjEVRDNbNCEpryQEX1/view" target="_blank" rel="noopener noreferrer">Open Interactive Chart ↗</a>
+            <a class="btn btn-primary" href="../charts/chart-07.html">Open Interactive Chart ↗</a>
           </div>
         </div>
 
@@ -152,7 +160,7 @@
           <h3>Chart 08A — Top 10 Unacknowledged / Unreconciled Evidence Items: Seizure to Current Resting Spot</h3>
           <p>Interactive HTML custody matrix tracking 1B144–1B145, 1B76–1B79, 1D1–1D6, Series 1E, and unlisted 1B147–1B148.</p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1a89BQgycTSbQNis8qkdKsnAdFjyhO_4p/view" target="_blank" rel="noopener noreferrer">Open Interactive Chart ↗</a>
+            <a class="btn btn-primary" href="../charts/chart-08a.html">Open Interactive Chart ↗</a>
           </div>
         </div>
 
@@ -161,7 +169,7 @@
           <h3>Chart 08B — Top 5 Destroyed / Spoliated Evidence Items Showing Bad-Faith Indicators (2005–2026)</h3>
           <p>Interactive HTML spoliation matrix covering MCC 1B60 LTO-6 destruction, NARA UD-2025-0040 server wiping, 67,784 404 removals, MCC cell video loss, and 2005 Palm Beach PCs.</p>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1DLsHoE5D5Qy3vUC5wyO3razFyAX3wHZp/view" target="_blank" rel="noopener noreferrer">Open Interactive Chart ↗</a>
+            <a class="btn btn-primary" href="../charts/chart-08b.html">Open Interactive Chart ↗</a>
           </div>
         </div></div>
   </section>
