@@ -1,10 +1,7 @@
-EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT — VERSION 3.7 (LABELED EFTA BUTTONS + 14-PROFILE DIRECTORY)
-0-Credit Deployment Instructions (GitHub Auto-Deploy to epsteinevidence.netlify.app)
-====================================================================================================
+EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT — VERSION 3.8 (DIRECT LIVE DOJ PDF LINKS)
+0-Credit Deployment Instructions (GitHub Auto-Deploy or Netlify Drop)
+=====================================================================================
 
-1. Unzip EPSTEIN_EVIDENCE_Portal_V3.7_Website.zip on your Mac.
-2. Open: https://github.com/wabashagroup-cmd/epsteinevidence
-3. Click "Add file" -> "Upload files".
-4. Drag ALL files and folders inside the unzipped folder into the GitHub upload box.
-5. Type "Version 3.7 — Labeled EFTA Buttons + 14-Profile People & Institutions" and click "Commit changes".
-6. Drop your downloaded DOJ EFTA PDFs into the primary-pdfs/ folder in GitHub (matching primary-pdfs/PRIMARY_PDFS_CHECKLIST.txt).
+1. Unzip 000_ATTACH_NOW_EPSTEIN_EVIDENCE_Portal_V3.8_Website.zip on your Mac.
+2. Deploy to epsteinevidence.netlify.app (via GitHub wabashagroup-cmd/epsteinevidence OR Netlify "Drop new files").
+3. All 46 EFTA PDF buttons now link DIRECTLY to official justice.gov/epstein/files/DataSet PDFs — zero manual PDF uploads required.
