@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chart 03 — DOJ EFTA Deletions, Byte Alterations & Forensic Gaps Audit (2026) — Epstein Evidence (V3.6)</title>
+<title>Chart 03 — DOJ EFTA Deletions, Byte Alterations & Forensic Gaps Audit (2026) — Epstein Evidence (V3.7)</title>
 <style>
   :root { --navy:#0f2942; --navy-dark:#081624; --blue:#1d4ed8; --crimson:#991b1b; --teal:#0f766e; --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --text:#1e293b; --muted:#475569; }
   * { box-sizing:border-box; }
@@ -28,6 +28,13 @@
   footer.static-notice { background:#0f172a; color:#cbd5e1; font-size:.78rem; padding:1.25rem 1rem; border-top:3px solid #1e3a5f; }
   footer.static-notice strong { color:#fff; }
   .sticky-close-btn { position:fixed; top:12px; right:12px; z-index:10000; width:38px; height:38px; border-radius:50%; background:#dc2626; color:#fff; border:2px solid #fff; font-size:1.05rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,.35); }
+
+  .pills { display:flex; flex-direction:column; gap:.5rem; }
+  .efta-item { background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:.48rem .62rem; }
+  .efta-label { font-size:.75rem; font-weight:700; color:#334155; margin-bottom:.3rem; line-height:1.3; }
+  .pill { display:inline-flex; align-items:center; padding:.28rem .62rem; border-radius:5px; font-size:.75rem; font-weight:700; text-decoration:none; background:#1d4ed8; color:#fff; border:none; }
+  .pill:hover { background:#0f2942; color:#fff; }
+
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
@@ -42,7 +49,7 @@
 <button class="sticky-close-btn" aria-label="Close and return" title="Close and return" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='../index.html';}">✕</button>
 <header>
   <div class="wrap">
-    <div class="kicker">Epstein Evidence, Oversight and Enforcement (V3.6) • Direct Primary-Source PDFs</div>
+    <div class="kicker">Epstein Evidence, Oversight and Enforcement (V3.7) • Direct Primary-Source PDFs</div>
     <h1>Chart 03 — DOJ EFTA Deletions, Byte Alterations & Forensic Gaps Audit (2026)</h1>
     <p>Forensic breakdown of 67,784 HTTP 404 removals, 23,989 unlogged byte shifts, NARA server-wiping inquiry UD-2025-0040, and 16 unexamined 2005 EnCase DVD-Rs.</p>
     <div class="nav-bar">
@@ -56,17 +63,17 @@
         <div class="card">
           <h3>DEL-01: NARA Unauthorized-Disposition Inquiry UD-2025-0040</h3>
           <p>April 2025 NARA inquiry probing alleged wiping/destruction of FBI Epstein servers.</p>
-          <div class="pills"><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA00172146.pdf&title=EFTA00172146.pdf" title="NARA Server-Destruction Inquiry UD-2025-0040">EFTA00172146 (PDF) ↗</a><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01660622.pdf&title=EFTA01660622.pdf" title="21-Page Post-July 25, 2025 FBI Executive Briefing">EFTA01660622 (PDF) ↗</a></div>
+          <div class="pills"><div class="efta-item"><div class="efta-label">NARA Server-Destruction Inquiry UD-2025-0040</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA00172146.pdf&title=EFTA00172146.pdf" title="NARA Server-Destruction Inquiry UD-2025-0040">EFTA00172146 (PDF) ↗</a></div><div class="efta-item"><div class="efta-label">21-Page Post-July 25, 2025 FBI Executive Briefing</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01660622.pdf&title=EFTA01660622.pdf" title="21-Page Post-July 25, 2025 FBI Executive Briefing">EFTA01660622 (PDF) ↗</a></div></div>
         </div>
         <div class="card">
           <h3>DEL-02: 16 Unexamined 2005 Palm Beach EnCase DVD-Rs</h3>
           <p>16 Verbatim DVD-Rs containing the ~2005 Palm Beach residence EnCase computer image never examined by federal authorities.</p>
-          <div class="pills"><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA00015823.pdf&title=EFTA00015823.pdf" title="16 Unexamined 2005 Palm Beach EnCase DVD-Rs">EFTA00015823 (PDF) ↗</a><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01660648.pdf&title=EFTA01660648.pdf" title="Palm Beach Staff Computer SITREP (3,242 Keyword Hits)">EFTA01660648 (PDF) ↗</a></div>
+          <div class="pills"><div class="efta-item"><div class="efta-label">16 Unexamined 2005 Palm Beach EnCase DVD-Rs</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA00015823.pdf&title=EFTA00015823.pdf" title="16 Unexamined 2005 Palm Beach EnCase DVD-Rs">EFTA00015823 (PDF) ↗</a></div><div class="efta-item"><div class="efta-label">Palm Beach Staff Computer SITREP (3,242 Keyword Hits)</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01660648.pdf&title=EFTA01660648.pdf" title="Palm Beach Staff Computer SITREP (3,242 Keyword Hits)">EFTA01660648 (PDF) ↗</a></div></div>
         </div>
         <div class="card">
           <h3>DEL-03: 67,784 Confirmed .gov HTTP 404 Removals & 10.5 TB Backlog</h3>
           <p>Silent portal retractions without EFTA § 2(c)(2) Federal Register notices paired with 10.5 TB of LTO-6 tapes stalled at 0% reviewed.</p>
-          <div class="pills"><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01657136.pdf&title=EFTA01657136.pdf" title="DOJ IMD Dashboard: 10.5 TB LTO-6 at 0% / Reviewers Cut 34→4">EFTA01657136 (PDF) ↗</a><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01649116.pdf&title=EFTA01649116.pdf" title="WFO CART 14.6 TB LTO-6 Unpack (1B144 & 1B145)">EFTA01649116 (PDF) ↗</a><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA02730274.pdf&title=EFTA02730274.pdf" title="Winchester 'THE BIG E' 113,623-TIF Digitization Manifest">EFTA02730274 (PDF) ↗</a></div>
+          <div class="pills"><div class="efta-item"><div class="efta-label">DOJ IMD Dashboard: 10.5 TB LTO-6 at 0% / Reviewers Cut 34→4</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01657136.pdf&title=EFTA01657136.pdf" title="DOJ IMD Dashboard: 10.5 TB LTO-6 at 0% / Reviewers Cut 34→4">EFTA01657136 (PDF) ↗</a></div><div class="efta-item"><div class="efta-label">WFO CART 14.6 TB LTO-6 Unpack (1B144 & 1B145)</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA01649116.pdf&title=EFTA01649116.pdf" title="WFO CART 14.6 TB LTO-6 Unpack (1B144 & 1B145)">EFTA01649116 (PDF) ↗</a></div><div class="efta-item"><div class="efta-label">Winchester 'THE BIG E' 113,623-TIF Digitization Manifest</div><a class="pill" href="../viewer.html?src=primary-pdfs/EFTA02730274.pdf&title=EFTA02730274.pdf" title="Winchester 'THE BIG E' 113,623-TIF Digitization Manifest">EFTA02730274 (PDF) ↗</a></div></div>
         </div></div>
 </main>
 <footer class="static-notice">
