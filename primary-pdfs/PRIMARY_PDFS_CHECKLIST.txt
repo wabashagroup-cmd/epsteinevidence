@@ -1,4 +1,4 @@
-EPSTEIN EVIDENCE PORTAL V3.5 — SELF-HOSTED PRIMARY-SOURCE PDF CHECKLIST
+EPSTEIN EVIDENCE PORTAL V4.0 — SELF-HOSTED PRIMARY-SOURCE PDF CHECKLIST
 Drop your downloaded DOJ/EFTA PDFs into this primary-pdfs/ folder in GitHub using these exact filenames:
 ============================================================================================
 [ ] EFTA01660646.pdf  —  Unlisted 1B147 & 1B148 CART Transfer (Sept. 18, 2025)
