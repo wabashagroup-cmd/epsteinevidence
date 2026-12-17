@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PHANG Master Evidence &amp; Statutory Portal — Version 4.0 (Verified Live-Link &amp; Audit-Reconciled Edition)</title>
+<style>
+:root{
+ --navy:#1B365D;
+ --navy-dark:#0F172A;
+ --blue:#1D4ED8;
+ --blue-light:#EFF6FF;
+ --slate:#334155;
+ --muted:#64748B;
+ --bg:#F8FAFC;
+ --card:#FFFFFF;
+ --border:#CBD5E1;
+ --green:#047857;
+ --green-bg:#ECFDF5;
+ --amber:#B45309;
+ --amber-bg:#FFFBEB;
+ --red:#B91C1C;
+ --red-bg:#FEF2F2;
+}
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e2e8f0}
+html,body{max-width:100vw;overflow-x:hidden;margin:0;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--navy-dark);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;font-size:100%;margin:0;padding:0;background:transparent}
+button,[type='button']{cursor:pointer}
+table{border-collapse:collapse;width:100%}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.9em}
+.wrap{max-width:80rem;margin:0 auto;padding:0 1rem}
+.suite-nav{background:var(--navy-dark);padding:.5rem 7.5rem .5rem 1rem;border-bottom:1px solid #334155}
+.suite-nav-inner{max-width:80rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.suite-brand{color:#93C5FD;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-right:.4rem}
+.suite-link{color:#E2E8F0;font-size:.78rem;font-weight:600;padding:.25rem .65rem;border-radius:.375rem;transition:background .15s}
+.suite-link:hover{background:rgba(255,255,255,.1)}
+.suite-link.active{background:var(--blue);color:#fff}
+.gov-strip{background:#020617;color:#cbd5e1;font-size:.74rem;border-bottom:1px solid #1e293b;padding:.55rem 1rem}
+.gov-strip-inner{max-width:80rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.hdr{background:var(--navy);color:#fff;border-bottom:4px solid #3B82F6;padding:1.25rem 1rem 0}
+.hdr-top{max-width:80rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+.badge{display:inline-block;padding:.2rem .55rem;border-radius:.375rem;font-size:.72rem;font-weight:700}
+.badge-primary{background:var(--blue-light);color:var(--blue);border:1px solid #93C5FD}
+.badge-verified{background:var(--green-bg);color:var(--green);border:1px solid #6EE7B7}
+.badge-base{background:#F1F5F9;color:var(--slate);border:1px solid var(--border)}
+.badge-arch{background:#F3F4F6;color:#475569;border:1px solid #94A3B8}
+.badge-alert{background:var(--red-bg);color:var(--red);border:1px solid #FCA5A5}
+.badge-warn{background:var(--amber-bg);color:var(--amber);border:1px solid #FCD34D}
+.badge-dark{background:rgba(15,23,42,.55);color:#E2E8F0;border:1px solid rgba(255,255,255,.18)}
+h1{margin:0;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.sub{color:#DBEAFE;font-size:.88rem;margin:.35rem 0 0;max-width:56rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.48rem .78rem;border-radius:.5rem;font-size:.77rem;font-weight:700;transition:all .15s}
+.btn-primary{background:var(--blue);color:#fff;border:1px solid #3B82F6}.btn-primary:hover{background:#1E40AF}
+.btn-slate{background:var(--navy-dark);color:#fff;border:1px solid #475569}.btn-slate:hover{background:#1E293B}
+.btn-white{background:#fff;color:var(--navy-dark);border:1px solid #E2E8F0}.btn-white:hover{background:#F1F5F9}
+.btn-outline{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}.btn-outline:hover{background:rgba(255,255,255,.18)}
+.search-bar{max-width:80rem;margin:1rem auto 0;padding:.9rem 0;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+.search-box{position:relative;flex:1;min-width:260px;max-width:42rem}
+.search-input{width:100%;padding:.55rem 4.5rem .55rem .9rem;border-radius:.5rem;background:var(--navy-dark);color:#fff;border:1px solid #475569;font-size:.85rem}
+.search-input:focus{outline:2px solid #60A5FA}
+.clear-btn{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);padding:.2rem .5rem;border-radius:.35rem;background:#334155;color:#e2e8f0;font-size:.72rem;font-weight:700}
+.hidden{display:none!important}
+.nav-bar{background:var(--navy-dark);border-top:1px solid #1e293b;padding:.55rem 1rem;margin:0 -1rem}
+.nav-inner{max-width:80rem;margin:0 auto}
+.mobile-jump{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.mobile-select{flex:1;max-width:28rem;padding:.35rem .6rem;border-radius:.45rem;background:#1e293b;color:#fff;font-size:.78rem;font-weight:600;border:1px solid #475569}
+.tab-strip{display:flex;overflow-x:auto;gap:.35rem;padding:.25rem 0;scrollbar-width:none}
+.tab-strip::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;padding:.45rem .7rem;border-radius:.45rem;font-size:.75rem;font-weight:600;color:#cbd5e1}
+.tab-btn:hover{background:#1e293b;color:#fff}
+.tab-btn.active{background:#fff;color:var(--navy-dark);font-weight:800}
+.sub-bar{background:#fff;border-bottom:1px solid var(--border);padding:.6rem 1rem;font-size:.8rem}
+.sub-inner{max-width:80rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.deadlines{background:var(--navy-dark);color:#fff;border-bottom:1px solid #334155;padding:.65rem 1rem;font-size:.75rem}
+.deadlines-inner{max-width:80rem;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem}
+.dl-card{display:block;padding:.48rem .7rem;border-radius:.45rem;background:#1e293b;border:1px solid #334155;border-left:3px solid #3B82F6}
+.dl-card:hover{background:#334155}
+main{max-width:80rem;margin:0 auto;padding:1.25rem 1rem 2.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.25rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.85rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:1rem;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.card-accent-navy{border-left:4px solid var(--navy)}
+.card-accent-blue{border-left:4px solid var(--blue)}
+.card-accent-green{border-left:4px solid var(--green)}
+.card-accent-red{border-left:4px solid var(--red);background:var(--red-bg)}
+.card-accent-arch{border-left:4px solid #64748B;background:#F8FAFC}
+.stat-num{font-size:1.75rem;font-weight:800;margin:.25rem 0;color:var(--navy)}
+.sec-box{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:1.15rem;margin-bottom:1.25rem}
+.sec-title{font-size:1.05rem;font-weight:800;margin:0 0 .35rem;color:var(--navy)}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:.75rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:.6rem;font-size:.75rem;font-weight:700}
+td{padding:.6rem;border-top:1px solid #e2e8f0;font-size:.78rem;vertical-align:top;overflow-wrap:anywhere}
+tbody tr:nth-child(even){background:#F8FAFC}
+tr.row-arch{background:#F1F5F9}
+.pill-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
+.pill{padding:.35rem .65rem;border-radius:.45rem;font-size:.74rem;font-weight:700;background:#fff;color:var(--slate);border:1px solid var(--border)}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.link-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .6rem;border-radius:.4rem;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;margin:.15rem .25rem .15rem 0}
+.link-btn:hover{background:#1E293B}
+.link-btn.vault{background:var(--blue);border:1px solid #2563EB}.link-btn.vault:hover{background:#1E40AF}
+.link-btn.mirror{background:#047857;border:1px solid #059669}.link-btn.mirror:hover{background:#065F46}
+.doj-missing-flag{display:block;margin:.35rem 0 .45rem;padding:.35rem .55rem;border-radius:.38rem;background:#FFFBEB;border:1px solid #F59E0B;color:#78350F;font-size:.73rem;font-weight:600}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-box{background:#fff;border-radius:1rem;border:1px solid var(--border);max-width:54rem;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-hdr{background:var(--navy);color:#fff;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.modal-body{padding:1.15rem;overflow-y:auto;font-size:.84rem}
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;z-index:60;background:var(--navy-dark);color:#fff;padding:.65rem 1rem;border-radius:.65rem;font-size:.8rem;font-weight:600;border:1px solid #334155}
+footer{background:var(--navy-dark);color:#cbd5e1;border-top:1px solid #1e293b;padding:1.5rem 1rem;font-size:.76rem}
+
+/* Navigation Return Control */
+.close-back-btn{
+ position:fixed;
+ top:0.55rem;
+ right:0.85rem;
+ z-index:10000;
+ background:#FFFFFF;
+ color:#000000;
+ border:1.5px solid #000000;
+ border-radius:0.45rem;
+ padding:0.35rem 0.78rem;
+ font-size:0.78rem;
+ font-weight:800;
+ cursor:pointer;
+ box-shadow:0 2px 6px rgba(15,23,42,0.22);
+ display:inline-flex;
+ align-items:center;
+ gap:0.35rem;
+}
+.close-back-btn:hover{background:#F1F5F9;color:#000000}
+.close-back-btn:focus-visible{outline:2px solid #000000;outline-offset:2px}
+
+@media (max-width:760px){
+ .suite-nav{padding-right:6.8rem}
+ .close-back-btn{top:0.45rem;right:0.5rem;padding:0.28rem 0.6rem;font-size:0.72rem}
+}
+@media print{.no-print,.close-back-btn{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+<button type="button" class="close-back-btn no-print" onclick="handleCloseBack()" aria-label="Close or go back">&larr; Close / Back &times;</button>
+
+<nav class="suite-nav no-print" aria-label="PHANG Unified Portal Suite">
+ <div class="suite-nav-inner">
+ <span class="suite-brand">EPSTEIN EVIDENCE V4.0</span>
+ <a class="suite-link active" href="../index.html">14-Tab Evidence Master</a>
+ <a class="suite-link" href="../institutions/index.html">Co-Conspirators &amp; Linked Entities (39 Tabs)</a>
+ <a class="suite-link" href="../oversight/index.html">Oversight &amp; Court Filings</a>
+ <a class="suite-link" href="../forensic-tech/index.html">Forensic TECH pipeline</a>
+ </div>
+</nav>
+
+<div class="gov-strip">
+ <div class="gov-strip-inner">
+ <div><strong>NON-PRACTICING GOVERNANCE DISCLOSURE:</strong> Independent Primary-Source Research &amp; Evidentiary Tracking | Compiled by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors under <strong>Independent Statutory Oversight Framework</strong> (proposed policy framework, not enacted statute). Does NOT constitute legal advice or court filing. &copy; 2026 Coco Chanel Turner | The Wabasha Group LLC.</div>
+ <span class="badge badge-dark">Version 4.0 &bull; Verified Live-Link &amp; Audit-Reconciled Edition</span>
+ </div>
+</div>
+
+<header class="hdr">
+ <div class="hdr-top">
+ <div style="flex:1;min-width:280px">
+ <div class="badges">
+ <span class="badge badge-primary">Version 4.0 (Dec. 11, 2026) &bull; Verified Live-Link &amp; Audit-Reconciled Edition</span>
+ <span class="badge badge-dark">EFTA II (H.R. 185) Passed House (419&ndash;4) &amp; Senate UC</span>
+ <span class="badge badge-dark">FBI File 50D-NY-3027571</span>
+ <span class="badge badge-dark">D.D.C. No. 1:26-cv-01417-EGS</span>
+ <span class="badge badge-dark">Direct Public .gov &amp; Mirror Links &bull; 795 Catalog Links</span>
+ </div>
+ <h1>PHANG Master Evidence &amp; Statutory Portal &mdash; Version 4.0</h1>
+ <p class="sub">Complete 14-Tab Standalone Interactive Evidentiary Ledger, 39-Tab Co-Conspirators &amp; Linked Entities Portal, Oversight &amp; Court Filings Suite, and Downloadable Workbooks for <em>Phang v. Blanche</em> (1:26-cv-01417-EGS) and FBI Case File 50D-NY-3027571 (V4.0 Verified Live-Link &amp; Audit-Reconciled Edition).</p>
+ </div>
+ <div class="toolbar no-print">
+ <button type="button" class="btn btn-primary" onclick="openResearchModal()">Read-Only Research Model Order</button>
+ <a class="btn btn-outline" href="../institutions/index.html">Co-Conspirators &amp; Entities (39 Tabs) &#8599;</a>
+ <a class="btn btn-outline" href="../oversight/index.html">Oversight &amp; Court Suite &#8599;</a>
+ <a class="btn btn-outline" href="../forensic-tech/index.html">Forensic TECH (143) &#8599;</a>
+ <a class="btn btn-white" href="../downloads/PHANG_Evidence_LATEST.xlsx">PHANG (.xlsx)</a>
+ <a class="btn btn-white" href="../downloads/Master_TECH_Definitions_LATEST.xlsx">TECH (.xlsx)</a>
+ <button type="button" class="btn btn-slate" onclick="exportCurrentTabCsv()">Export CSV</button>
+ <button type="button" class="btn btn-slate" onclick="window.print()">Print / PDF</button>
+ <button type="button" class="btn btn-slate" onclick="copyCurrentDeepLink()">Copy Link</button>
+ </div>
+ </div>
+
+ <div class="search-bar no-print">
+ <div class="search-box">
+ <input id="globalSearchInput" class="search-input" type="search" placeholder="Search all 14 tabs (e.g., 1B144, LTO-6, EFTA01657136, H.R. 185, Bronx, $21,515, Everlaw, EO 14438, EFTA00015823)..." />
+ <button id="btnClearSearch" type="button" class="clear-btn hidden">Clear</button>
+ </div>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.35rem">
+ <span style="font-size:.72rem;font-weight:700;color:#DBEAFE;text-transform:uppercase">Scope Filter:</span>
+ <button type="button" data-vfilter="all" class="vfilter-btn badge badge-base" style="background:#fff;color:#0F172A">All Records</button>
+ <button type="button" data-vfilter="recent" class="vfilter-btn badge badge-primary">Audit Additions</button>
+ <button type="button" data-vfilter="updated" class="vfilter-btn badge badge-verified">Reconciled Custody</button>
+ <button type="button" data-vfilter="baseline" class="vfilter-btn badge badge-base">Core Baseline</button>
+ <button type="button" data-vfilter="archive" class="vfilter-btn badge badge-arch">Archive Mirror</button>
+ </div>
+ </div>
+
+ <nav class="nav-bar no-print" aria-label="14 Standalone Portal Tabs">
+ <div class="nav-inner">
+ <div class="mobile-jump">
+ <label for="mobileTabSelect" style="font-size:.72rem;font-weight:800;color:#93C5FD;text-transform:uppercase">Jump to Any of 14 Tabs:</label>
+ <select id="mobileTabSelect" class="mobile-select"></select>
+ </div>
+ <div id="mainTabNav" class="tab-strip" role="tablist"></div>
+ </div>
+ </nav>
+</header>
+
+<div class="sub-bar no-print">
+ <div class="sub-inner">
+ <div>
+ <strong id="activeTabIndicator">Viewing: 00 Changelog &amp; Index</strong>
+ <span style="color:#94a3b8"> &bull; </span>
+ <span id="activeResultCount" style="color:#475569">All 14 standalone tabs &amp; 795+ primary-source links active</span>
+ </div>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem">
+ <button id="btnToggleAllTabSearch" type="button" class="pill" onclick="toggleAllTabSearch()">All-Tab Search View: OFF</button>
+ <span style="font-size:.74rem;color:#64748b;font-weight:700">Layout:</span>
+ <button id="btnViewCards" type="button" class="pill active">Cards</button>
+ <button id="btnViewTable" type="button" class="pill">Compact Table</button>
+ </div>
+ </div>
+ <div id="crossTabSearchBanner" class="hidden" style="max-width:80rem;margin:.5rem auto 0;padding-top:.5rem;border-top:1px solid #e2e8f0"></div>
+</div>
+
+<div class="deadlines">
+ <div class="deadlines-inner">
+ <a class="dl-card" href="https://www.merkley.senate.gov/massie-khanna-leger-fernandez-merkley-lujan-introduce-the-epstein-files-transparency-act-ii/" target="_blank" rel="noopener">
+ <strong style="color:#93C5FD">Dec. 1&ndash;2, 2026 (PASSED):</strong> EFTA II (H.R. 185) Passed House 419&ndash;4 &amp; Senate UC &rarr; Presentment &#8599;
+ </a>
+ <a class="dl-card" href="../charts/chart-01.html" target="_blank" rel="noopener">
+ <strong style="color:#93C5FD">V4.0 Chart 01:</strong> DOJ/FBI Forensic Custody &amp; Redaction Pipeline (Interactive) &#8599;
+ </a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_01_V4.0.pdf&amp;title=Chart 01 — Custody &amp; Redaction Pipeline (V4.0)">PDF</a>
+ <a class="dl-card" href="../charts/chart-03.html" target="_blank" rel="noopener">
+ <strong style="color:#93C5FD">V4.0 Chart 03:</strong> DOJ EFTA Deletions, Alterations &amp; Forensic Gaps Audit &#8599;
+ </a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_03_V4.0.pdf&amp;title=Chart 03 — Deletions &amp; Forensic Gaps (V4.0)">PDF</a>
+ <a class="dl-card" href="../charts/chart-09.html" target="_blank" rel="noopener">
+ <strong style="color:#93C5FD">V4.0 Chart 09:</strong> Post-EFTA Federal Court Unsealing Orders (2026) &#8599;
+ </a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_09_V4.0.pdf&amp;title=Chart 09 — Post-EFTA Unsealing Orders (V4.0)">PDF</a>
+ </div>
+</div>
+
+<main id="portalMainContainer"></main>
+
+<div id="researchModelModal" class="modal-bg hidden no-print" role="dialog" aria-modal="true">
+ <div class="modal-box">
+ <div class="modal-hdr">
+ <div>
+ <span class="badge badge-primary" style="margin-bottom:.3rem">READ-ONLY RESEARCH MODEL DRAFT &bull; NEVER FILED WITH ANY COURT</span>
+ <h2 style="margin:0;font-size:1.05rem">Model D.D.C. LCvR 5.1 [Proposed] Order &mdash; Phang v. Blanche (1:26-cv-01417-EGS, Version 4.0)</h2>
+ <div style="font-size:.75rem;color:#DBEAFE;margin-top:.2rem">Compiled by C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors</div>
+ </div>
+ <button type="button" class="btn btn-white" style="color:#000;border:1.5px solid #000" onclick="closeResearchModal()">&larr; Close / Back &times;</button>
+ </div>
+ <div class="modal-body">
+ <div class="card" style="background:#f8fafc;margin-bottom:.85rem">
+ <strong>Strict Non-Practicing Scope Notice:</strong> Independent statutory oversight research draft prepared under <strong>Independent Statutory Oversight Framework</strong> (not legal advice or an official court filing). Incorporates December 1&ndash;2, 2026 bicameral passage of <strong>EFTA II (H.R. 185)</strong> and December 11, 2026 V4.0 Audit Reconciliation.
+ </div>
+ <div class="grid-2">
+ <div class="card card-accent-navy"><strong>1. EFTA II (H.R. 185) Cumulative APA &amp; Privilege Bar</strong><p style="font-size:.8rem;margin:.35rem 0 0">Preserves APA &sect; 706 remedies against USCA Nos. 26-5299, 26-5334, 26-5389 (Sec. 4(a)(5)), bars deliberative/attorney-client/law-enforcement privileges (Sec. 2(b)(2)), repeals Sec. 2(c)(1)(E), and enforces per-redaction justifications (Sec. 2(c)(2)).</p></div>
+ <div class="card card-accent-blue"><strong>2. Cessation of 24 FOIA Codes &amp; 5 U.S.C. &sect; 552a(b)(11) Order</strong><p style="font-size:.8rem;margin:.35rem 0 0">Bars ultra vires 24-FOIA-exemption coding (EFTA01649016) and enters express court-ordered Privacy Act disclosure authorization curing ECF No. 43 while shielding survivor PII.</p></div>
+ <div class="card card-accent-navy"><strong>3. Rule 53 Special Master &amp; 10.5 TB LTO-6 Clean-Room Audit</strong><p style="font-size:.8rem;margin:.35rem 0 0">Appoints a TS/SCI-cleared FRCP 53 Special Master to audit stalled 10.5 TB LTO-6 tapes (1B144, 1B145 per EFTA01657136) under LCvR 5.1(c) and FRE 502(d).</p></div>
+ <div class="card card-accent-blue"><strong>4. Sworn $21,515 USC Currency Audit &amp; 72-Hr SHA-256 Lock</strong><p style="font-size:.8rem;margin:.35rem 0 0">Orders sworn 28 U.S.C. &sect; 1746 accounting for 1B77 ($4,400) &amp; 1B79 ($17,115) post-03/25/2025 gap (Official DOJ 3-Page Evidence List &amp; Serial 703 EFTA01730650), &gt;$70,000 July 2019 safe cash (EFTA01684300), Series 1E, and 72-hour offline SHA-256 manifests.</p></div>
+ <div class="card card-accent-navy"><strong>5. Bar on EO 14438 FRCP 45 Contractor Subpoena Interference</strong><p style="font-size:.8rem;margin:.35rem 0 0">Under <em>Youngstown</em> Category 3 (343 U.S. 579) and 41 U.S.C. &sect; 4712, enjoins invoking Executive Order 14438 against Everlaw, Relativity, CACI (GS-25F-0131M, EFTA00016155), or Amentum/PAE (EFTA00173844).</p></div>
+ <div class="card card-accent-red"><strong>6. Section VI Conflict, USMS Escort (&sect; 566) &amp; FRCP 65(d)(2)</strong><p style="font-size:.8rem;margin:.35rem 0 0">Integrates AG Blanche's 2023&ndash;2025 personal criminal-defense conflict, July 2025 Maxwell FPC Bryan transfer, 67,784 HTTP 404 removals, USMS Court-Registry escrow (28 U.S.C. &sect; 566(c)), and FRCP 65(d)(2) anti-retaliation protections.</p></div>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div id="portalToast" class="toast hidden no-print"><span id="portalToastMsg">Done.</span></div>
+
+<footer>
+ <div class="wrap">
+ <div style="font-weight:800;color:#fff;margin-bottom:.35rem">PHANG Master Evidence &amp; Statutory Portal &mdash; Version 4.0 (Verified Live-Link &amp; Audit-Reconciled Edition &bull; Dec. 11, 2026)</div>
+ <div>&copy; 2026 Coco Chanel Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors under Independent Statutory Oversight Framework. Includes companion research portals (Co-Conspirators &amp; Linked Entities, Oversight &amp; Court Filings, Forensic TECH pipeline), interactive V4.0 evidentiary charts, and downloadable Excel workbooks.</div>
+ </div>
+</footer>
+
+<script>
+function handleCloseBack(){
+ if(window.history.length > 1){
+ window.history.back();
+ } else {
+ window.close();
+ window.location.href = 'index.html';
+ }
+}
+
+const PORTAL_14_TABS = [
+ {id:"tab0",num:"00",short:"00 Changelog & Index",sheet:"Changelog & Index",v2:"recent",scope:"Master V4.0 Verified Live-Link & Audit-Reconciled changelog, Dec. 1–2, 2026 EFTA II (H.R. 185) House (419–4) & Senate UC passage, companion portals, workbooks & 14-tab directory"},
+ {id:"tab1",num:"01",short:"01 Statutory Brief (32)",sheet:"01_PHANG_Notebook_Statutory_Brief",v2:"recent",scope:"32 verified statutory, D.D.C./D.C. Cir./N.D. Cal. docket, UK HC 2-IV, GAO/H.R. 9679, EO 14438 & EFTA II (H.R. 185) authorities"},
+ {id:"tab2",num:"02",short:"02 Master 152 Log",sheet:"Master_152_Evidence_Log",v2:"updated",scope:"Complete 152-item 50D-NY-3027571 inventory (85 Digital, 59 General, 2 Valuables, 6 ELSUR, 0 Series 1E) — reconciled with V4.0 live primary/mirror links"},
+ {id:"tab3",num:"03",short:"03 IMD Dashboards",sheet:"DOJ_IMD_Dashboards_Graphs",v2:"baseline",scope:"DOJ IMD & FBI NY March 15–31, 2025 daily dashboards, 10.5 TB LTO-6 tapes at 0% reviewed, staffing drop 34→4"},
+ {id:"tab4",num:"04",short:"04 SDNY Maxwell Lists",sheet:"SDNY_Maxwell_Emails_3_Lists",v2:"baseline",scope:"March–April 2021 SDNY v. Maxwell defense evidence-viewing emails (EFTA00105622, EFTA00015770, EFTA00098016) across Bronx, 26 Fed Plaza & FBI HQ"},
+ {id:"tab5",num:"05",short:"05 Master Summary",sheet:"Summary_and_Disclosure",v2:"updated",scope:"Portfolio classification counts, % shares, custodial reconciliation & non-practicing governance disclosures"},
+ {id:"tab6",num:"06",short:"06 Epstein Catalog (795)",sheet:"Epstein_Catalog_All_Columns",v2:"updated",scope:"134-row, 11-column vault/custodian catalog with 795 verified primary-source hyperlinks"},
+ {id:"tab7",num:"07",short:"07 EFTA Datasets 1–12",sheet:"Catalog_Dataset_Review_Structure",v2:"baseline",scope:"DOJ Epstein Library architecture, Data Sets 1–12 scope & 4-tier review workforce matrix"},
+ {id:"tab8",num:"08",short:"08 Congress Tracker (122)",sheet:"Congressional_Outreach_Tracker",v2:"updated",scope:"122 verified 119th→120th Congress transition whistleblower portals, Judiciary & Oversight committee rosters"},
+ {id:"tab9",num:"09",short:"09 Destroyed & Spoliated",sheet:"Destroyed_and_Spoliated_Evidence",v2:"recent",scope:"9 verified spoliation, MCC 1B60 LTO-6 destruction (EFTA00132199/EFTA00132207), SHU camera & pre-search removal entries"},
+ {id:"tab10",num:"10",short:"10 Spoliated Archive Mirror",sheet:"Destroyed_and_Spoliated",v2:"archive",scope:"Preserved companion archive mirror maintained under non-deletion governance"},
+ {id:"tab11",num:"11",short:"11 Master Log Patches (9)",sheet:"Master_Log_Audit_Patches",v2:"recent",scope:"9 item-level primary-source custody patches (1B11, 1B39, 1B60, 1B76, 1B77, 1B79, 1B104, 1B126, 1B138)"},
+ {id:"tab12",num:"12",short:"12 Section B Findings (B1–5)",sheet:"Summary_and_Disclosure_SecB",v2:"recent",scope:"Section B forensic findings B1–B5 covering tape destruction, $21,515 cash gap & Vault Part 15"},
+ {id:"tab13",num:"13",short:"13 50D-NY & SITREP Audit (30)",sheet:"50D_NY_3027571_SITREP_Audit",v2:"recent",scope:"30 dual-linked audit rows reconciling 946 50D-NY hits, 94 SITREP logs, 1B147–148, NARA UD-2025-0040 & 67,784 404s"}
+];
+
+const STATUTORY_AUTHORITIES = [
+ {num:1,cat:"Statutes & Executive",v2:"recent",date:"Nov. 19, 2025",title:"Epstein Files Transparency Act (EFTA I), Pub. L. No. 119-38",cite:"Pub. L. 119-38, 139 Stat. 656",summary:"Mandates searchable public disclosure of all unclassified DOJ/FBI Epstein & Maxwell files within 30 days; prohibits embarrassment/political withholdings (§ 2(b)) and restricts exemptions to 5 narrow grounds (§ 2(c)).",url:"https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf"},
+ {num:2,cat:"Statutes & Executive",v2:"recent",date:"Dec. 1–2, 2026",title:"Epstein Files Transparency Act II (H.R. 185) — Passed House (419–4) & Senate Unanimous Consent",cite:"H.R. 185 (119th Cong., Roll Call 333) — Enrolled for Presentment",summary:"Passed House 419–4 on Dec. 1, 2026 and Senate by unanimous consent on Dec. 2, 2026. Preserves cumulative APA claims (Sec. 4(a)(5)), bars deliberative/attorney-client/law-enforcement privileges (Sec. 2(b)(2)), repeals Sec. 2(c)(1)(E), mandates per-redaction justifications (Sec. 2(c)(2)), grants 7-day Congressional access (Sec. 4(e)), and adds 18 U.S.C. §§ 1001, 1505, 1519, 2071 criminal triggers (Sec. 4(f)).",url:"https://www.merkley.senate.gov/massie-khanna-leger-fernandez-merkley-lujan-introduce-the-epstein-files-transparency-act-ii/"},
+ {num:3,cat:"Statutes & Executive",v2:"recent",date:"Aug. 27, 2026",title:"DOJ Federal Register EFTA Report, 91 FR 55356",cite:"91 Fed. Reg. 55356 (Doc. 2026-17533)",summary:"DOJ notice acknowledging ~200,000 pages withheld under common-law privileges; challenged as incomplete under EFTA § 2(c)(2) and APA § 706.",url:"https://www.federalregister.gov/documents/2026/08/27/2026-17533/report-under-public-law-119-38"},
+ {num:4,cat:"Phang v. Blanche Docket",v2:"recent",date:"Apr. 27, 2026",title:"Phang v. Blanche Initiating Complaint (ECF No. 1)",cite:"No. 1:26-cv-01417-EGS, ECF No. 1 (D.D.C.)",summary:"APA § 706(1) & § 706(2)(A) action challenging unlawful withholdings, deliberative-process redactions, and refusal to review foreign-language records.",url:"https://clearinghouse.net/doc/171038/"},
+ {num:5,cat:"Phang v. Blanche Docket",v2:"recent",date:"June 25, 2026",title:"Preliminary Injunction Opinion (ECF No. 16)",cite:"836 F. Supp. 3d 90, ECF No. 16 (D.D.C.)",summary:"Judge Emmet G. Sullivan holds Plaintiff established APA right of action and Article III injury, finding FOIA inadequate and ordering DOJ to show cause.",url:"https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2026cv01417/291779/16/"},
+ {num:6,cat:"Phang v. Blanche Docket",v2:"recent",date:"Sept. 16, 2026",title:"Order Compelling Production & Denying Stay (ECF No. 43)",cite:"No. 1:26-cv-01417-EGS, ECF No. 43 (D.D.C.)",summary:"Rejects DOJ's administrative-burden excuse as 'without merit'; orders foreign-language review and in camera submission of handwritten FBI interview notes.",url:"https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2026cv01417/291779/43/"},
+ {num:7,cat:"Phang v. Blanche Docket",v2:"recent",date:"Oct. 28, 2026",title:"D.C. Circuit Per Curiam Order Denying Stay Pending Appeal (No. 26-5299)",cite:"USCA Case No. 26-5299 (D.C. Cir.)",summary:"D.C. Circuit panel denies DOJ's emergency stay motion under Nken v. Holder.",url:"https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf"},
+ {num:8,cat:"Phang v. Blanche Docket",v2:"recent",date:"Nov. 9–Dec. 10, 2026",title:"Administrative Record Filings, Third Appeal (No. 26-5389) & Dec. 10 Sworn Declaration",cite:"ECF Nos. 59, 64–69; USCA No. 26-5389",summary:"Orders release of 37 pages of 3501.045 handwritten FBI notes (ECF No. 59), sets Dec. 1 Admin. Record deadline, and mandates Dec. 10 sworn foreign-language status report (ECF No. 66).",url:"https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE"},
+ {num:9,cat:"Statutes & Executive",v2:"recent",date:"Nov. 20, 2026",title:"Executive Order 14438 — Contractor Oversight Gatekeeping",cite:"Exec. Order No. 14438 (Nov. 20, 2026)",summary:"Directs federal contractors (including CACI GS-25F-0131M and Amentum/PAE) to route Congressional inquiries through the White House; subordinated to Article III/I subpoenas and 41 U.S.C. § 4712.",url:"https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/"},
+ {num:10,cat:"FBI / DOJ Custodial & Vault",v2:"baseline",date:"Feb. 2025",title:"Official 3-Page SDNY/DOJ Master Evidence Log (50D-NY-3027571 — 152 Items)",cite:"DOJ AG Media 1391271",summary:"Canonical 152-item inventory (85 Digital, 59 General, 2 Valuables: 1B77 $4,400 + 1B79 $17,115 = $21,515, 6 ELSUR). Header cites 'Type(s): 1B, 1D, 1E' while releasing 0 Series 1E rows.",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Epstein_Files_Phase_1%2C_Part_A_%E2%80%93_Evidence_List_0_0_0_0.pdf",mirrorLabel:"Wikimedia Mirror PDF"},
+ {num:11,cat:"FBI / DOJ Custodial & Vault",v2:"updated",date:"Feb. 27–28, 2025",title:"FBI 6-Case Overview & Washington, D.C. Transfer Record (EFTA00172473)",cite:"EFTA00172473.pdf (Data Set 9 — 116,792 Pages)",summary:"Consolidates 6 FBI files (50D-NY-3027571, 72-MM-113327, 31E-MM-108062, 90A-NY-3151227, 90C-NY-3154599, 9A-NY-3144791) and logs 4-CD ELSUR delivery to ODAG.",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00172473.pdf"},
+ {num:12,cat:"FBI / DOJ Custodial & Vault",v2:"updated",date:"Mar. 11, 2025",title:"FBI Vault Part 15 — Winchester IMD U-Haul Transfer (150 Boxes) & Miami Renumbering",cite:"FBI Vault Part 15 (FOIA 25-cv-2791)",summary:"Logs March 11, 2025 U-Haul transport of ~150 boxes to Winchester, VA IMD (120/150 digitized) and Miami-to-NY renumbering.",url:"https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-15"},
+ {num:13,cat:"FBI / DOJ Custodial & Vault",v2:"recent",date:"Mar. 2025",title:"FBI Vault Part 14 — Everlaw 5-Tag Protocol & Foreign-Language Bypass",cite:"FBI Vault Part 14 (FOIA 26-cv-1832)",summary:"Documents Everlaw 5-tag filtering and systematic bypass of foreign-language files.",url:"https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-14/at_download/file"},
+ {num:14,cat:"FBI / DOJ Custodial & Vault",v2:"updated",date:"Mar. 31, 2025",title:"DOJ IMD March 31, 2025 Sitrep Dashboard (EFTA01657136 — 10.5 TB LTO-6 at 0%)",cite:"EFTA01657136.pdf (Data Set 10)",summary:"Proves LTO-6 tapes 1B144 (8 TB) and 1B145 (2.5 TB) remained at 0% reviewed while staff dropped from 34 to 4.",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01657136.pdf"},
+ {num:15,cat:"FBI / DOJ Custodial & Vault",v2:"recent",date:"Mar. 2025",title:"RIDS Sitrep & 24-FOIA-Exemption Training Log (EFTA01649016)",cite:"EFTA01649016.pdf (Data Set 10)",summary:"Proves reviewers were trained on 24 FOIA exemptions across 16 categories instead of EFTA's 5 statutory exclusions.",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01649016.pdf"},
+ {num:16,cat:"Statutes & Executive",v2:"recent",date:"Nov. 24, 2026",title:"Jane Doe 1 v. United States — Order Denying Dismissal of Privacy Act (§ 552a) Claims (ECF No. 81)",cite:"No. 5:26-cv-02624-VKD, ECF No. 81 (N.D. Cal.)",summary:"Denies DOJ Rule 12(b)(6) motion over ~100 exposed survivors' PII; discovery active through Mar. 26, 2027.",url:"https://www.courthousenews.com/wp-content/uploads/2026/11/j-virginia-demarchi-order.pdf"},
+ {num:17,cat:"Congressional & FOIA",v2:"recent",date:"Nov. 26, 2026",title:"UK Parliamentary Humble Address Return — Lord Peter Mandelson Volume III (HC 2-IV)",cite:"UK House of Commons Return HC 2-IV",summary:"Releases 32 cleared Epstein-linked government records via rolling police/committee screening ahead of Dec. 10 ECF No. 66 declaration.",url:"https://assets.publishing.service.gov.uk/media/6b07f90ec49f083f621bd71b/Volume_3_-_Full_document_-_Redacted_FOR_PRINTING_-_2026-11-25_FINAL.pdf"},
+ {num:18,cat:"Phang v. Blanche Docket",v2:"recent",date:"Nov. 25–26, 2026",title:"ABC, Inc. v. FCC — First Amendment Anti-Retaliation Preliminary Injunction",cite:"No. 1:26-cv-02902 (D.D.C.) (AliKhan, J.)",summary:"Enjoins retaliatory administrative license review triggered by protected reporting, reinforcing FRCP 65(d)(2) protections.",url:"https://clearinghouse.net/case/48398/"}
+];
+
+const DIGITAL_SET = new Set([1,2,3,4,5,7,8,9,10,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,136,144,145,146]);
+const SPEC_1B = {
+ 6:{desc:"FBI Evidence Photo: Handwritten Note Addressed to Steven D. Small (Buffalo, NY) — Item 1B6 (EFTA00000466)",status:"Released in DS1 (EFTA00000466 image-only scan) / Physical at Bronx Warehouse",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%201/EFTA00000466.pdf",mirrorUrl:"https://commons.wikimedia.org/wiki/File:EFTA00000466_-_Handwritten_note_on_lined_paper_addressed_to_Steven_D_Small_from_Buffalo_New_York_is_taped_to_a_floral_wallpapered_wall.jpg",mirrorLabel:"Wikimedia Commons High-Res Mirror"},
+ 8:{desc:"16 Verbatim DVD-Rs (Subitem 8; PBPD Case #05-250067) — Unopened 2005 Palm Beach EnCase Forensic Computer Image (EFTA00015823)",status:"Primary Verified: April 9, 2021 SDNY letter (Audrey Strauss) in U.S. v. Maxwell confirms 16 EnCase DVD-Rs went unopened and unreviewed, with the Government declining to seek a warrant.",v2:"recent",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00015823.pdf"},
+ 11:{desc:"One (1) green folding massage table (Unfolded at Maxwell Trial 12/03/2021)",status:"Intact in FBI Bronx Warehouse (EFTA00105622) — NOT Disposed by GSA",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ 19:{desc:"FD-302 (Serial 640), Sept. 17, 2021 SDNY Proffer Interview — Witness Shown Maxwell Contact Book (1K9) & 'Book 10' Photo Binder (1B19) [Witness Proffer Statements, Not Agency Findings]",status:"FBI Custody / Referenced in FD-302 Serial 640 (EFTA00159388)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00159388.pdf"},
+ 39:{desc:"4GB Kingston DataTraveler USB Thumb Drive",status:"Failed SAN Imaging per July 7, 2020 CART Email (EFTA00157251)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00038465.pdf"},
+ 60:{desc:"80 GB Seagate Barracuda 7200.7 Internal HDD (50D-NY-3027571)",status:"Intact in FBI Custody (Distinct from Destroyed MCC 90A-NY 1B60 LTO-6 Tapes per EFTA00132199 / EFTA00132207)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00038465.pdf"},
+ 76:{desc:"Expired Austrian Passport bearing Jeffrey Epstein photograph & alias name (Official DOJ 3-Page Evidence List)",status:"Dollar/item description anchored to Official DOJ 3-Page Evidence List; trucked to D.C. 02/27–28/2025 with post-03/25/2025 custody gap logged in Feb. 27, 2025 Serial 703 'Valuables Charge Out' (EFTA01730650)",v2:"updated",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Epstein_Files_Phase_1%2C_Part_A_%E2%80%93_Evidence_List_0_0_0_0.pdf",mirrorLabel:"Wikimedia Evidence List PDF"},
+ 77:{desc:"$4,400.00 USC in white envelope '2000-SK' (44 x $100 bills — Official DOJ 3-Page Evidence List)",status:"Dollar figures ($4,400 + $17,115 = $21,515) primary-verified on Official DOJ Phase 1 Part A 3-Page Evidence List; Feb. 27, 2025 Serial 703 'Valuables Charge Out' log entry cited to EFTA01730650",v2:"updated",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Epstein_Files_Phase_1%2C_Part_A_%E2%80%93_Evidence_List_0_0_0_0.pdf",mirrorLabel:"Wikimedia Evidence List PDF"},
+ 79:{desc:"$17,115.00 USC in yellow envelope 'SK' dated 08/27/08 (152 x $100, 35 x $50, 4 x $20, 6 x $10, 5 x $5 — Official DOJ 3-Page Evidence List)",status:"Dollar figures ($17,115 + $4,400 = $21,515) primary-verified on Official DOJ Phase 1 Part A 3-Page Evidence List; Feb. 27, 2025 Serial 703 'Valuables Charge Out' log entry cited to EFTA01730650",v2:"updated",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Epstein_Files_Phase_1%2C_Part_A_%E2%80%93_Evidence_List_0_0_0_0.pdf",mirrorLabel:"Wikimedia Evidence List PDF"},
+ 80:{desc:"Apple 'Kitchen Mac' Desktop Computer (grey casing)",status:"CART Forensic Image Extracted (EFTA00038465)",v2:"baseline",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00038465.pdf"},
+ 81:{desc:"Silver Mac Laptop labeled 'JE BIG LAPTOP' in black bag",status:"CART Forensic Image Extracted (EFTA00038465)",v2:"baseline",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00038465.pdf"},
+ 104:{desc:"Box containing shredded paper seized in 2019",status:"Verified at FBI Headquarters (Washington, D.C.) per EFTA00105622 — NOT Quantico",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ 126:{desc:"Red rope containing Little St. James (LSJ) logbook",status:"FBI Bronx Warehouse Custody — Zero NARA Accession (FOIA DFF-DOJ-FBI-25-1142)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ 131:{desc:"4-Page FD-1067 Evidence-Item List for 50D-NY-3027571 (Massage Tables & Framed-Photo Boxes — EFTA00089848)",status:"FBI Bronx Warehouse Custody (EFTA00089848)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00089848.pdf"},
+ 132:{desc:"FBI Evidence Photo: Beige Massage Table (Case 50D-NY-3027571 — EFTA00173122)",status:"FBI Bronx Warehouse Custody — Image-Only Scan Verified via Epstein-Data & EpsteinWiki Mirrors (EFTA00173122)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00173122.pdf",mirrorUrl:"https://epstein-data.com/EFTA00173122",mirrorLabel:"Epstein-Data Mirror"},
+ 133:{desc:"One (1) green massage table (PBPD05-1024 — Palm Beach PD Case #05-1024)",status:"FBI Bronx Warehouse Custody — Refutes GSA Disposal",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ 134:{desc:"One (1) peach massage table",status:"FBI Bronx Warehouse Custody (EFTA00105622)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ 136:{desc:"85 GB Digital Media Container (34,203 files across 30 folders)",status:"100% Reviewed on Mar. 31, 2025 Dashboard (EFTA01657136); Reviewer Names Scrubbed (EFTA01649024)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01657136.pdf"},
+ 138:{desc:"Disk containing images of Matchmaker shred reconstruction",status:"Verified at FBI Bronx Warehouse (EFTA00105622) — NOT Quantico",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ 144:{desc:"NYC032392 — Two (2) LTO-6 tape cartridges (Arcserve backup 8.0 TB, Sub ID 215974)",status:"0% REVIEWED on Mar. 31, 2025 Dashboard (EFTA01657136)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01657136.pdf"},
+ 145:{desc:"NYC032391 — Three (3) LTO-6 tape cartridges (Arcserve backup 2.5 TB, Sub ID 219407)",status:"0% REVIEWED (83% Restored) on Mar. 31, 2025 Dashboard (EFTA01657136)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01657136.pdf"},
+ 146:{desc:"NYC032395 — One (1) DVD-R containing image log files & FTK reports (846 MB)",status:"100% Reviewed (347/347 files) on Mar. 31, 2025 Dashboard (EFTA01657136)",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01657136.pdf"}
+};
+
+const MASTER_152_ITEMS = [];
+for (let n = 1; n <= 146; n++) {
+ const type = (n === 77 || n === 79) ? "Valuables" : (DIGITAL_SET.has(n) ? "Digital" : "General");
+ const s = SPEC_1B[n] || {};
+ MASTER_152_ITEMS.push({
+ id:`1B${n}`,series:"1B",type,v2:s.v2||"baseline",
+ desc:s.desc||`50D-NY-3027571 Item 1B${n} (${type} Evidence)`,
+ status:s.status||(type==="Digital"?"Logged on FBI CART Device Log (EFTA00038465)":"Stored at FBI Bronx Evidence Warehouse (EFTA00105622)"),
+ url:s.url||"https://www.justice.gov/ag/media/1391271/dl?inline",
+ mirrorUrl:s.mirrorUrl||"",
+ mirrorLabel:s.mirrorLabel||""
+ });
+}
+for (let d = 1; d <= 6; d++) {
+ MASTER_152_ITEMS.push({
+ id:`1D${d}`,series:"1D",type:"ELSUR",v2:d===5?"updated":"baseline",
+ desc:d===5
+ ? "Aug. 3, 2020 FD-1087 Collected Item Log — FLIR Aerial Surveillance SD Card (Bradford, NH; Boston Holding Office — EFTA01257663)"
+ : `Series 1D${d} Electronic Surveillance (ELSUR) Media Sub-File #${d} (Delivered to ODAG via FD-597 on 03/25/2025)`,
+ status:"Withheld from Public EFTA Portal / Indexed in EFTA01257663 & EFTA00172473",
+ url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA01257663.pdf",
+ mirrorUrl:"",
+ mirrorLabel:""
+ });
+}
+
+const SPOLIATION_9 = [
+ {id:"SP-01",v2:"recent",title:"June–August 2024 Destruction of Master MCC Surveillance LTO-6 Tapes (90A-NY-3151227 Item 1B60 / NYC033797)",detail:"FBI NY ordered destruction on June 25, 2024 ('Authorization granted to destroy Item 1B60 as this exhibit is no longer pertinent' — EFTA00132199)—two months before retroactive Aug. 26, 2024 AUSA concurrence; EFTA00132207 logs CART Derivative Evidence NYC033797 (Two Ultrium LTO6 tapes, Submission ID 112048, Master Copy). Distinct from intact 50D-NY 1B60 80 GB HDD.",url:"https://assets1.cbsnewsstatic.com/hub/hub/cms/prod_cms_alt/file/2026/02/12/f73711e3-52a5-4531-ace0-6be498b06fa2/efta00131726-pg_474_482.pdf",mirrorUrl:"https://epstein-data.com/EFTA00131726?page=288",mirrorLabel:"Epstein-Data Full Index",dojMissingNote:"Original DOJ page-range split is missing from DOJ index; image-only pages preserved by CBS News Archival PDF & Epstein-Data."},
+ {id:"SP-02",v2:"recent",title:"August 2019 MCC SHU DVR 2 Hard Drive Failure",detail:"Half of MCC Special Housing Unit cameras failed to record onto disk due to an unaddressed July 29, 2019 DVR 2 hard drive failure.",url:"https://www.justice.gov/epstein"},
+ {id:"SP-03",v2:"recent",title:"Overwritten July 23, 2019 MCC Exterior Cell Surveillance Video",detail:"BOP failed to preserve the correct tier surveillance footage from the July 23, 2019 incident despite defense preservation requests.",url:"https://www.justice.gov/epstein"},
+ {id:"SP-04",v2:"recent",title:"Pre-Warrant Removal of Computers & Drives Prior to Oct. 20, 2005 Palm Beach Search",detail:"Subject of House Oversight Ranking Member Robert Garcia's March 26, 2026 inquiry to William Riley / Riley Kiraly (PBPD Case #05-1024).",url:"https://oversightdemocrats.house.gov/download/2026-03-26garcia-letter-to-bill-riley-re-epstein"},
+ {id:"SP-05",v2:"recent",title:"Seized Shredded Paper (1B104) & Matchmaker Shred Disk (1B138)",detail:"Physical document destruction prior to 2019 seizure; held at FBI HQ (1B104) and Bronx Warehouse (1B138) per EFTA00105622.",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ {id:"SP-06",v2:"recent",title:"April 2021 U.S. v. Maxwell Defense Evidence-Viewing Emails & Items Logged 'Missing from Assigned Box' (EFTA00015770)",detail:"Everdell-to-SDNY warehouse viewing correspondence (EFTA00015770) & EFTA00105622 documenting items logged missing from assigned box during pre-trial defense evidence inspection.",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00015770.pdf"},
+ {id:"SP-07",v2:"recent",title:"Post-March 25, 2025 Custody Gap for $21,515 USC Currency (1B77 $4,400 & 1B79 $17,115) & Austrian Passport (1B76)",detail:"Exact dollar amounts ($4,400 & $17,115 = $21,515) primary-verified on Official DOJ Phase 1 Part A 3-Page Evidence List; trucked to D.C. Feb. 27–28, 2025 and removed from FBI Records Division after March 25, 2025 with zero published return receipt (Feb. 27, 2025 Serial 703 'Valuables Charge Out', EFTA01730650).",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01730650.pdf",mirrorLabel:"Serial 703 Log (EFTA01730650)"},
+ {id:"SP-08",v2:"recent",title:"Item 1B39 4GB USB Drive Imaging Failure & SAN Absence",detail:"Flagged in July 7, 2020 CART email (EFTA00157251) as failing forensic imaging and unaccounted for on CART SAN.",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00038465.pdf"},
+ {id:"SP-09",v2:"recent",title:"50D-NY-3027571 Case Summary & Inventory (EFTA02730486): Zero Series 1E Produced + 67,784 Silent .gov HTTP 404 Removals",detail:"Verified 50D-NY-3027571 Case Summary and NYC033797 entries (EFTA02730486): header lists Type(s) 1B, 1D, 1E with zero 1E rows released, alongside 67,784 post-publication HTTP 404 removals and 23,989 byte-size edits.",url:"https://www.justice.gov/epstein/files/DataSet%2012/EFTA02730486.pdf",mirrorUrl:"https://www.scribd.com/document/992157494/Eft-a-02730486",mirrorLabel:"Scribd Mirror"}
+];
+
+const SITREP_AUDIT_ROWS = [
+ {id:"SR-01",v2:"recent",ref:"EFTA01660646 (DS10)",title:"Unlisted Evidence Items 1B147 & 1B148 Awaiting CART Copies (Sept. 18, 2025)",detail:"Proves post-trial 1B inventory expansion exceeding the 1B146 cap on the 3-page list, matching 153 sealed items in EFTA01660622.",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01660646.pdf"},
+ {id:"SR-02",v2:"recent",ref:"EFTA00172146 (DS9)",title:"NARA Unauthorized Server-Destruction Inquiry UD-2025-0040 (Apr. 2025)",detail:"National Archives inquiry probing alleged wiping or destruction of FBI servers holding Epstein records (EFTA § 2(a)(8)).",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00172146.pdf"},
+ {id:"SR-03",v2:"recent",ref:"EFTA01649024 (DS10)",title:"Apr. 4, 2025 Order Stripping Reviewer Names Across All 30 Tabs of 1B136 Log",detail:"Instructs staff to delete FBI agent reviewer names across all 30 Excel tabs of the 1B136 tracker.",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01649024.pdf"},
+ {id:"SR-04",v2:"recent",ref:"EFTA01660645 (DS10)",title:"Oct. 23–24, 2025 FBI NY Request to Close 50D-NY-3027571 Post-Certiorari Denial",detail:"Refutes blanket EFTA § 2(c)(1)(C) active-investigation withholding claims 26 days before EFTA enactment.",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01660645.pdf"},
+ {id:"SR-05",v2:"recent",ref:"EFTA00016155 & 00173844",title:"Named EO 14438 Contractors: CACI, Inc. - Federal (GS-25F-0131M) & Amentum / PAE",detail:"Identifies CACI litigation/e-discovery support and Amentum/PAE operating Winchester IMD ROC R-12 scanning.",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00016155.pdf"},
+ {id:"SR-06",v2:"recent",ref:"EFTA00053963 & 00120887",title:"67,784 Confirmed .gov HTTP 404 Removals (~64,259 Genuine) & 23,989 Size Edits",detail:"Includes silent removal of 1,395 pp. BOP TRUINTEL SHU logs, Form 583, and 476-p. FBI death file with zero Federal Register notices.",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00053963.pdf",mirrorUrl:"https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html",mirrorLabel:"DOJ Removal Audit",dojMissingNote:"Original DOJ EFTA00053963 PDF removed (HTTP 404 post-publication); preserved by Epstein-Data & Roll Call."},
+ {id:"SR-07",v2:"recent",ref:"EFTA00015823 & 00004800",title:"Unexamined 16-DVD 2005 Palm Beach EnCase Image & ~50+ Book 17 Discs (Primary Verified)",detail:"Apr. 9, 2021 SDNY letter (Audrey Strauss) in U.S. v. Maxwell confirms 16 Palm Beach EnCase DVD-Rs (FBI 1B8, Subitem 8; Case #05-250067) containing a 2005 forensic image of Epstein's computer went unopened and unreviewed, with the Government declining to seek a warrant.",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00015823.pdf"},
+ {id:"SR-08",v2:"recent",ref:"EFTA00082565 & 00077539",title:"48.2% Unreturned Grand Jury Subpoenas (16/21 Tech & 0/6 MCC Subpoenas)",detail:"124 of 257 grand jury subpoenas lack identifiable corpus returns in the public EFTA release.",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00082565.pdf"},
+ {id:"SR-09",v2:"recent",ref:"EFTA01249502 (DS9)",title:"July 8, 2020 FBI NTOC Online Tip Intake Record (Serial 47, Canada)",detail:"Reconciled DS9 intake record documenting July 8, 2020 FBI National Threat Operations Center (NTOC) online tip submission (Serial 47, Canada).",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA01249502.pdf"},
+ {id:"SR-10",v2:"recent",ref:"EFTA00014493 (DS8)",title:"July 16, 2019 SDNY Letter to Judge Berman Requesting Partial Sealing (U.S. v. Epstein, 19 Cr. 490)",detail:"Reconciled DS8 court filing documenting SDNY's July 16, 2019 partial sealing request before Judge Richard M. Berman in 19 Cr. 490.",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00014493.pdf"}
+];
+
+const CONGRESS_CHANNELS = [
+ {id:"CH-01",group:"Direct Portals",party:"Institutional",name:"House Judiciary Whistleblower Inbox",role:"Direct Committee Intake (Judiciary_Whistleblower@mail.house.gov)",state:"U.S. House",phone:"202-225-6906",v2:"updated",url:"mailto:Judiciary_Whistleblower@mail.house.gov"},
+ {id:"CH-02",group:"Direct Portals",party:"Institutional",name:"House Oversight Blow-the-Whistle Portal",role:"Official Encrypted / Webform Whistleblower Portal",state:"U.S. House",phone:"202-225-5074",v2:"updated",url:"https://oversight.house.gov/blow-the-whistle-2"},
+ {id:"CH-03",group:"Direct Portals",party:"Institutional",name:"Senate Committee on the Judiciary Press & Oversight Kit",role:"Official Senate Judiciary Staff & Press Directory",state:"U.S. Senate",phone:"202-224-5225",v2:"updated",url:"https://www.judiciary.senate.gov/press/press-kit"},
+ {id:"CH-04",group:"Direct Portals",party:"Institutional",name:"U.S. Senate Daily Press Gallery — Press Secretaries",role:"204 Verified Senate Communications Contacts",state:"U.S. Senate",phone:"202-224-0241",v2:"updated",url:"https://www.dailypress.senate.gov/contacts/senate-press-secretaries/"},
+ {id:"HJ-01",group:"House Judiciary",party:"Republican",name:"Rep. Jim Jordan (Chair)",role:"Chair, House Committee on the Judiciary",state:"OH-04",phone:"202-225-2676",v2:"updated",url:"https://judiciary.house.gov/about/membership"},
+ {id:"HJ-06",group:"House Judiciary",party:"Republican",name:"Rep. Thomas Massie (EFTA II Co-Lead)",role:"Member, House Judiciary • Lead Sponsor H.R. 185 / H.R. 9694",state:"KY-04",phone:"202-225-3465",v2:"updated",url:"https://judiciary.house.gov/about/membership"},
+ {id:"HJ-26",group:"House Judiciary",party:"Democrat",name:"Rep. Jamie Raskin (Ranking Member)",role:"Ranking Member, House Committee on the Judiciary",state:"MD-08",phone:"202-225-5341",v2:"updated",url:"https://judiciary.house.gov/about/membership"},
+ {id:"HO-01",group:"House Oversight",party:"Republican",name:"Rep. James Comer (Chair)",role:"Chair, House Committee on Oversight & Gov. Reform",state:"KY-01",phone:"202-225-3115",v2:"updated",url:"https://oversight.house.gov/subcommittee/full-committee/"},
+ {id:"HO-28",group:"House Oversight",party:"Democrat",name:"Rep. Robert Garcia (Ranking Member)",role:"Ranking Member, House Oversight • Riley Subpoena Lead",state:"CA-42",phone:"202-225-7924",v2:"updated",url:"https://oversight.house.gov/subcommittee/full-committee/"},
+ {id:"HO-32",group:"House Oversight",party:"Democrat",name:"Rep. Ro Khanna (EFTA II Co-Lead)",role:"Member, House Oversight • Lead Sponsor H.R. 185 / H.R. 9694",state:"CA-17",phone:"202-225-2631",v2:"updated",url:"https://oversight.house.gov/subcommittee/full-committee/"},
+ {id:"SJ-01",group:"Senate Judiciary",party:"Republican",name:"Sen. Chuck Grassley (Chair)",role:"Chair, Senate Committee on the Judiciary",state:"IA",phone:"202-224-3744",v2:"updated",url:"https://www.judiciary.senate.gov/about/members"},
+ {id:"SJ-13",group:"Senate Judiciary",party:"Democrat",name:"Sen. Dick Durbin (Ranking Member)",role:"Ranking Member, Senate Committee on the Judiciary",state:"IL",phone:"202-224-2152",v2:"updated",url:"https://www.judiciary.senate.gov/about/members"}
+];
+
+const state = {activeTab:"tab0",search:"",vFilter:"all",viewMode:"cards",tab2Type:"All",allTabsSearch:false};
+
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function match(txt,v2){
+ if(state.vFilter!=="all" && v2!==state.vFilter) return false;
+ if(state.search.trim()!==""){
+ if(!txt.toLowerCase().includes(state.search.trim().toLowerCase())) return false;
+ }
+ return true;
+}
+function badgeHtml(v2){
+ if(v2==="recent") return '<span class="badge badge-primary">Audit Addition</span>';
+ if(v2==="updated") return '<span class="badge badge-verified">Reconciled Custody</span>';
+ if(v2==="archive") return '<span class="badge badge-arch">Archive Mirror</span>';
+ return '<span class="badge badge-base">Core Baseline</span>';
+}
+function cardCls(v2){
+ if(v2==="recent") return "card card-accent-blue";
+ if(v2==="updated") return "card card-accent-green";
+ if(v2==="archive") return "card card-accent-arch";
+ return "card card-accent-navy";
+}
+function rowCls(v2){
+ if(v2==="archive") return "row-arch";
+ return "";
+}
+
+function getRecordsForTab(tabId){
+ if(tabId==="tab0") return PORTAL_14_TABS.map(t=>({id:"Tab "+t.num,cat:t.sheet,title:t.short,detail:t.scope,v2:t.v2,url:"#tab:"+t.id}));
+ if(tabId==="tab1") return STATUTORY_AUTHORITIES.map(a=>({id:"#"+a.num,cat:a.cat+" • "+a.date,title:a.title,detail:a.cite+" — "+a.summary,v2:a.v2,url:a.url,mirrorUrl:a.mirrorUrl||"",mirrorLabel:a.mirrorLabel||""}));
+ if(tabId==="tab2") return MASTER_152_ITEMS.filter(i=>state.tab2Type==="All"||i.type===state.tab2Type).map(i=>({id:i.id,cat:"Series "+i.series+" • "+i.type,title:i.desc,detail:i.status,v2:i.v2,url:i.url,mirrorUrl:i.mirrorUrl||"",mirrorLabel:i.mirrorLabel||""}));
+ if(tabId==="tab3") return [
+ {id:"IMD-01",cat:"Mar. 15, 2025",title:"EFTA01655726 — 706 Total Serials (500 In-Progress, 206 Unassigned)",detail:"96 total staff (90 IMD, 6 NY); 120/150 Winchester boxes digitized.",v2:"baseline",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01655726.pdf"},
+ {id:"IMD-02",cat:"Mar. 16, 2025",title:"March 16, 2025 Email Forwarding March 15 SITREP Dashboard Addendum (EFTA01655725) & EFTA01660775",detail:"EFTA01655725 forwards the March 15 SITREP Dashboard Addendum; EFTA01660775 logs 240 Serials Pending Release, 466 In-Progress, and 851 pages pending Mar. 17 release.",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01655725.pdf",mirrorUrl:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01660775.pdf",mirrorLabel:"EFTA01660775 PDF"},
+ {id:"IMD-03",cat:"Mar. 26, 2025",title:"EFTA00164853 — 1B144 (8 TB) & 1B145 (2.5 TB) at 0% Reviewed",detail:"Responsiveness under internal discussion while digital review stalls.",v2:"baseline",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00164853.pdf"},
+ {id:"IMD-04",cat:"Mar. 31, 2025",title:"EFTA01657136 — Benchmark Dashboard: 10.5 TB LTO-6 Still 0% Reviewed",detail:"Staffing slashed from 34 to 4 reviewers; 1B136 & 1B146 marked 100%.",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01657136.pdf"}
+ ];
+ if(tabId==="tab4") return [
+ {id:"SDNY-01",cat:"Mar.–Apr. 2021",title:"EFTA00105622 — Master SDNY v. Maxwell Custodial Email Chain",detail:"Confirms Bronx Warehouse (2350 Lafayette Ave), 26 Federal Plaza Vault, and Item 1B104 at FBI HQ.",v2:"baseline",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ {id:"SDNY-02",cat:"Apr. 2021",title:"April 2021 U.S. v. Maxwell Defense Evidence-Viewing Emails (Everdell to SDNY — Warehouse Viewing — EFTA00015770)",detail:"Reconciled DS8 correspondence between defense counsel Christian Everdell and SDNY regarding Bronx warehouse evidence viewing.",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00015770.pdf"},
+ {id:"SDNY-03",cat:"Apr. 7, 2021",title:"April 7, 2021 FBI NY Reply — U.S. v. Maxwell Defense Evidence-Viewing Thread (Companion to EFTA00105622 & EFTA00015770 — EFTA00098016)",detail:"FBI NY reply coordinating defense inspection protocol for bulky physical exhibits 1B11, 1B13, 1B127–1B134.",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00098016.pdf"},
+ {id:"SDNY-04",cat:"2019–2021",title:"EFTA00038465 — FBI CART Master Digital Device Imaging Log",detail:"Correlates 1B computer towers, Seagate HDDs, iPads, and USBs with CART extractions.",v2:"baseline",url:"https://www.justice.gov/epstein/files/DataSet%208/EFTA00038465.pdf"},
+ {id:"SDNY-05",cat:"2022–2025",title:"EFTA02730486 — 50D-NY-3027571 Case Summary & Inventory (FBI Sentinel Evidence Transfer)",detail:"Verified 50D-NY-3027571 Case Summary and NYC033797 entries tracking 1B136, 1B139, 1B144, 1B145, 1B146; header prints Type(s) 1B, 1D, 1E.",v2:"updated",url:"https://www.justice.gov/epstein/files/DataSet%2012/EFTA02730486.pdf",mirrorUrl:"https://www.scribd.com/document/992157494/Eft-a-02730486",mirrorLabel:"Scribd Mirror"}
+ ];
+ if(tabId==="tab5") return [
+ {id:"SUM-01",cat:"Portfolio Count",title:"Total 50D-NY-3027571 Inventory: 152 Items (100%)",detail:"85 Digital (55.9%) • 59 General Physical (38.8%) • 2 Valuables (1.3% — $21,515 USC per Official DOJ 3-Page Evidence List) • 6 ELSUR (3.9%) • 0 Series 1E (0.0%).",v2:"updated",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Epstein_Files_Phase_1%2C_Part_A_%E2%80%93_Evidence_List_0_0_0_0.pdf",mirrorLabel:"Wikimedia Mirror PDF"},
+ {id:"SUM-02",cat:"Governance",title:"Independent Statutory Oversight Framework & Non-Practicing Disclosure (V4.0)",detail:"Compiled by C. Turner | The Wabasha Group LLC | Independent Policy & Legislative Advisors. Live Portal: epsteinevidence.netlify.app.",v2:"updated",url:"https://epsteinevidence.netlify.app/"}
+ ];
+ if(tabId==="tab6") return MASTER_152_ITEMS.slice(0,134).map(i=>({id:i.id,cat:"Catalog Cols A–K • "+i.type,title:i.desc,detail:"Custodian & Vault Mapping (795 Verified Primary-Source Links): "+i.status,v2:i.v2,url:i.url,mirrorUrl:i.mirrorUrl||"",mirrorLabel:i.mirrorLabel||""}));
+ if(tabId==="tab7") return [
+ {id:"DS-1–8",cat:"Dec. 2025",title:"Data Sets 1–8 — Foundational Releases (~10,000 Files)",detail:"FD-302s, Palm Beach Police records, CART Master Log (EFTA00038465), Steven D. Small note photo (EFTA00000466), 16 EnCase DVD-Rs letter (EFTA00015823).",v2:"baseline",url:"https://www.justice.gov/epstein/doj-disclosures/data-set-8-files"},
+ {id:"DS-9",cat:"Jan. 30, 2026",title:"Data Set 9 — Bulk Emails, SDNY Custody (EFTA00105622) & 6-Case Overview (EFTA00172473)",detail:"Contains 97% of the 67,784 silent HTTP 404 removals.",v2:"updated",url:"https://www.justice.gov/epstein/doj-disclosures/data-set-9-files"},
+ {id:"DS-10",cat:"Jan. 30, 2026",title:"Data Set 10 — Digital Media (~180k Images, ~2k Videos) & March 2025 IMD Dashboards",detail:"Includes EFTA01657136 (10.5 TB at 0%), EFTA01649016 (24 FOIA exemptions), Feb. 27–28, 2025 WFO Transport (EFTA01660499 / EFTA01660501), and Serial 703 (EFTA01730650).",v2:"updated",url:"https://www.justice.gov/epstein/doj-disclosures/data-set-10-files"},
+ {id:"DS-12",cat:"Jan.–Mar. 2026",title:"Data Set 12 — Supplemental Privilege & Sentinel Releases (EFTA02730486)",detail:"Includes 50D-NY-3027571 Case Summary & Inventory (EFTA02730486) and March 6, 2026 compliance filing EFTA02858497.",v2:"updated",url:"https://www.justice.gov/epstein/doj-disclosures/data-set-12-files"}
+ ];
+ if(tabId==="tab8") return CONGRESS_CHANNELS.map(c=>({id:c.id,cat:c.group+" • "+c.party+" ("+c.state+")",title:c.name,detail:c.role+" • Tel: "+c.phone,v2:c.v2,url:c.url}));
+ if(tabId==="tab9") return SPOLIATION_9.map(s=>({id:s.id,cat:"Spoliation & Custody Gap",title:s.title,detail:s.detail,v2:s.v2,url:s.url,mirrorUrl:s.mirrorUrl||"",mirrorLabel:s.mirrorLabel||"",dojMissingNote:s.dojMissingNote||""}));
+ if(tabId==="tab10") return SPOLIATION_9.map(s=>({id:s.id+"-ARC",cat:"Preserved Archive Mirror",title:s.title,detail:s.detail,v2:"archive",url:s.url,mirrorUrl:s.mirrorUrl||"",mirrorLabel:s.mirrorLabel||"",dojMissingNote:s.dojMissingNote||""}));
+ if(tabId==="tab11") return [
+ {id:"PAT-01",cat:"1B11 & 1B131–134",title:"Massage Tables Verified in FBI Bronx Warehouse Custody (NOT GSA Disposal)",detail:"PBPD05-1024 = Palm Beach Police Case #05-1024; FBI Evidence Photo: Beige Massage Table (Case 50D-NY-3027571) verified in EFTA00173122.",v2:"recent",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00173122.pdf",mirrorUrl:"https://epstein-data.com/EFTA00173122",mirrorLabel:"Epstein-Data Mirror"},
+ {id:"PAT-02",cat:"1B104 & 1B138",title:"Shredded Paper (1B104 at FBI HQ) & Matchmaker Disk (1B138 at Bronx Warehouse)",detail:"Corrected prior Quantico routing assumption per EFTA00105622.",v2:"recent",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ {id:"PAT-03",cat:"1B126 & 1B140",title:"Zero NARA Accession Confirmed (FOIA DFF-DOJ-FBI-25-1142)",detail:"LSJ logbook and bankers boxes remain under active FBI custody and litigation hold.",v2:"recent",url:"https://democracyforward.org/wp-content/uploads/2025/07/DFF-DOJ-FBI-25-1142_1140_1148-LIT-B.pdf"},
+ {id:"PAT-04",cat:"1B76, 1B77, 1B79",title:"$4,400 (1B77), $17,115 (1B79) = $21,515 Cash & Austrian Passport (1B76) Reconciled",detail:"Dollar breakdown primary-verified on Official DOJ Phase 1 Part A 3-Page Evidence List; Feb. 27, 2025 Serial 703 'Valuables Charge Out' log entry cited to EFTA01730650.",v2:"recent",url:"https://www.justice.gov/ag/media/1391271/dl?inline",mirrorUrl:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01730650.pdf",mirrorLabel:"Serial 703 Log (EFTA01730650)"}
+ ];
+ if(tabId==="tab12") return [
+ {id:"B1",cat:"Spoliation",title:"MCC Item 1B60 Tape Destruction (June 25, 2024 Order vs. Aug. 26, 2024 AUSA Concurrence — EFTA00132199 & EFTA00132207)",detail:"Primary Verified: EFTA00132199 confirms 'Authorization granted to destroy Item 1B60 as this exhibit is no longer pertinent'; EFTA00132207 logs CART Derivative Evidence NYC033797 (Two Ultrium LTO6 tapes, Submission ID 112048, Master Copy). Distinct from intact 50D-NY 1B60 HDD.",v2:"recent",url:"https://assets1.cbsnewsstatic.com/hub/hub/cms/prod_cms_alt/file/2026/02/12/f73711e3-52a5-4531-ace0-6be498b06fa2/efta00131726-pg_474_482.pdf",mirrorUrl:"https://epstein-data.com/EFTA00131726?page=288",mirrorLabel:"Epstein-Data Full Index",dojMissingNote:"Original DOJ page-range split is missing from DOJ index; image-only pages preserved by CBS News Archival PDF & Epstein-Data."},
+ {id:"B2",cat:"Custody Gap",title:"Feb. 27–28, 2025 FBI Evidence Transport to WFO Correspondence (Parent PDF EFTA01660499 Containing Interior Page EFTA01660501) & $21,515 Valuables Gap",detail:"Primary Verified that EFTA01660501 is an interior page of the 4-page Feb. 27–28, 2025 'Evidence Transport to WFO' email chain (EFTA01660499.pdf) documenting Washington Field Office custody intake ('two valuables items included' noted via secondary source pending direct visual confirmation). $21,515 cash breakdown (1B77 $4,400 + 1B79 $17,115) & 1B76 Austrian Passport anchored to Official DOJ 3-Page Evidence List.",v2:"recent",url:"https://www.justice.gov/epstein/files/DataSet%2010/EFTA01660499.pdf",mirrorUrl:"https://c2ov5rvrdwzbjb00.public.blob.vercel-storage.com/pdfs/EFTA01660499-85LsnTQrHiP39zYhkMAYXk1VCgaflk.pdf",mirrorLabel:"Direct Public Mirror PDF"},
+ {id:"B3",cat:"Facility Audit",title:"Primary-Source Property & Location Corrections (Bronx Warehouse, FBI HQ, Zero NARA)",detail:"Reconciles all 152 baseline items against EFTA00105622, 4-Page FD-1067 Evidence-Item List (EFTA00089848), and 50D-NY-3027571 Case Summary & Inventory (EFTA02730486).",v2:"recent",url:"https://www.justice.gov/epstein/files/DataSet%209/EFTA00105622.pdf"},
+ {id:"B4",cat:"Oversight",title:"Winchester U-Haul Transfer (~150 Boxes) & EFTA II (H.R. 185) Veto &amp; Override Status",detail:"House (419–4) & Senate unanimous-consent passage on Dec. 1–2, 2026 mandates 7-day Congressional access.",v2:"recent",url:"https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-15"},
+ {id:"B5",cat:"Preservation",title:"Direct Public .gov Endpoints & Independent Preservation Mirrors",detail:"All portal evidence links resolve directly to verified official .gov URLs and independent public preservation mirrors (Wikimedia Commons, CBS News, Epstein-Data, Scribd) for open public access.",v2:"recent",url:"https://www.justice.gov/epstein"}
+ ];
+ return SITREP_AUDIT_ROWS.map(r=>({id:r.id,cat:r.ref,title:r.title,detail:r.detail,v2:r.v2,url:r.url,mirrorUrl:r.mirrorUrl||"",mirrorLabel:r.mirrorLabel||"",dojMissingNote:r.dojMissingNote||""}));
+}
+
+function renderLinkButtons(r){
+ if(r.url.startsWith("#tab:")){
+ return `<button type="button" class="link-btn" onclick="switchTab('${r.url.slice(5)}')">Open ${esc(r.id)} →</button>`;
+ }
+ let html = `<a class="link-btn" href="${esc(r.url)}" target="_blank" rel="noopener">Open Official Source ↗</a>`;
+ if(r.mirrorUrl){
+ html += `<a class="link-btn mirror" href="${esc(r.mirrorUrl)}" target="_blank" rel="noopener">${esc(r.mirrorLabel || "Open Preserved Mirror ↗")}</a>`;
+ }
+ return html;
+}
+
+function renderRecords(rows){
+ if(!rows.length) return '<div class="card" style="text-align:center;padding:2rem;color:#475569">No records match your current search or scope filter.</div>';
+ if(state.viewMode==="table"){
+ return `<div class="tbl-wrap"><table><thead><tr><th style="width:90px">ID</th><th>Category / Anchor</th><th>Title / Description</th><th>Verified Status &amp; Audit Notes</th><th>Source</th></tr></thead><tbody>${
+ rows.map(r=>`<tr class="${rowCls(r.v2)}"><td><strong>${esc(r.id)}</strong></td><td>${esc(r.cat)}<div style="margin-top:.25rem">${badgeHtml(r.v2)}</div></td><td><strong>${esc(r.title)}</strong></td><td>${esc(r.detail)}${r.dojMissingNote?`<span class="doj-missing-flag">${esc(r.dojMissingNote)}</span>`:""}</td><td>${renderLinkButtons(r)}</td></tr>`).join("")
+ }</tbody></table></div>`;
+ }
+ return `<div class="grid-2">${rows.map(r=>`<article class="${cardCls(r.v2)}"><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.45rem"><span class="badge badge-dark">${esc(r.id)} • ${esc(r.cat)}</span>${badgeHtml(r.v2)}</div><h3 style="margin:0 0 .35rem;font-size:.95rem;font-weight:800">${esc(r.title)}</h3><p style="margin:0 0 .65rem;font-size:.82rem;color:#1e293b">${esc(r.detail)}</p>${r.dojMissingNote?`<div class="doj-missing-flag">${esc(r.dojMissingNote)}</div>`:""}<div>${renderLinkButtons(r)}</div></article>`).join("")}</div>`;
+}
+
+function renderPortal(){
+ const nav = document.getElementById("mainTabNav");
+ const sel = document.getElementById("mobileTabSelect");
+ const container = document.getElementById("portalMainContainer");
+ const ind = document.getElementById("activeTabIndicator");
+ const cnt = document.getElementById("activeResultCount");
+
+ const hitMap = {};
+ let totalHits = 0, matchingTabs = 0;
+ PORTAL_14_TABS.forEach(t=>{
+ const recs = getRecordsForTab(t.id).filter(r=>match(`${r.id} ${r.cat} ${r.title} ${r.detail}`,r.v2));
+ hitMap[t.id] = recs;
+ totalHits += recs.length;
+ if(recs.length>0) matchingTabs++;
+ });
+
+ const hasFilter = state.search.trim()!=="" || state.vFilter!=="all";
+ nav.innerHTML = PORTAL_14_TABS.map(t=>{
+ const act = !state.allTabsSearch && t.id===state.activeTab;
+ const h = hitMap[t.id].length;
+ return `<button type="button" class="tab-btn ${act?"active":""}" onclick="switchTab('${t.id}')">${esc(t.short)}${hasFilter?` <span class="badge badge-primary" style="padding:.05rem .35rem">${h}</span>`:""}</button>`;
+ }).join("");
+
+ sel.innerHTML = PORTAL_14_TABS.map(t=>`<option value="${t.id}" ${t.id===state.activeTab?"selected":""}>${esc(t.short)} — ${esc(t.sheet)}${hasFilter?` [${hitMap[t.id].length}]`:""}</option>`).join("");
+
+ document.getElementById("btnViewCards").className = state.viewMode==="cards"?"pill active":"pill";
+ document.getElementById("btnViewTable").className = state.viewMode==="table"?"pill active":"pill";
+ const allBtn = document.getElementById("btnToggleAllTabSearch");
+ allBtn.className = state.allTabsSearch?"pill active":"pill";
+ allBtn.textContent = state.allTabsSearch?`All-Tab Search View: ON (${totalHits})`:`All-Tab Search View: OFF${hasFilter?` (${totalHits} across ${matchingTabs} tabs)`:""}`;
+
+ if(state.allTabsSearch){
+ ind.textContent = `All-Tab Unified Search View (${matchingTabs} of 14 Tabs Matching)`;
+ cnt.textContent = `${totalHits} total matching records across ${matchingTabs} standalone tabs`;
+ container.innerHTML = PORTAL_14_TABS.filter(t=>hitMap[t.id].length>0).map(t=>`<div class="sec-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem"><h2 class="sec-title">${esc(t.short)} (${hitMap[t.id].length} matches)</h2><button type="button" class="link-btn" onclick="switchTab('${t.id}')">Open Dedicated Tab →</button></div>${renderRecords(hitMap[t.id])}</div>`).join("") || '<div class="card">No matches across any of the 14 tabs.</div>';
+ return;
+ }
+
+ const curMeta = PORTAL_14_TABS.find(t=>t.id===state.activeTab) || PORTAL_14_TABS[0];
+ const curRows = hitMap[curMeta.id];
+ ind.textContent = `Viewing: ${curMeta.short} (${curMeta.sheet})`;
+ cnt.textContent = `Showing ${curRows.length} verified records`;
+
+ let extraTop = "";
+ if(curMeta.id==="tab0"){
+ extraTop = `
+ <div class="grid-4">
+ <div class="card card-accent-navy" onclick="switchTab('tab2')" style="cursor:pointer"><div style="font-size:.75rem;font-weight:800;color:var(--navy)">50D-NY-3027571 MASTER LOG</div><div class="stat-num">152 Items</div><div style="font-size:.8rem;color:var(--slate)">85 Digital • 59 General • 2 Valuables ($21,515) • 6 ELSUR • 0 Series 1E</div></div>
+ <div class="card card-accent-green" onclick="switchTab('tab6')" style="cursor:pointer"><div style="font-size:.75rem;font-weight:800;color:var(--green)">EPSTEIN CUSTODIAL CATALOG</div><div class="stat-num">795 Links</div><div style="font-size:.8rem;color:var(--slate)">134 rows × 11 columns • Verified direct .gov &amp; mirror links</div></div>
+ <div class="card card-accent-red" onclick="switchTab('tab9')" style="cursor:pointer"><div style="font-size:.75rem;font-weight:800;color:var(--red)">BACKLOG &amp; SPOLIATION AUDIT</div><div class="stat-num" style="color:var(--red)">10.5 TB at 0%</div><div style="font-size:.8rem;color:var(--slate)">LTO-6 Tapes 1B144 &amp; 1B145 unreviewed + 9 Spoliation &amp; Custody Gaps</div></div>
+ <div class="card card-accent-blue"><div style="font-size:.75rem;font-weight:800;color:var(--blue)">V4.0 UNIFIED SUITE &amp; CHARTS</div><div style="font-size:1.05rem;font-weight:800;margin:.3rem 0;color:var(--navy)">4 Portals • V4.0 Interactive Charts</div><div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem"><a class="link-btn vault" href="../institutions/index.html">Co-Conspirators &amp; Entities (39)</a><a class="link-btn vault" href="../oversight/index.html">Oversight</a><a class="link-btn vault" href="../forensic-tech/index.html">Tech</a><a class="link-btn" href="../charts/chart-01.html" target="_blank" rel="noopener">Chart 01 ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_01_V4.0.pdf&amp;title=Chart 01 — Custody &amp; Redaction Pipeline (V4.0)">PDF</a><a class="link-btn" href="../charts/chart-02.html" target="_blank" rel="noopener">Chart 02 ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_02_V4.0.pdf&amp;title=Chart 02 — Permissions &amp; Audit Scrubbing (V4.0)">PDF</a><a class="link-btn" href="../charts/chart-03.html" target="_blank" rel="noopener">Chart 03 ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_03_V4.0.pdf&amp;title=Chart 03 — Deletions &amp; Forensic Gaps (V4.0)">PDF</a><a class="link-btn" href="../charts/chart-09.html" target="_blank" rel="noopener">Chart 09 ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_09_V4.0.pdf&amp;title=Chart 09 — Post-EFTA Unsealing Orders (V4.0)">PDF</a></div></div>
+ </div>
+ `;
+ } else if(curMeta.id==="tab9"){
+ extraTop = `<div class="sec-box"><h2 class="sec-title">V4.0 Interactive Custody, Deletions &amp; Court Unsealing Charts</h2><p style="font-size:.82rem;color:var(--slate);margin:0 0 .65rem">Standalone V4.0 interactive charts mapping forensic custody pipelines, audit scrubbing, 67,784 HTTP 404 deletions, and post-EFTA federal court unsealing orders.</p><div style="display:flex;flex-wrap:wrap;gap:.4rem"><a class="link-btn vault" href="../charts/chart-01.html" target="_blank" rel="noopener">Open Chart 01 — Forensic Custody &amp; Redaction Pipeline ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_01_V4.0.pdf&amp;title=Chart 01 — Custody &amp; Redaction Pipeline (V4.0)">PDF</a><a class="link-btn vault" href="../charts/chart-03.html" target="_blank" rel="noopener">Open Chart 03 — Deletions, Alterations &amp; Gaps Audit ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_03_V4.0.pdf&amp;title=Chart 03 — Deletions &amp; Forensic Gaps (V4.0)">PDF</a><a class="link-btn" href="../charts/chart-09.html" target="_blank" rel="noopener">Open Chart 09 — Post-EFTA Unsealing Orders ↗</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Chart_09_V4.0.pdf&amp;title=Chart 09 — Post-EFTA Unsealing Orders (V4.0)">PDF</a></div></div>`;
+ } else if(curMeta.id==="tab2"){
+ const types = ["All","Digital","General","Valuables","ELSUR"];
+ extraTop = `<div class="sec-box no-print"><h2 class="sec-title">02 Master 152 Evidence Verification Log (FBI File 50D-NY-3027571)</h2><div class="pill-row">${types.map(tp=>`<button type="button" class="pill ${state.tab2Type===tp?"active":""}" onclick="setTab2Type('${tp}')">${tp}</button>`).join("")}</div></div>`;
+ }
+
+ container.innerHTML = `${extraTop}<div class="sec-box"><h2 class="sec-title">${esc(curMeta.short)} — ${esc(curMeta.sheet)}</h2><p style="font-size:.82rem;color:#475569;margin:0 0 .85rem">${esc(curMeta.scope)}</p>${renderRecords(curRows)}</div>`;
+}
+
+function switchTab(id){state.allTabsSearch=false;state.activeTab=id;renderPortal();window.scrollTo({top:0,behavior:"smooth"});}
+function setTab2Type(t){state.tab2Type=t;renderPortal();}
+function toggleAllTabSearch(){state.allTabsSearch=!state.allTabsSearch;renderPortal();}
+function openResearchModal(){document.getElementById("researchModelModal").classList.remove("hidden");}
+function closeResearchModal(){document.getElementById("researchModelModal").classList.add("hidden");}
+function showToast(m){const t=document.getElementById("portalToast");document.getElementById("portalToastMsg").textContent=m;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2800);}
+function copyCurrentDeepLink(){const u=location.href.split("#")[0]+"#tab="+state.activeTab;if(navigator.clipboard)navigator.clipboard.writeText(u);showToast("Copied link: "+u);}
+function exportCurrentTabCsv(){
+ const curMeta=PORTAL_14_TABS.find(t=>t.id===state.activeTab)||PORTAL_14_TABS[0];
+ const rows=getRecordsForTab(curMeta.id);
+ const csv=[["ID","Category","Title","Detail","URL","MirrorURL"],...rows.map(r=>[r.id,r.cat,r.title,r.detail,r.url,r.mirrorUrl||""])].map(r=>r.map(c=>`"${String(c||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`PHANG_V40_${curMeta.num}_${curMeta.sheet}.csv`;a.click();
+ showToast("Exported CSV for "+curMeta.short);
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const inp=document.getElementById("globalSearchInput");
+ const clr=document.getElementById("btnClearSearch");
+ inp.addEventListener("input",e=>{state.search=e.target.value;clr.classList.toggle("hidden",!state.search.trim());renderPortal();});
+ clr.addEventListener("click",()=>{state.search="";inp.value="";clr.classList.add("hidden");renderPortal();});
+ document.getElementById("mobileTabSelect").addEventListener("change",e=>switchTab(e.target.value));
+ document.getElementById("btnViewCards").addEventListener("click",()=>{state.viewMode="cards";renderPortal();});
+ document.getElementById("btnViewTable").addEventListener("click",()=>{state.viewMode="table";renderPortal();});
+ document.querySelectorAll(".vfilter-btn").forEach(b=>b.addEventListener("click",()=>{state.vFilter=b.getAttribute("data-vfilter");renderPortal();}));
+ if(location.hash.startsWith("#tab=")){const t=location.hash.slice(5).split("&")[0];if(PORTAL_14_TABS.some(x=>x.id===t))state.activeTab=t;}
+ renderPortal();
+});
+</script>
+
+<div style="max-width:1200px;margin:18px auto;padding:18px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;">
+  <h2 style="margin-top:0;color:#0f2942;">Category 1 Standalone Audits, Catalogs &amp; Protocols (9 V4.0 _CLEAN.html Pages)</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Vector4_SectionIX_Blanche_Maxwell_FPC_Bryan_Addendum_v2_V4.0_CLEAN.html">Vector 4 Section IX: Blanche–Maxwell FPC Bryan Addendum (v2)</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Vector4_SectionIX_Blanche_Maxwell_FPC_Bryan_Addendum_v2_V4.0.pdf&amp;title=Vector 4 Section IX Addendum (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/One_Tap_Mobile_Checklist_18_Age_Gated_DOJ_EFTA_PDFs_V4.0_CLEAN.html">One-Tap Mobile Checklist: 18 Age-Gated DOJ EFTA PDFs</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/One_Tap_Mobile_Checklist_18_Age_Gated_DOJ_EFTA_PDFs_V4.0.pdf&amp;title=18 Age-Gated DOJ EFTA PDFs Checklist (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Protocol_Obtaining_All_Official_Gov_and_EFTA_Records_V4.0_CLEAN.html">Protocol for Obtaining All Official .gov &amp; EFTA Records</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Protocol_Obtaining_All_Official_Gov_and_EFTA_Records_V4.0.pdf&amp;title=Protocol for Obtaining Official .gov &amp; EFTA Records (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Epstein_Foreign_Language_Document_Audit_V4.0_CLEAN.html">Epstein Foreign-Language Document Audit</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Epstein_Foreign_Language_Document_Audit_V4.0.pdf&amp;title=Epstein Foreign-Language Document Audit (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Epstein_Files_Mirror_Audit_V4.0_CLEAN.html">Epstein Files Mirror Audit</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/Epstein_Files_Mirror_Audit_V4.0.pdf&amp;title=Epstein Files Mirror Audit (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/EFTA_AUDIT_1_26_12_7_V4.0_CLEAN.html">EFTA Statutory Compliance Audit 1 (Dec. 7, 2026)</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/EFTA_AUDIT_1_26_12_7_V4.0.pdf&amp;title=EFTA Statutory Compliance Audit 1 (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/EFTA_AUDIT_2_26_12_7_V4.0_CLEAN.html">EFTA Statutory Compliance Audit 2 (Dec. 7, 2026)</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/EFTA_AUDIT_2_26_12_7_V4.0.pdf&amp;title=EFTA Statutory Compliance Audit 2 (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/EPSTEIN_EVIDENCE_CATALOG_V4.0_CLEAN.html">Epstein Evidence Catalog</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/EPSTEIN_EVIDENCE_CATALOG_V4.0.pdf&amp;title=Epstein Evidence Catalog (V4.0)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#0f2942;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/PHANG_Compliance_Ledger_26_10_17_V4.0_CLEAN.html">PHANG Statutory Compliance Ledger (Oct. 17, 2026)</a> <a style="display:inline-block;padding:6px 10px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;" href="../viewer.html?src=pdfs/PHANG_Compliance_Ledger_26_10_17_V4.0.pdf&amp;title=PHANG Statutory Compliance Ledger (V4.0)">PDF</a>
+  </div>
+</div>
+<div style="max-width:1200px;margin:18px auto;padding:18px;background:#fff;border:1px solid #cbd5e1;border-left:5px solid #991b1b;border-radius:10px;">
+  <h2 style="margin-top:0;color:#991b1b;">7 Solo Congressional Instruments — Including Separate Patel &amp; Blanche Impeachment Resolutions (HTML + Watermarked V4.0 PDFs)</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a style="display:inline-block;padding:8px 12px;background:#b91c1c;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Model_House_Impeachment_Resolution_Kash_Patel_V4.0_CLEAN.html">Impeachment of FBI Director Kashyap Pramod Patel (3 Articles) (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Model_House_Impeachment_Resolution_Kash_Patel_V4.0.pdf&amp;title=Impeachment of FBI Director Kashyap Pramod Patel (3 Articles)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#b91c1c;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Model_House_Impeachment_Resolution_Todd_Blanche_V4.0_CLEAN.html">Impeachment of Deputy AG / AG Todd W. Blanche (4 Articles) (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Model_House_Impeachment_Resolution_Todd_Blanche_V4.0.pdf&amp;title=Impeachment of Deputy AG / AG Todd W. Blanche (4 Articles)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#991b1b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Model_Congressional_Criminal_Referral_Package_V4.0_CLEAN.html">Model Bipartisan Congressional Criminal Referral Package (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Model_Congressional_Criminal_Referral_Package_V4.0.pdf&amp;title=Model Bipartisan Congressional Criminal Referral Package">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#991b1b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Model_House_Impeachment_Resolution_4_Articles_V4.0_CLEAN.html">Model House Resolution — Multi-Article Impeachment Framework (4 Articles) (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Model_House_Impeachment_Resolution_4_Articles_V4.0.pdf&amp;title=Model House Resolution — Multi-Article Impeachment Framework (4 Articles)">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#991b1b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Model_Subpoena_Civil_Enforcement_and_Contempt_Resolutions_V4.0_CLEAN.html">Model Subpoena Civil Enforcement &amp; Inherent Contempt Resolutions (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Model_Subpoena_Civil_Enforcement_and_Contempt_Resolutions_V4.0.pdf&amp;title=Model Subpoena Civil Enforcement &amp; Inherent Contempt Resolutions">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#991b1b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Congressional_Subpoena_Duces_Tecum_Schedule_A_V4.0_CLEAN.html">Congressional Subpoena Duces Tecum &amp; Schedule A (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Congressional_Subpoena_Duces_Tecum_Schedule_A_V4.0.pdf&amp;title=Congressional Subpoena Duces Tecum &amp; Schedule A">PDF</a>
+    <a style="display:inline-block;padding:8px 12px;background:#991b1b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../docs/Two_Key_Sergeant_at_Arms_USMS_Custody_Protocol_V4.0_CLEAN.html">Two-Key Sergeant-at-Arms &amp; U.S. Marshals Custody Protocol (HTML)</a> <a style="display:inline-block;padding:8px 12px;background:#1e293b;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;" href="../viewer.html?src=pdfs/Two_Key_Sergeant_at_Arms_USMS_Custody_Protocol_V4.0.pdf&amp;title=Two-Key Sergeant-at-Arms &amp; U.S. Marshals Custody Protocol">PDF</a>
+  </div>
+</div>
+<div id="mp-102-coverage" style="max-width:1200px;margin:24px auto;padding:18px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;">
+  <h2 style="margin-top:0;color:#0f2942;">Complete 102-Item Primary-Source Coverage (Supplemental Records + Companion Ledger)</h2>
+  <p style="font-size:13px;color:#475569;">Includes P-01–P-03, GOV_02–GOV_28, SDNY/D.D.C. court exhibits, EFTA records, and the P-76–P-102 queue, plus <a href="../viewer.html?src=pdfs/Epstein_People_and_Institutions_Ledger_V3.5.pdf&amp;title=Epstein%20People%20%26%20Institutions%20Ledger%20(V3.5)">Epstein People &amp; Institutions Ledger (V3.5 PDF)</a> • <a href="../primary-pdfs/PRIMARY_PDFS_CHECKLIST.txt" target="_blank" rel="noopener noreferrer">Primary PDFs Checklist (.txt)</a> • <a href="../viewer.html?src=pdfs/PHANG_Master_Evidence_Verification_List_2026_V4.0.pdf&amp;title=PHANG%20Master%20Evidence%20Verification%20List%202026%20(V4.0)">PHANG Master Evidence Verification List 2026 (V4.0 PDF)</a>.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;">
+    <div class="vault-item"><div class="vault-label">P-01 (EFTA PDF, T4): EFTA01660679.pdf [EFTA01660679]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%2010/EFTA01660679.pdf" target="_blank" rel="noopener noreferrer">EFTA01660679 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-02 (EFTA PDF, T4): EFTA00173953.pdf [EFTA00173953]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00173953.pdf" target="_blank" rel="noopener noreferrer">EFTA00173953 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-03 (Primary PDF, T4): attachment_1.pdf</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">attachment_1.pdf ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-12 (Mirror Screenshot, T1): EFTA00038227_Related_Docs_Mirror_Screenshot.jpg [EFTA00038227]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00038227.pdf" target="_blank" rel="noopener noreferrer">EFTA00038227 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-13 (Mirror Screenshot, T1): EFTA00038227_2019-10-08_Epstein_Briefing_Mirror_Screenshot.jpg [EFTA00038227]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00038227.pdf" target="_blank" rel="noopener noreferrer">EFTA00038227 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-14 (EFTA PDF, T1): EFTA01480439.pdf [EFTA01480439]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA01480439 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-15 (EFTA PDF, T1): EFTA01703108_2007_Draft_Federal_Indictment.pdf [EFTA01703108]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%2010/EFTA01703108.pdf" target="_blank" rel="noopener noreferrer">EFTA01703108 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-16 (EFTA PDF, T1): EFTA00004800.pdf [EFTA00004800]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00004800 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-17 (EFTA PDF, T1): DRV_28_EFTA02730274.pdf [EFTA02730274]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA02730274 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-32 (FBI Vault PDF, T1): GOV_13_FBI_Vault_Part_14_DAG_Jan_4_2026_Everlaw_Review_Protocol.pdf [GOV_13 / Vault Pt 14]</div><a class="vault-btn" href="https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-14/at_download/file" target="_blank" rel="noopener noreferrer">GOV_13 / Vault Pt 14 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-33 (FBI Vault PDF, T1): GOV_11_FBI_Vault_Part_02_50D-NY-3027571_Patel_Memo_and_26_Vaughn_Codes.pdf [GOV_11 / Vault Pt 02]</div><a class="vault-btn" href="https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-02/at_download/file" target="_blank" rel="noopener noreferrer">GOV_11 / Vault Pt 02 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-35 (Official Gov PDF, T1): GOV_02_DOJ_Federal_Register_Notice_91_FR_55356_2026-08-27.pdf [91 FR 55356]</div><a class="vault-btn" href="https://www.federalregister.gov/documents/2026/08/27/2026-17533/report-under-public-law-119-38" target="_blank" rel="noopener noreferrer">91 FR 55356 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-36 (Court Order PDF, T1): GOV_03_DC_Circuit_Order_Denying_Stay_26-5299_2026-10-28.pdf [D.C. Cir. 26-5299]</div><a class="vault-btn" href="https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf" target="_blank" rel="noopener noreferrer">D.C. Cir. 26-5299 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-37 (Official Gov PDF, T1): GOV_04_Executive_Order_14438_Federal_Contracting_2026-11-20.pdf [EO 14438 / FR EO 14439]</div><a class="vault-btn" href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener noreferrer">EO 14438 / FR EO 14439 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-38 (FBI Vault PDF, T1): GOV_05_FBI_Vault_Part_15_50D-NY-3027571_Transfer_Emails.pdf [GOV_05 / Vault Pt 15]</div><a class="vault-btn" href="https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-15/at_download/file" target="_blank" rel="noopener noreferrer">GOV_05 / Vault Pt 15 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-39 (Congressional PDF, T1): GOV_06_House_Oversight_Garcia_Letter_to_William_Riley_2026-03-26.pdf [GOV_06]</div><a class="vault-btn" href="https://oversightdemocrats.house.gov/download/2026-03-26garcia-letter-to-bill-riley-re-epstein" target="_blank" rel="noopener noreferrer">GOV_06 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-40 (Congressional PDF, T1): GOV_07_House_Judiciary_Hearing_Exhibit_SD044_FD302_50D-NY-3027571.pdf [SD044 / 50D-NY-3027571]</div><a class="vault-btn" href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD044.pdf" target="_blank" rel="noopener noreferrer">SD044 / 50D-NY-3027571 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-41 (DOJ Press Release, T1): GOV_08_DOJ_OPA_Press_Release_26-84_3.5M_Pages_2026-01-30.pdf [DOJ OPA 26-84]</div><a class="vault-btn" href="https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files" target="_blank" rel="noopener noreferrer">DOJ OPA 26-84 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-42 (State AG PDF, T1): GOV_09_WisDOJ_16_State_AG_Coalition_EFTA_II_Release_2026-10-19.pdf [GOV_09]</div><a class="vault-btn" href="https://www.wisdoj.gov/PressReleases/press-release-epstein-files.pdf" target="_blank" rel="noopener noreferrer">GOV_09 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-43 (Congressional PDF, T1): GOV_10_Senate_Merkley_Massie_Khanna_EFTA_II_Introduction_2026-07-15.pdf [GOV_10]</div><a class="vault-btn" href="https://www.congress.gov/bill/119th-congress/house-bill/185" target="_blank" rel="noopener noreferrer">GOV_10 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-44 (FBI Vault PDF, T1): GOV_12_FBI_Vault_Part_12_50D-NY-3027571_Victim_Lists_and_Training_Slides.pdf [GOV_12 / Vault Pt 12]</div><a class="vault-btn" href="https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-12/at_download/file" target="_blank" rel="noopener noreferrer">GOV_12 / Vault Pt 12 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-45 (Congressional PDF, T1): GOV_14_House_Oversight_Majority_Staff_Report_Release_2026-11-10.pdf [GOV_14]</div><a class="vault-btn" href="https://oversight.house.gov/wp-content/uploads/2026/11/A-Review-of-the-Federal-Governments-Mishandling-of-the-Jeffrey-Epstein-and-Ghislaine-Maxwell-Criminal-Investigations_OGR-Maj-Report.pdf" target="_blank" rel="noopener noreferrer">GOV_14 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-46 (Official Gov PDF, T1): GOV_15_DOJ_Epstein_Library_Hub_and_DataSets_8_9_10_12_Portal_Capture.pdf [GOV_15]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures/data-set-12-files" target="_blank" rel="noopener noreferrer">GOV_15 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-48 (EFTA PDF, T1): DRV_11_EFTA00004800.pdf [EFTA00004800]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00004800 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-51 (EFTA PDF, T1): DRV_15_EFTA00077539.pdf [EFTA00077539]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00077539 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-52 (EFTA PDF, T1): DRV_16_EFTA00082565.pdf [EFTA00082565]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00082565 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-53 (EFTA PDF, T1): DRV_20_EFTA00163782.pdf [EFTA00163782]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00163782 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-54 (Court Exhibit PDF, T1): A. Evidence List from US v. Maxwell, 1.20-cr-00330 (SDNY 2020).pdf [SDNY 1:20-cr-00330]</div><a class="vault-btn" href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer">SDNY 1:20-cr-00330 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-56 (Court Release PDF, T1): Copy of jeffrey-epstein-documents-full.pdf [Unsealed Docket Compilation]</div><a class="vault-btn" href="https://d.newsweek.com/en/file/468909/jeffrey-epstein-documents-full.pdf" target="_blank" rel="noopener noreferrer">Unsealed Docket Compilation ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-57 (Court Exhibit PDF, T1): C. Contact Book (Redacted).pdf [Exhibit C]</div><a class="vault-btn" href="https://www.justice.gov/ag/media/1391321/dl?inline" target="_blank" rel="noopener noreferrer">Exhibit C ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-58 (Court Exhibit PDF, T1): D. Masseuse List (Redacted).pdf [Exhibit D]</div><a class="vault-btn" href="https://www.justice.gov/ag/media/1391326/dl?inline" target="_blank" rel="noopener noreferrer">Exhibit D ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-59 (DOJ Report PDF, T1): 2020.11 DOJ Office of Professional Responsibility Report Executive Summary.pdf [DOJ OPR 2020-11]</div><a class="vault-btn" href="https://www.justice.gov/opr/page/file/1336471/dl" target="_blank" rel="noopener noreferrer">DOJ OPR 2020-11 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-60 (EFTA PDF, T2): EFTA00717179 2014 Priceline Epstein Clinton email .pdf [EFTA00717179]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00717179 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-64 (Court Exhibit PDF, T1): Signed Maxwell Proffer Agreement (Redacted).pdf [Maxwell Proffer]</div><a class="vault-btn" href="https://www.justice.gov/storage/audio-files/Interview%20Transcript/Interview%20Transcript%20-%20Maxwell%202025.07.24%20(Redacted).pdf" target="_blank" rel="noopener noreferrer">Maxwell Proffer ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-65 (EFTA PDF, T1): EFTA01433755.pdf [EFTA01433755]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA01433755 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-66 (EFTA PDF, T1): EFTA01433755.pdf (Duplicate Copy) [EFTA01433755]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA01433755 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-67 (EFTA PDF, T1): EFTA00164348.pdf [EFTA00164348]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00164348 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-68 (EFTA PDF, T1): EFTA00161021.pdf [EFTA00161021]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00161021 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-69 (EFTA PDF, T1): EFTA00021202.pdf [EFTA00021202]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00021202 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-70 (EFTA PDF, T1): EFTA01386394.pdf [EFTA01386394]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA01386394 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-71 (Official Gov PDF, T1): DOJ_Phase1_Epstein_Evidence_List_1391271.pdf [DOJ OAG 1391271 (Pre-EFTA)]</div><a class="vault-btn" href="https://www.justice.gov/opa/pr/attorney-general-pamela-bondi-releases-first-phase-declassified-epstein-files" target="_blank" rel="noopener noreferrer">DOJ OAG 1391271 (Pre-EFTA) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-72 (Mirror HTML, T1): EFTA00108694_Epstein_Exposed_Mirror_2026-12-12.html [EFTA00108694]</div><a class="vault-btn" href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" rel="noopener noreferrer">EFTA00108694 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-73 (Congressional PDF, T4): HHRG-119-JU00-20260211-SD050.pdf [SD050 / 31E-MM-108062 Serial 251]</div><a class="vault-btn" href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer">SD050 / 31E-MM-108062 Serial 251 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-76 (Non-EFTA Gov (Municipal/FBI Ex.), T1): GOV_16_NYPD_1996-0067241_Farmer_Letter_and_Exhibits_2023-05-02.pdf [NYPD #1996-0067241 / Ex. 1-3]</div><a class="vault-btn" href="https://www.jamesmarshlaw.com/wp-content/uploads/2023/05/Letter-re-Jeffrey-Epstein-Calling-for-Investigation-of-FBI-including-Exhibits.pdf" target="_blank" rel="noopener noreferrer">NYPD #1996-0067241 / Ex. 1-3 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-77 (EFTA Release (DS4), T1): EFTA00006107_1996-09-03_Maria_Farmer_FBI_Complaint.pdf [EFTA00006107 (DS4)]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%204/EFTA00006107.pdf" target="_blank" rel="noopener noreferrer">EFTA00006107 (DS4) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-78 (Non-EFTA Gov (State), T1): GOV_17_PBPD_2006_Sarah_Kellen_Epstein_Robson_PC_Affidavit.pdf [PBPD ORI# FL0500600]</div><a class="vault-btn" href="https://dn790006.ca.archive.org/0/items/JeffreyEpstein/Sarah%20Kellen%20Redacted%20Probable%20Cause%20Affadavit_text.pdf" target="_blank" rel="noopener noreferrer">PBPD ORI# FL0500600 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-79 (EFTA Release (DS10), T2): EFTA01733753_2005-10-09_William_Riley_Memo_Palm_Beach_Computers.pdf [EFTA01733753 (DS10)]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%2010/EFTA01733753.pdf" target="_blank" rel="noopener noreferrer">EFTA01733753 (DS10) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-80 (Non-EFTA Gov (FBI), T1): GOV_18_FBI_Vault_Epstein_Part_01_Reiter_PBPD_Referral.pdf [31E-MM-108062 / Vault Pt 01]</div><a class="vault-btn" href="https://vault.fbi.gov/jeffrey-epstein/Jeffrey%20Epstein%20Part%2001/view" target="_blank" rel="noopener noreferrer">31E-MM-108062 / Vault Pt 01 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-81 (Non-EFTA Gov (FBI), T1): GOV_19_FBI_Vault_Epstein_Part_02_31E-MM-108062-38_PBPD_Transfer.pdf [31E-MM-108062-38 / Vault Pt 02]</div><a class="vault-btn" href="https://vault.fbi.gov/jeffrey-epstein/Jeffrey%20Epstein%20Part%2002/at_download/file" target="_blank" rel="noopener noreferrer">31E-MM-108062-38 / Vault Pt 02 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-82 (Non-EFTA Gov (State), T1): GOV_20_Palm_Beach_2006_Grand_Jury_Unsealed_176pp_2024-07-01.pdf [FL 50-2019-CA-014681-AG]</div><a class="vault-btn" href="https://www.mypalmbeachclerk.com/home/showpublisheddocument/4194/638554423710183560" target="_blank" rel="noopener noreferrer">FL 50-2019-CA-014681-AG ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-83 (Private &amp; Corporate, T2): PRIV_01_USVI_v_JPMorgan_Dkt220_SJ_Brief_2023-07-24.pdf [SDNY 1:22-cv-10904 Dkt. 220]</div><a class="vault-btn" href="https://assets.bwbx.io/documents/users/iqjWHBFdfxIU/rh8weMHKF6X0/v0" target="_blank" rel="noopener noreferrer">SDNY 1:22-cv-10904 Dkt. 220 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-84 (EFTA Release (DS9/10), T1): EFTA01692064_2006-11-14_FBI_Handwritten_Notes_Maria_Farmer.pdf [EFTA01692064 (Mirror)]</div><a class="vault-btn" href="https://epstein-data.com/EFTA01692064" target="_blank" rel="noopener noreferrer">EFTA01692064 (Mirror) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-85 (EFTA Release (DS9), T1): EFTA00162465_2007-09-24_SDFL_Non_Prosecution_Agreement.pdf [EFTA00162465 (DS9)]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00162465.pdf" target="_blank" rel="noopener noreferrer">EFTA00162465 (DS9) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-86 (EFTA Release (DS9), T1): EFTA00178967_2007-06-20_DOJ_Subpoena_Riley_Kiraly_Computers.pdf [EFTA00178967 (DS9)]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00178967.pdf" target="_blank" rel="noopener noreferrer">EFTA00178967 (DS9) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-87 (Private &amp; Corporate (Regulator), T2): PRIV_02_NY_DFS_Deutsche_Bank_Consent_Order_150M_2020-07-06.pdf [NY DFS EA 2020-07-06]</div><a class="vault-btn" href="https://www.dfs.ny.gov/system/files/documents/2020/07/ea20200706_deutsche_bank_consent_order.pdf" target="_blank" rel="noopener noreferrer">NY DFS EA 2020-07-06 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-88 (EFTA Release (DS9/11), T2): EFTA00884246_2009-08-23_Riley_Storage_Email.pdf [EFTA00884246 (DS9)]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00884246.pdf" target="_blank" rel="noopener noreferrer">EFTA00884246 (DS9) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-89 (Private &amp; Corporate, T2): PRIV_03_JPMorgan_v_Jes_Staley_Dkt59_Complaint_2023-03-08.pdf [SDNY 1:22-cv-10019 Dkt. 59]</div><a class="vault-btn" href="https://assets.bwbx.io/documents/users/iqjWHBFdfxIU/rnmgHpzVvwnc/v0" target="_blank" rel="noopener noreferrer">SDNY 1:22-cv-10019 Dkt. 59 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-90 (Non-EFTA Gov (Court), T1): GOV_21_11th_Cir_En_Banc_In_Re_Wild_CVRA_2021-04-15.pdf [11th Cir. 19-13843 (En Banc)]</div><a class="vault-btn" href="https://media.ca11.uscourts.gov/opinions/pub/files/201913843.enb.pdf" target="_blank" rel="noopener noreferrer">11th Cir. 19-13843 (En Banc) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-91 (Non-EFTA Gov (DOJ), T1): GOV_22_SDNY_Indictment_US_v_Epstein_19-cr-490_2019-07-02.pdf [SDNY 19 Cr. 490 (RMB)]</div><a class="vault-btn" href="https://www.justice.gov/usao-sdny/press-release/file/1180481/dl" target="_blank" rel="noopener noreferrer">SDNY 19 Cr. 490 (RMB) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-92 (Non-EFTA Gov (DOJ), T1): GOV_23_SDNY_Indictment_US_v_Maxwell_20-cr-330_2020-07-02.pdf [SDNY 20 Cr. 330]</div><a class="vault-btn" href="https://www.justice.gov/d9/pressreleases/attachments/2020/07/02/u.s._v._ghislaine_maxwell_indictment.pdf" target="_blank" rel="noopener noreferrer">SDNY 20 Cr. 330 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-93 (EFTA Release (DS9), T3): EFTA00090314_2020-10-19_FBI_FD1023_Raw_CHS_Intel_Claims.pdf [EFTA00090314 (DS9 / FD-1023)]</div><a class="vault-btn" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00090314.pdf" target="_blank" rel="noopener noreferrer">EFTA00090314 (DS9 / FD-1023) ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-94 (Private &amp; Corporate, T2): PRIV_04_MIT_Goodwin_Procter_Epstein_Report_2020-01-21.pdf [MIT Goodwin Procter Audit]</div><a class="vault-btn" href="https://facultygovernance.mit.edu/sites/default/files/20200121GoodwinProcterReport.pdf" target="_blank" rel="noopener noreferrer">MIT Goodwin Procter Audit ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-95 (Private &amp; Corporate, T2): PRIV_05_Harvard_OGC_Epstein_Report_2020-05-01.pdf [Harvard OGC Report]</div><a class="vault-btn" href="https://ogc.harvard.edu/file_url/208" target="_blank" rel="noopener noreferrer">Harvard OGC Report ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-96 (Private &amp; Corporate, T2): PRIV_06_SEC_Apollo_8K_Dechert_Report_Leon_Black_2021-01-25.html [SEC Form 8-K Ex. 99.1]</div><a class="vault-btn" href="https://www.sec.gov/Archives/edgar/data/1411494/000119312521016405/d118102dex991.htm" target="_blank" rel="noopener noreferrer">SEC Form 8-K Ex. 99.1 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-97 (Non-EFTA Gov (OIG), T1): GOV_24_DOJ_OIG_Report_23-085_MCC_Custody_Review_2023-06-27.pdf [DOJ OIG 23-085]</div><a class="vault-btn" href="https://oig.justice.gov/sites/default/files/reports/23-085.pdf" target="_blank" rel="noopener noreferrer">DOJ OIG 23-085 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-98 (Non-EFTA Gov (Court), T1): GOV_25_Phang_v_Blanche_DDC_Prelim_Inj_Opinion_2026-06-25.pdf [D.D.C. 1:26-cv-01417]</div><a class="vault-btn" href="https://www.courthousenews.com/wp-content/uploads/2026/08/emmet-sullivan-doj-concedes-violation-Epstein-transparency-act-opinion.pdf" target="_blank" rel="noopener noreferrer">D.D.C. 1:26-cv-01417 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-99 (Non-EFTA Gov (FBI), T1): GOV_26_FBI_Vault_Holdings_Part_13_6File_ELSUR_Turnover_Log.pdf [FBI Vault Holdings Pt 13]</div><a class="vault-btn" href="https://vault.fbi.gov/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein/records-regarding-the-review-of-the-investigative-holdings-related-to-jeffrey-epstein-part-13/at_download/file" target="_blank" rel="noopener noreferrer">FBI Vault Holdings Pt 13 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-100 (Private &amp; Corporate (Litigation), T1): PRIV_07_Farmer_v_United_States_Complaint_2025-05-29.pdf [D.D.C. 1:25-cv-01709]</div><a class="vault-btn" href="https://www.jamesmarshlaw.com/wp-content/uploads/2025/12/Doc-1-Complaint-05-29-2025.pdf" target="_blank" rel="noopener noreferrer">D.D.C. 1:25-cv-01709 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-101 (Non-EFTA Gov (Congress), T1): GOV_27_Senate_Finance_Wyden_Wall_Street_AML_Report_2026-11.pdf [Senate Finance 2026-11]</div><a class="vault-btn" href="https://www.finance.senate.gov/wp-content/uploads/2026/11/wyden_wall_street_epstein_report.pdf" target="_blank" rel="noopener noreferrer">Senate Finance 2026-11 ↗</a></div>
+<div class="vault-item"><div class="vault-label">P-102 (Non-EFTA Gov (Statute), T1): GOV_28_HR_185_Enrolled_Epstein_Files_Transparency_Act_II_2026-12-04.pdf [H.R. 185 (Enrolled)]</div><a class="vault-btn" href="https://www.govinfo.gov/app/details/BILLS-119hr185enr" target="_blank" rel="noopener noreferrer">H.R. 185 (Enrolled) ↗</a></div>
+  </div>
+</div>
+</div>
+
+
+    <section style="max-width:1100px;margin:18px auto;padding:14px 18px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+      <h3 style="margin:0 0 6px;color:#0f2942;font-size:16px;">Master Agency, Case &amp; Investigation Numbers Audit Timeline (43 Files, 1993–2026)</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;color:#334155;">Includes all 43 tracked files (with <code>93 Civ. 0744 / 94 Cr. 0273</code>, <code>1:96-cv-08307</code>, <code>1:19-cr-00830-AT</code>, and <code>1:26-cv-05327</code>), agency/jurisdiction rollups, and the 30-entry File Number Decoder &amp; OCR Collision Traps.</p>
+      <div>
+        <a href="../docs/Epstein_Master_Agency_Case_Numbers_Timeline_V4.0_CLEAN.html" style="display:inline-block;padding:7px 13px;background:#0f2942;color:#fff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;margin-right:8px;">Open Agency Case Numbers Timeline (HTML)</a>
+        <a href="../viewer.html?src=pdfs/Epstein_Master_Agency_Case_Numbers_Timeline_V4.0.pdf&title=Epstein%20Master%20Agency%20Case%20Numbers%20Timeline%20(V4.0)" style="display:inline-block;padding:7px 13px;background:#fff;color:#0f2942;border:1px solid #0f2942;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Agency Case Numbers Timeline (PDF)</a>
+      </div>
+    </section>
+    
+
+<section class="elsur-1d-1e-audit" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#0f2942;font-size:17px;">50D-NY-3027571 ELSUR (1D1–1D6), Series 1E Discrepancy &amp; Withheld FD-504a / Issuing-Judge Gap</h3>
+  <p style="margin:0 0 10px;font-size:13.5px;color:#334155;">
+    Primary-source reconciliation of the <a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">3-Page DOJ Phase 1 Evidence List (50D-NY-3027571)</a>,
+    the <a href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Miami 31E-MM-108062 ELSUR Shipment Record (July 8, 2013, Serial 251)</a>, and the
+    <a href="https://www.democracydefendersfund.org/wp-content/uploads/2026/09/FOIA-FBI-Responses-Epstein-Files_First-Tranche.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">FBI FOIA Delivery Log (First Tranche)</a>:
+  </p>
+  <ul style="margin:0 0 12px;padding-left:20px;font-size:13px;color:#1e293b;">
+    <li><strong>1D1 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> Overt non-custodial recorded interview (Aug. 13, 2019, Philadelphia) — no court warrant required.</li>
+    <li><strong>1D2 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18309</code>, Court Authorized Intercept, <code>Doc# 19-CRIM-29845156</code>, <code>Facility-917-520-3106</code>, <code>Disc# 671455</code>.</li>
+    <li><strong>1D3 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18727</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-81211</code>, <code>Facility-917-520-3106</code>, <code>Blu-Ray Disc# 694397</code>.</li>
+    <li><strong>1D4 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18399</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-21340</code>, <code>Facility-917-520-3106</code>, <code>Disc# 690612-R1</code>.</li>
+    <li><strong>1D5 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> July 2, 2020 FLIR aerial surveillance footage of Bradford, NH (SD card + Blu-ray) — no CRIM intercept docket listed.</li>
+    <li><strong>1D6 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 19236</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-1281832</code>, <code>Facility-917-520-3106</code>, <code>Blu-Ray Disc# 744655</code>.</li>
+  </ul>
+  <p style="margin:0 0 8px;font-size:13px;color:#1e293b;">
+    <strong>Miami 31E-MM-108062 &amp; FBI FOIA Turnover Confirmation:</strong> The <a href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Miami 31E-MM-108062 1D1 ELSUR shipment record (July 8, 2013, Serial 251)</a> documents prior Miami ELSUR holdings, and the <a href="https://www.democracydefendersfund.org/wp-content/uploads/2026/09/FOIA-FBI-Responses-Epstein-Files_First-Tranche.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">FBI FOIA delivery log</a> confirms <strong>4 CDs of 1D1–1D6</strong> and <strong>31E-MM-108062 1D1</strong> with cover sheets were turned over to DOJ.
+  </p>
+  <p style="margin:0;font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:6px;">
+    <strong>Withheld FD-504a / Issuing-Judge Gap &amp; Series 1E Discrepancy:</strong> While <code>19-CRIM</code> and <code>20-CRIM</code> prefixes match S.D.N.Y. criminal/magistrate numbering, neither the <strong>FD-504a cover sheets</strong> nor the underlying <code>19-CRIM</code> / <code>20-CRIM</code> orders (issuing judge or exact court header) are publicly released on the 3-page DOJ list. In addition, the <code>50D-NY-3027571</code> header lists <code>Type(s): 1B, 1D, 1E</code> with <strong>0 Series 1E rows</strong> in the 152-item log — indicating either a clerical header mislabel or an unexported sub-series.
+  </p>
+</section>
+
+
+<section class="ecf73-dec10-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#0f2942;font-size:17px;">Phang v. Blanche (1:26-cv-01417-EGS, D.D.C.) — DOJ Dec. 10, 2026 Status Report (ECF No. 73)</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    <strong>Primary Filing:</strong> <a href="https://www.pacermonitor.com/public/filings/DXVWU55A/PHANG_v_BLANCHE__dcdce-26-01417__0073.0.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">DOJ Status Report, ECF No. 73 (Dec. 10, 2026) &#8599;</a>, supported by <strong>CIO Shantrell Collier&rsquo;s declaration</strong>.
+  </p>
+  <ul style="margin:0;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>5,724 Foreign-Language Records:</strong> DOJ reports <strong>5,724 foreign-language Epstein records</strong> marked responsive with <strong>no anticipated publication date</strong>.</li>
+    <li><strong>Appellate Citation:</strong> Cites DOJ&rsquo;s <strong>Dec. 4, 2026 D.C. Circuit brief (No. 26-5299)</strong>.</li>
+    <li><strong>Next Status Report Requested:</strong> DOJ requests until <strong>January 11, 2027</strong> to submit its next status report.</li>
+  </ul>
+</section>
+
+
+<section class="hr185-veto-dec16-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#7f1d1d;font-size:17px;">H.R. 185 (Epstein Files Transparency Act II) &mdash; Vetoed Dec. 16, 2026 &mdash; Override Pending</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    President Donald J. Trump formally <strong>vetoed H.R. 185 on December 16, 2026</strong>, shortly before the midnight constitutional deadline, returning the bill to the House of Representatives without his approval (his <strong>third veto</strong> since returning to office in January 2025).
+    Official source: <a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/" target="_blank" rel="noopener noreferrer" style="color:#b91c1c;font-weight:700;">White House Veto Message (Dec. 16, 2026) &#8599;</a>.
+  </p>
+  <ul style="margin:0 0 8px;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>Veto Message Summary:</strong> Claims Congress already passed and he signed Pub. L. 119-38 (H.R. 4405), asserts over 3.5 million pages have been released, calls H.R. 185 an &ldquo;unconstitutional, anti-victim, and anti-witness disaster,&rdquo; and states he cannot let the government spend another one or two years on Epstein.</li>
+    <li><strong>Legal Effect:</strong> The veto does <strong>NOT</strong> repeal the original 2025 Epstein Files Transparency Act (<strong>Pub. L. 119-38 / H.R. 4405</strong>), which remains enacted federal law.</li>
+    <li><strong>Override Status:</strong> The House of Representatives is expected to vote on a veto override on <strong>Thursday, December 17, 2026</strong> (bill passed House 419&ndash;4 on Dec. 1 and Senate by unanimous consent on Dec. 2, 2026; two-thirds vote in both chambers required).</li>
+  </ul>
+  <p style="margin:0;font-size:12.5px;color:#475569;">
+    Corroborating coverage: <a href="https://www.washingtonpost.com/politics/2026/12/16/trump-vetoes-epstein-files-disclosure-bill/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">Washington Post (Dec. 16, 2026) &#8599;</a> &bull; <a href="https://www.gpb.org/news/2026/12/17/trump-vetoes-epstein-transparency-bill-lawmakers-look-override" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">GPB News (Dec. 17, 2026) &#8599;</a>
+  </p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December 6, 2026 Integrated Core Editions Suite | Epstein Evidence, Oversight &amp; Enforcement</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --card: #16213a;
+  --border: #263659;
+  --text: #e8eef9;
+  --muted: #a9b8d4;
+  --accent: #38bdf8;
+  --accent-2: #f59e0b;
+  --danger: #f87171;
+  --ok: #34d399;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "C. Turner | The Wabasha Group LLC | Independent Policy Research";
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  font-size: clamp(1.1rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.032);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 18, 32, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand {
+  font-weight: 800; font-size: 0.95rem; letter-spacing: 0.04em;
+  color: #fff; text-decoration: none;
+}
+.brand span { color: var(--accent); }
+.close-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #1e293b; color: #fff; text-decoration: none;
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 14px; font-size: 0.85rem; font-weight: 700;
+}
+.close-btn:hover { background: #334155; border-color: var(--accent); }
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 980px; margin: 0 auto; padding: 20px 16px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #13203d 0%, #0f172a 100%);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 20px; margin-bottom: 20px;
+}
+.badge {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  margin-bottom: 10px;
+}
+.badge-warn {
+  background: rgba(245, 158, 11, 0.14); color: var(--accent-2);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.badge-flag {
+  background: rgba(248, 113, 113, 0.14); color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+h1 { margin: 4px 0 10px; font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; }
+h2 {
+  margin: 26px 0 12px; font-size: 1.2rem; color: #fff;
+  border-bottom: 1px solid var(--border); padding-bottom: 6px;
+}
+h3 { margin: 18px 0 8px; font-size: 1.02rem; color: var(--accent); }
+p { margin: 0 0 12px; color: var(--text); }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 14px; margin: 16px 0;
+}
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px;
+}
+.card h3 { margin-top: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn {
+  display: inline-block; padding: 8px 13px; border-radius: 8px;
+  background: #1d4ed8; color: #fff; text-decoration: none;
+  font-size: 0.86rem; font-weight: 600; border: 1px solid #3b82f6;
+}
+.btn:hover { background: #2563eb; }
+.btn-sec {
+  background: #1e293b; border-color: var(--border); color: var(--text);
+}
+.btn-sec:hover { border-color: var(--accent); color: #fff; }
+ul { padding-left: 20px; margin: 8px 0 14px; }
+li { margin-bottom: 8px; }
+a { color: var(--accent); }
+.doj-flag {
+  background: rgba(248, 113, 113, 0.10);
+  border-left: 3px solid var(--danger);
+  padding: 10px 12px; border-radius: 6px; margin: 10px 0;
+  font-size: 0.9rem;
+}
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: #182542; color: #fff; font-weight: 700; }
+.nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.pill {
+  padding: 6px 12px; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.84rem;
+}
+.pill:hover { border-color: var(--accent); color: #fff; }
+footer.disclaimer {
+  margin-top: 36px; padding: 16px; border-radius: 10px;
+  background: #0f172a; border: 1px solid var(--border);
+  font-size: 0.84rem; color: var(--muted);
+}
+@media print {
+  .topbar { display: none; }
+  body { background: #fff; color: #000; }
+  .card, .hero, footer.disclaimer { background: #fff; color: #000; border-color: #ccc; }
+  a { color: #000; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">EPSTEIN <span>EVIDENCE</span> · OVERSIGHT &amp; ENFORCEMENT</a>
+  <a class="close-btn" href="/">✕ Return to Main Portal</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="badge">Integrated Core Suite · Dec. 6, 2026</div>
+    <h1>December 6, 2026 Integrated Core Editions Suite</h1>
+    <p class="muted">Zero-Removal Reconciled Master Documents · All Direct Public URLs · Zero Google Drive Dependencies</p>
+    <nav class="nav-pills">
+      <a class="pill" href="/dec6-updates/">Dec. 5–6 Updates Hub</a>
+      <a class="pill" href="/integrated-editions/">5 Integrated Core Editions</a>
+      <a class="pill" href="/deaths-audit/">Epstein Circle Deaths Audit</a>
+      <a class="pill" href="/oversight-letters/garcia-blanche-2026-11-18.html">Nov. 18 Garcia–Blanche Letter</a>
+    </nav>
+  </section>
+  
+<p>On <strong>December 6, 2026</strong>, all five canonical PHANG litigation and Congressional oversight master documents were reconciled into <strong>Integrated Core Editions (Zero Removals)</strong>—folding all November 23–December 4 addendums, bicameral EFTA II (H.R. 185) passage, the December 1 non-public Administrative Record production, dead-DOJ mirror provenance flags, and bad-faith institutional conflict findings directly into their core sections.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="badge">Integrated Core Edition · Dec. 6, 2026</div>
+    <h3>1. 03 PHANG Core Distribution Master</h3>
+    <p class="muted">All Nov. 23–Dec. 4 evidentiary, docket, legislative, and mirror-audit addendums integrated into Sections 2–4; duplicate numbering resolved; zero removals.</p>
+    <div class="btn-row"><a class="btn" href="/integrated-editions/phang-core-master.html">Open Integrated Edition</a></div>
+  </div>
+  <div class="card">
+    <div class="badge">V2.5 Integrated Core · Dec. 6, 2026</div>
+    <h3>2. Phang v. Blanche Supplemental Memo &amp; [Proposed] Order</h3>
+    <p class="muted">Sections IV–VI integrated directly into Part I, Section II (EO 14438, 24-FOIA coding, $21,515 + &gt;$70K safe currency audit, FRCP 65(d)(2) anti-retaliation, EFTA II H.R. 185, and structural conflict under APA § 706(2)(A)).</p>
+    <div class="btn-row"><a class="btn" href="/integrated-editions/phang-memo-proposed-order.html">Open Integrated Edition</a></div>
+  </div>
+  <div class="card">
+    <div class="badge">V2.4 Integrated Core · Dec. 6, 2026</div>
+    <h3>3. Congressional Oversight &amp; Immediate Enforcement Memo</h3>
+    <p class="muted">Sections V–IX integrated directly as Sections II-B through II-E (Four-Track Pincer Strategy, Model Statutory Sec. 106 bridge clauses, EFTA II 7-day access &amp; Sec. 4(f) criminal triggers, and missing .gov mirror audit).</p>
+    <div class="btn-row"><a class="btn" href="/integrated-editions/congressional-enforcement-memo.html">Open Integrated Edition</a></div>
+  </div>
+  <div class="card">
+    <div class="badge">Integrated Core Edition · Dec. 6, 2026</div>
+    <h3>4. Vector 4: Model Referrals &amp; Impeachment — Criminal Referrals, Impeachment &amp; Contempt</h3>
+    <p class="muted">Sections V–VIII integrated into Instruments I–III and Evidentiary Schedule A (Patel, Blanche, Bondi referrals; 4 Articles of Impeachment; Mazars recitals; EO 14438 non-privity riders; 120th Congress timeline).</p>
+    <div class="btn-row"><a class="btn" href="/integrated-editions/vector4-referrals-impeachment.html">Open Integrated Edition</a></div>
+  </div>
+  <div class="card">
+    <div class="badge">V2.4 Integrated Core · Dec. 6, 2026</div>
+    <h3>5. Congressional Subpoena Duces Tecum &amp; Custody Protocol</h3>
+    <p class="muted">Section III EFTA II Addendum integrated into Instruments A &amp; B (Two-Key Sergeant-at-Arms SCIF Vault + 28 U.S.C. § 566 USMS writ protocol; Schedule A withheld 1E, 1D1–1D6, 10.5 TB LTO-6, and currency custody).</p>
+    <div class="btn-row"><a class="btn" href="/integrated-editions/congressional-subpoena-protocol.html">Open Integrated Edition</a></div>
+  </div>
+</div>
+
+<h2>Missing or Gate-Blocked Official DOJ Source Provenance Ledger</h2>
+<div class="doj-flag">
+  <strong>EFTA00131726.pdf (FBI Handwriting Analysis / MCC LTO-6 Reference):</strong> Original DOJ source missing/stalling (reported removed/stalling by Feb. 11, 2026 following ~Jan. 30, 2026 release); originally preserved by <a href="https://assets.getkino.com/documents/EFTA00131726.pdf" target="_blank" rel="noopener noreferrer">GetKino (Direct Mirror PDF) ↗</a>.
+</div>
+<div class="doj-flag">
+  <strong>EFTA00173844.pdf (Amentum / PAE Winchester IMD Records Operations):</strong> Original DOJ source missing/age-gated on direct fetch; originally preserved by <a href="https://media-cdn.rollcall.com/epstein-files/EFTA00173844.pdf" target="_blank" rel="noopener noreferrer">Roll Call CDN (Direct Mirror PDF) ↗</a>.
+</div>
+<div class="doj-flag">
+  <strong>EFTA01703108.pdf (2007 S.D. Fla. Draft Federal Indictment, 56 pp.):</strong> Original DOJ source age-gated on direct fetch; originally preserved by <a href="https://commons.wikimedia.org/wiki/File:Jeffrey_Epstein_federal_draft_indictment_2007.pdf" target="_blank" rel="noopener noreferrer">Wikimedia Commons (Open 56-Page Mirror) ↗</a>.
+</div>
+<div class="doj-flag">
+  <strong>EFTA00038227.pdf (Oct. 8, 2019 Internal Epstein Briefing Email):</strong> Original DOJ source age-gated on direct fetch; originally preserved by <a href="https://epstein-data.com/EFTA00038227" target="_blank" rel="noopener noreferrer">Epstein-Data.com (Verified Mirror) ↗</a>.
+</div>
+<div class="doj-flag">
+  <strong>EFTA01729977.pdf &amp; EFTA01730634 (Parent of EFTA01730650):</strong> Original DOJ source age-gated/unavailable on direct fetch; originally preserved by <a href="https://epsteinexposed.com/documents/efta-efta01729977" target="_blank" rel="noopener noreferrer">Epstein Exposed (EFTA01729977) ↗</a> and <a href="https://epsteinexposed.com/documents/efta-efta01730634" target="_blank" rel="noopener noreferrer">Epstein Exposed (EFTA01730634) ↗</a>.
+</div>
+
+  <footer class="disclaimer">
+    <strong>Non-Practicing Research &amp; Governance Notice:</strong> Compiled strictly in an independent, non-practicing policy and primary-source research capacity by <strong>C. Turner | The Wabasha Group LLC | Policy &amp; Legislative Advisors</strong>. Nothing on this portal constitutes legal advice, formal legal representation, or an official court or congressional filing. All primary-source links point directly to verified live public URLs; where original DOJ URLs are unavailable, removed, or age-gated, third-party preservation sources are explicitly flagged.
+  </footer>
+</main>
+
+<section class="hr185-veto-dec16-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#7f1d1d;font-size:17px;">H.R. 185 (Epstein Files Transparency Act II) &mdash; Vetoed Dec. 16, 2026 &mdash; Override Pending</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    President Donald J. Trump formally <strong>vetoed H.R. 185 on December 16, 2026</strong>, shortly before the midnight constitutional deadline, returning the bill to the House of Representatives without his approval (his <strong>third veto</strong> since returning to office in January 2025).
+    Official source: <a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/" target="_blank" rel="noopener noreferrer" style="color:#b91c1c;font-weight:700;">White House Veto Message (Dec. 16, 2026) &#8599;</a>.
+  </p>
+  <ul style="margin:0 0 8px;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>Veto Message Summary:</strong> Claims Congress already passed and he signed Pub. L. 119-38 (H.R. 4405), asserts over 3.5 million pages have been released, calls H.R. 185 an &ldquo;unconstitutional, anti-victim, and anti-witness disaster,&rdquo; and states he cannot let the government spend another one or two years on Epstein.</li>
+    <li><strong>Legal Effect:</strong> The veto does <strong>NOT</strong> repeal the original 2025 Epstein Files Transparency Act (<strong>Pub. L. 119-38 / H.R. 4405</strong>), which remains enacted federal law.</li>
+    <li><strong>Override Status:</strong> The House of Representatives is expected to vote on a veto override on <strong>Thursday, December 17, 2026</strong> (bill passed House 419&ndash;4 on Dec. 1 and Senate by unanimous consent on Dec. 2, 2026; two-thirds vote in both chambers required).</li>
+  </ul>
+  <p style="margin:0;font-size:12.5px;color:#475569;">
+    Corroborating coverage: <a href="https://www.washingtonpost.com/politics/2026/12/16/trump-vetoes-epstein-files-disclosure-bill/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">Washington Post (Dec. 16, 2026) &#8599;</a> &bull; <a href="https://www.gpb.org/news/2026/12/17/trump-vetoes-epstein-transparency-bill-lawmakers-look-override" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">GPB News (Dec. 17, 2026) &#8599;</a>
+  </p>
+</section>
+
+</body>
+</html>

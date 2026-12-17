@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-Conspirators &amp; Linked Entities — 39-Tab Master Portal (V4.0 Verified Edition)</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #0F172A;
+    --blue: #1D4ED8;
+    --blue-light: #EFF6FF;
+    --slate: #334155;
+    --muted: #64748B;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #CBD5E1;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --green: #047857;
+    --green-bg: #ECFDF5;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy-dark);
+    line-height: 1.5;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .suite-nav {
+    background: var(--navy-dark);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #334155;
+  }
+  .suite-brand {
+    color: #93C5FD;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-right: 8px;
+  }
+  .suite-link {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 0.80rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .suite-link:hover { background: rgba(255,255,255,0.1); }
+  .suite-link.active {
+    background: var(--blue);
+    color: #FFFFFF;
+  }
+  header {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 18px 20px 14px;
+    border-bottom: 4px solid #3B82F6;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #DBEAFE;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #FFFFFF;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    background: var(--card);
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .search-input {
+    flex: 1 1 240px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+  .btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: #FFFFFF;
+    color: var(--navy);
+  }
+  .entity-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .entity-btn {
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--slate);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .entity-btn.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+  .hit-badge {
+    background: var(--red);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    display: none;
+  }
+  .hit-badge.visible {
+    display: inline-block;
+  }
+  .track-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .track-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #F1F5F9;
+    color: var(--navy-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .track-btn.active {
+    background: var(--blue);
+    color: #FFFFFF;
+    border-color: var(--blue);
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 8px;
+  }
+  .panel-title {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .cat-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+  .summary-text {
+    margin: 0 0 14px;
+    font-size: 0.93rem;
+    color: var(--slate);
+  }
+  .record-card {
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid var(--navy);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+  }
+  .record-card:nth-child(even) {
+    background: #F8FAFC;
+  }
+  .record-card.verified {
+    border-left-color: var(--green);
+  }
+  .record-card.safehalt {
+    border-left-color: var(--red);
+    background: var(--red-bg);
+  }
+  .record-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .rec-id {
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--navy);
+    background: #E2E8F0;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .rec-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--amber);
+    background: var(--amber-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .rec-status.verified {
+    color: var(--green);
+    background: var(--green-bg);
+  }
+  .rec-status.safehalt {
+    color: var(--red);
+    background: #FEE2E2;
+  }
+  .rec-title {
+    margin: 4px 0 6px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+  .rec-detail {
+    margin: 0 0 8px;
+    font-size: 0.90rem;
+    color: var(--slate);
+  }
+  .rec-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: underline;
+    word-break: break-word;
+  }
+  .cross-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cross-links a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: #E2E8F0;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  footer {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #F1F5F9;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    header { padding: 14px 12px; }
+    .container { padding: 10px; }
+    .entity-btn, .track-btn { font-size: 0.80rem; padding: 6px 9px; }
+  }
+
+  .close-back-btn {
+    position: fixed;
+    top: 0.55rem;
+    right: 0.85rem;
+    z-index: 10000;
+    background: #FFFFFF;
+    color: #000000;
+    border: 1.5px solid #000000;
+    border-radius: 0.45rem;
+    padding: 0.35rem 0.78rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.22);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .close-back-btn:hover { background: #F1F5F9; color: #000000; }
+  .close-back-btn:focus-visible { outline: 2px solid #000000; outline-offset: 2px; }
+  .ip-watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='220'><text x='15' y='110' transform='rotate(-22 210 110)' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%230F172A'>© 2026 C. Turner | The Wabasha Group LLC</text></svg>");
+    background-repeat: repeat;
+  }
+  .ip-top-banner {
+    background: #0B1220;
+    color: #CBD5E1;
+    font-size: 0.74rem;
+    text-align: center;
+    padding: 5px 12px;
+    border-bottom: 1px solid #1E293B;
+    letter-spacing: 0.01em;
+  }
+  @media print {
+    .no-print, .close-back-btn { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="ip-watermark-layer" aria-hidden="true"></div>
+<button type="button" class="close-back-btn no-print" onclick="handleCloseBack()" aria-label="Close or go back">&times; Close / Back</button>
+<div class="ip-top-banner">&copy; 2026 C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors &bull; V4.0 Verified Public-Records Edition</div>
+
+<nav class="suite-nav" aria-label="PHANG Unified Portal Suite">
+  <span class="suite-brand">EPSTEIN EVIDENCE V4.0</span>
+  <a class="suite-link" href="https://epsteinevidence.netlify.app/">14-Tab Evidence Master</a>
+  <a class="suite-link active" href="https://epsteinevidence.netlify.app/institutions/">Co-Conspirators &amp; Linked Entities (39 Tabs)</a>
+  <a class="suite-link" href="https://epsteinevidence.netlify.app/oversight/">Oversight &amp; Court Filings</a>
+  <a class="suite-link" href="https://epsteinevidence.netlify.app/forensic-tech/">Forensic TECH pipeline</a>
+</nav>
+
+<header>
+  <h1>Co-Conspirators &amp; Linked Entities &mdash; 39-Tab Master Portal (V4.0)</h1>
+  <p>13 Entities &times; 3 Tracks (Overview &bull; US Congress &bull; Judicial) &mdash; Executive Navy/Slate Palette (Zero Legacy Mint/Moss)</p>
+  <div class="meta-bar">
+    <span class="pill">39 Active Tabs (13 Entities)</span>
+    <span class="pill">100% Air-Gapped Inline CSS</span>
+    <span class="pill">Updated Dec. 4, 2026</span>
+    <span class="pill">Non-Practicing Independent Research</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="cross-links">
+    <a href="https://epsteinevidence.netlify.app/" target="_blank" rel="noopener">Companion Workbook (Tabs 00–03)</a>
+    <a href="https://epsteinevidence.netlify.app/" target="_blank" rel="noopener">PHANG Master Workbook (Tabs 14–23)</a>
+    <a href="https://epsteinevidence.netlify.app/forensic-tech/" target="_blank" rel="noopener">Chart 07 (EFTA &amp; Blanche Timeline)</a>
+    <a href="https://epsteinevidence.netlify.app/oversight/" target="_blank" rel="noopener">Vector 4 Section IX (v2)</a>
+  </div>
+
+  <div class="toolbar">
+    <input id="searchInput" class="search-input" type="search" placeholder="Search across all 39 tabs (e.g., Blanche, Maxwell, Sulayem, Groff, EFTA01480439, $170M)..." aria-label="Search all 39 tabs">
+    <button id="toggleAllBtn" class="btn secondary" type="button">Show All Search Hits</button>
+    <button id="copyLinkBtn" class="btn" type="button">Copy Deep Link</button>
+  </div>
+
+  <div id="entityNav" class="entity-nav" role="tablist" aria-label="Entities"></div>
+  <div id="trackTabs" class="track-tabs" role="tablist" aria-label="Entity Tracks"></div>
+  <main id="contentArea"></main>
+</div>
+
+<footer>
+  <strong>&copy; 2026 C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors</strong> &mdash; Co-Conspirators &amp; Linked Entities Portal (Version 4.0 &bull; Verified Live-Link &amp; Audit-Reconciled Edition, Dec. 16, 2026). Strictly independent non-practicing primary-source research and evidentiary tracking; not legal advice or representation. Unverified rumors (including off-grounds FPC Bryan walking claims) are explicitly excluded, and exact missing survivor FD-302 Bates numbers remain tagged <code>[Unverified]</code> pending subpoenaed or court-ordered index inspection.
+</footer>
+
+<script>
+function handleCloseBack() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.close();
+    window.location.href = 'https://epsteinevidence.netlify.app/';
+  }
+}
+
+const ENTITIES = [{"id": "dtrump", "short": "Donald Trump", "tab_main": "DONALD TRUMP | D TRUMP", "tab_congress": "D TRUMP | US CONGRESS", "tab_judicial": "D TRUMP | JUDICIAL", "badge": "Companion Tab 03 (DJT-01–09)", "category": "Individual & Executive Conflict", "main": {"summary": "Tracks verified EFTA release, redaction, alteration, and HTTP 404 removal records alongside AG Todd W. Blanche's confirmed 2023–2025 personal criminal-defense representation of Donald J. Trump (NY felony trial, Mar-a-Lago, and D.C. prosecutions). Cross-referenced with Tab 03_Donald_Trump_EFTA_Log in Epstein_Institutions_and_CoConspirators_2026 and Chart 07.", "records": [{"id": "DJT-01", "title": "House Judiciary Democratic Staff Report — Epstein and Trump (Oct. 21, 2026)", "status": "Official Congressional Record | Redacted / Withheld / Closed Inquiry", "detail": "Catalogs 11 women linking Trump to Epstein's network (disputed and denied by Trump and the White House), documents former AG Bondi's testimony that Todd Blanche was 'in charge of the process and the entire release of the Epstein files,' cites DOJ redactions of Paolo Zampolli passages in FBI FD-302s, and questions the Jan.–July 2025 SDNY file transfer and closure.", "url": "https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-10.hjc-dems-staff-report-epstein-and-trump.pdf"}, {"id": "DJT-05", "title": "Democracy Defenders Fund — FBI FOIA Tranches 1–2 & OIG Filings (Sept. 10, 2026)", "status": "Third-Party FOIA Litigation | Omitted From EFTA / Asymmetric Redaction", "detail": "Reveals March 2025 review-and-redaction emails among senior Trump administration DOJ/FBI officials were omitted from DOJ's public EFTA portal, and senior officials' names redacted in EFTA appeared unredacted in parallel FOIA disclosures.", "url": "https://www.democracydefendersfund.org/news/new-fbi-disclosures-of-missing-trump-administration-communications-expose-noncompliance-with-epstein-files-transparency-act/"}, {"id": "DJT-06 / 07", "title": "Corpus-Wide Alteration, HTTP 404 Removal & Selective Restoration Audits (2025–2026)", "status": "Third-Party Reported | 67,784 404s / 42,782 Altered / 23,989 Size Shifts", "detail": "Independent forensic audits across DOJ Data Sets 1–12 documenting 67,784 HTTP 404 removals, 42,782 re-processed/altered PDFs, 23,989 silent file-size shifts, 16 Sept. 2, 2025 404-fingerprint files, and a 1,000-page production removed and restored on Feb. 24, 2026.", "url": "https://github.com/rhowardstone/epstein-research/blob/main/institutional/DOJ_DOCUMENT_ALTERATION_FORENSICS.md"}, {"id": "DJT-08", "title": "PLIST Metadata Audit (12 Failed-Overlay Files) & EFTA00590698 Reference", "status": "Third-Party Reported / Public Regulatory Comment", "detail": "Flags 12 DS10/DS11 files with failed redaction overlays exposing Apple Mail PLIST metadata, notes cross-case metadata referencing Trump and Maxwell on Steve Bannon's phone, and logs SEC comment citing EFTA00590698.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/evidence/PLIST_FORENSIC_SEARCH.md"}, {"id": "DJT-09", "title": "Safe-Halt Verification Boundary (Missing Survivor FD-302 Bates Numbers)", "status": "Safe-Halt Boundary | [Unverified] Pending Subpoena", "detail": "While Rep. Garcia, NPR, and the Oct. 21, 2026 House Judiciary report confirm Trump-related survivor FD-302s were withheld or removed, exact missing Bates numbers remain [Unverified] in the Vault pending subpoena or unredacted DOJ index review. Off-grounds Maxwell walking rumors are excluded as [Unverified].", "url": "https://epsteinevidence.netlify.app/forensic-tech/"}]}, "congress": {"summary": "Bicameral oversight, Federal Records Act preservation notices, mandatory 28 C.F.R. § 600.1 Special Counsel conflict recusal demands, and EFTA II (H.R. 185) criminal enforcement triggers.", "records": [{"id": "CONG-DJT-01", "title": "Rep. Robert Garcia Preservation & Federal Records Act Demand to AG Blanche (Nov. 18, 2026)", "status": "Official Congressional Record | 120th Congress Preservation Notice", "detail": "Cites Blanche's history as President Trump's personal attorney and direct role in EFTA review and Maxwell's FPC Bryan transfer, placing Blanche on formal Federal Records Act notice covering personal accounts and devices.", "url": "https://oversightdemocrats.house.gov/imo/media/doc/2026-11-18garciatoblanchedojre120thcongressefta.pdf"}, {"id": "CONG-DJT-02", "title": "AG Todd Blanche Senate Judiciary QFR Responses (July 15, 2026)", "status": "Official Congressional Record | Delayed Release & Reviewer Rules", "detail": "Confirms DOJ missed the Dec. 19, 2025 statutory EFTA deadline and addresses redaction guidance on politically exposed persons. Paired with Feb. 26, 2026 Rep. Garcia missing-files inspection.", "url": "https://www.judiciary.senate.gov/imo/media/doc/98781d53-bdcc-75d8-c507-1b1bca492142/2026-07-15_QFR-Responses_Blanche_687007f1-363d-40d9-b7da-356b52dc448d.pdf?ftag=MSF0951a18"}, {"id": "CONG-DJT-03", "title": "EFTA II (H.R. 185) Bicameral Passage & Vector 4 Section IX (v2) Impeachment Addendum", "status": "Official Legislative Milestone (Dec. 1–2, 2026) | House 419–4 / Senate UC", "detail": "Enacts 7-day unredacted congressional access (Sec. 4(e)) and 18 U.S.C. §§ 1001, 1505, 1519, 2071 criminal triggers (Sec. 4(f)) vetoed Dec. 16, 2026 — override pending. Synchronized with Section IX of Congressional_Epstein_Enforcement_Memo and Vector 4 Section IX v2.", "url": "https://epsteinevidence.netlify.app/oversight/"}]}, "judicial": {"summary": "Reinforcement of Article III remedies in Phang v. Blanche (D.D.C. No. 1:26-cv-01417-EGS) based on administration bad faith, institutional conflict, and unlogged portal attrition.", "records": [{"id": "JUD-DJT-01", "title": "Phang v. Blanche Section VI — Administration Bad-Faith & Conflict Addendum (Dec. 4, 2026)", "status": "Model Judicial Research Draft | APA § 706(2)(A), FRCP 53 & 28 U.S.C. § 566(c)", "detail": "Demonstrates that placing Trump's 2023–2025 personal criminal defense attorney in charge of EFTA redactions, combined with the July 2025 Maxwell FPC Bryan transfer and 67,784 HTTP 404 removals, overcomes the presumption of administrative regularity and necessitates a cleared FRCP 53 Special Master and USMS Court-Registry escrow.", "url": "https://epsteinevidence.netlify.app/oversight/"}, {"id": "JUD-DJT-02", "title": "Jane Doe 1 v. United States (N.D. Cal., ECF No. 81, Nov. 24, 2026)", "status": "Official Federal Court Order | Privacy Act 5 U.S.C. § 552a", "detail": "Denied DOJ's motion to dismiss survivors' Privacy Act claims over exposure of ~100 survivors' PII and refused judicial notice of Blanche's Jan. 30, 2026 compliance self-certification; fact discovery runs through Mar. 26, 2027.", "url": "https://www.courthousenews.com/wp-content/uploads/2026/11/j-virginia-demarchi-order.pdf"}]}}, {"id": "gmaxwell", "short": "Ghislaine Maxwell", "tab_main": "GHISLAINE MAXWELL | G MAXWELL", "tab_congress": "G MAXWELL | US CONGRESS", "tab_judicial": "G MAXWELL | JUDICIAL", "badge": "Companion Tab 02 (MAX-01–09)", "category": "Convicted Co-Conspirator & Custodial Transfer", "main": {"summary": "Tracks Ghislaine Maxwell's ELLMAX LLC / JPMorgan accounts, Angara/Zorro/Butterfly trusts, Terramar footprint, FBI phone tracking, and the July–Nov. 2025 Todd Blanche interview, minimum-security FPC Bryan transfer, and Warden Dr. Tanisha Hall email relay. Cross-linked to Tab 02_Ghislaine_Maxwell.", "records": [{"id": "MAX-01", "title": "ELLMAX LLC, JPMorgan Accounts & 1,137 Pages of AmEx Statements (EFTA00011365, EFTA01517371–460)", "status": "Third-Party Reported | Cross-Linked to PHANG Tabs 14 & 17", "detail": "Documents Darren Indyke helping Maxwell create ELLMAX LLC (EFTA00011365), 10+ years of personal-assistant payments, JPMorgan ELLMAX accounts (EFTA01517371–460), and 1,137 pages of ELLMAX American Express statements.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/financial/INVESTIGATION_4_2018_WIRE_RECIPIENTS.md"}, {"id": "MAX-02 / 03 / 04", "title": "Angara, Zorro & Butterfly Trusts, Terramar Footprint & FBI Cell-Phone Tracking", "status": "Third-Party Reported | DS8_NEW_LEADS.md & INVESTIGATION_5_MAXWELL_SSN.md", "detail": "Catalogs the Sept. 15, 2016 Angara Trust (UBS Boston), 1993 Zorro Trust Santa Fe purchase (EFTA00030804), 2013 Butterfly Trust exhibit (EFTA00015937), Terramar 60-hour workweek claims, Sept. 17, 2019 FBI tracking email (EFTA00039885), and NYPD firearms permit anomalies (EFTA01653379).", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/raw-dataset-analysis/DS8_NEW_LEADS.md"}, {"id": "MAX-SAFEHALT", "title": "Safe-Halt Boundary — Off-Grounds Walking Rumor Excluded", "status": "Safe-Halt Boundary | [Unverified] Rumor Excluded", "detail": "Rumors that Maxwell was found walking off/outside FPC Bryan prison grounds and taken back are [Unverified] and explicitly excluded; verified reporting shows only that she was photographed walking inside the fence-free FPC Bryan campus.", "url": "https://epsteinevidence.netlify.app/oversight/"}]}, "congress": {"summary": "Bicameral oversight of Todd Blanche's July 2025 Florida interview, abrupt FPC Bryan transfer, and Warden Dr. Tanisha Hall's email relay and commutation assistance.", "records": [{"id": "MAX-07", "title": "Senate Oversight Letters — Sen. Whitehouse (Aug. 2025 & June 2026) & Sen. Booker (Oct. 2026)", "status": "Official Congressional Records | U.S. Senate", "detail": "Documents then-DAG Todd Blanche's unprecedented two-day Florida interview of Maxwell in July 2025, followed ~1 week later by her transfer from FCI Tallahassee to minimum-security FPC Bryan, TX. Senators demanded BOP Program Statement 5100.08 waiver files and Change Notice 3 records.", "url": "https://www.whitehouse.senate.gov/news/release/whitehouse-renews-demand-for-doj-documents-related-to-unexplained-transfer-of-ghislaine-maxwell-to-cushier-prison/"}, {"id": "MAX-08 / 09", "title": "Warden Dr. Tanisha Hall Email Relay (Oct. 30 / Nov. 10, 2025) & FPC Bryan Site Visit (June–Oct. 2026)", "status": "Official Congressional Records | House Judiciary & Oversight Democrats", "detail": "Documents Warden Hall relaying external emails and scanning edits for Maxwell, visitor computers, staff phone relays, commutation paperwork assistance, and June 16 / Oct. 21, 2026 findings that Blanche asked zero questions about uncharged accomplices.", "url": "https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2025-10-30-raskin-to-hall-fpcbryan-re-maxwell-1.pdf"}]}, "judicial": {"summary": "Post-death estate litigation, FBI 50D-NY-3027571 FD-302 records, and Supreme Court certiorari denial.", "records": [{"id": "MAX-05 / 06", "title": "Estate Civil Filing (EFTA01306528) & FBI 50D-NY-3027571 FD-302 (EFTA01246595 / EFTA00038227)", "status": "Third-Party PDF Mirrors / Vault Cross-Reference", "detail": "Tracks Ghislaine Maxwell v. Estate of Jeffrey E. Epstein & Darren K. Indyke (EFTA01306528) alongside FBI FD-302 EFTA01246595 and the Oct. 8, 2019 SDNY briefing (EFTA00038227, mirror screenshots preserved in EFTA DOWNLOAD Vault).", "url": "https://epstein-data.com/pdf/EFTA01306528.pdf"}]}}, {"id": "sbs", "short": "Sultan bin Sulayem", "tab_main": "SULTAN BIN SULAYEM | SBS", "tab_congress": "SBS | US CONGRESS", "tab_judicial": "SBS | JUDICIAL", "badge": "Companion Tab 01 (SBS-01–06)", "category": "Foreign Executive & Port/Wire Track", "main": {"summary": "Tracks 5,026 corpus documents (2,292 in DOJ Data Set 9) spanning 2009–2019 involving DP World Chairman/CEO Sultan Ahmed bin Sulayem, Port of St. Croix correspondence, UK London Gateway / Mandelson introductions, and a July 18, 2017 $6,200 Deutsche Bank wire. Cross-linked to Tab 01_Sultan_bin_Sulayem.", "records": [{"id": "SBS-01 / 02", "title": "10-Year Relationship Audit (5,026 Docs) & Port of St. Croix Pitch (EFTA00626038, EFTA00631662)", "status": "Third-Party Reported | DUBAI_SULAYEM_INVESTIGATION.md", "detail": "Indexes correspondence from June 30, 2009 (EFTA02439371/389) through Feb. 2019 (EFTA02273951) and 2014–2016 Port of St. Croix coordination with DP World Americas SVP Matthew Leech and USVI counsel Erika Kellerhals ($23M recipient per EFTA00027019). Note: Bin Sulayem has not been charged with a crime.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/individuals/DUBAI_SULAYEM_INVESTIGATION.md"}, {"id": "SBS-03 / 04 / 05", "title": "UK Mandelson Meeting (EFTA00769918), $6,200 DB Wire (EFTA00080250) & DNA Kits (EFTA00452358)", "status": "Third-Party Reported | DS9 Financial & Geopolitical Extraction", "detail": "Documents Epstein brokering bin Sulayem's UK Cabinet Office meeting with Lord Mandelson for London Gateway, a July 18, 2017 $6,200 payment from Epstein's Deutsche Bank account (DB-SDNY-0006349), and July 15, 2017 shipment of 30 DNA ancestry kits.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/individuals/DUBAI_SULAYEM_INVESTIGATION.md"}]}, "congress": {"summary": "U.S. House floor unredacted disclosure and foreign-dignitary oversight.", "records": [{"id": "SBS-06", "title": "Rep. Ro Khanna U.S. House Floor Unredacted Disclosure (Feb. 10, 2026)", "status": "Third-Party Reported | Congressional & Corpus Audit", "detail": "Identifies Sultan bin Sulayem as one of the six previously redacted men read onto the U.S. House floor by Rep. Ro Khanna on Feb. 10, 2026 (described by Rep. Thomas Massie as 'pretty high up in foreign government').", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/individuals/KHANNA_SIX_NAMES_INVESTIGATION.md"}]}, "judicial": {"summary": "Prosecutorial status boundary.", "records": [{"id": "JUD-SBS-01", "title": "Safe-Halt Judicial Boundary — Investigated in 2019 Without Criminal Charges", "status": "Evidentiary Boundary | No Criminal Adjudication", "detail": "Corpus records establish post-conviction association, port/geopolitical introductions, and a $6,200 Deutsche Bank wire, not a criminal adjudication of trafficking complicity; underlying DOJ PDFs are not yet Primary Verified in the Vault.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/individuals/KHANNA_SIX_NAMES_INVESTIGATION.md"}]}}, {"id": "lgroff", "short": "Lesley Groff", "tab_main": "LESLEY GROFF | L GROFF", "tab_congress": "L GROFF | US CONGRESS", "tab_judicial": "L GROFF | JUDICIAL", "badge": "Queued Companion Tab 04 (GROFF-01–03)", "category": "Executive Assistant & Named NPA Co-Conspirator", "main": {"summary": "Tracks Jeffrey Epstein's longtime executive assistant (2001–2019), named co-conspirator with 2007 NPA immunity, across 203,741 indexed corpus references coordinating daily schedules, travel, and Deutsche Bank/Paul Morris communications.", "records": [{"id": "GROFF-01", "title": "Epstein Exposed Profile — 203,741 Corpus Document References & Daily Operations", "status": "Third-Party Reported | epsteinexposed.com", "detail": "Indexes 203,741 document references spanning DOJ Data Sets 9–11 and House Oversight releases, including travel itineraries, scheduling, and Feb. 27, 2014 coordination with Deutsche Bank Managing Director Paul Morris.", "url": "https://epsteinexposed.com/persons/lesley-groff"}, {"id": "GROFF-02", "title": "Lesley Groff Transcript (EFTA02027638) — Cash Withdrawals & Estate Operations", "status": "Third-Party Reported | Cross-Linked to PHANG Tabs 17 & 18", "detail": "Documents ~20 entities / ~10 payrolls, Richard Kahn's $9,800 structured cash withdrawals below the $10,000 CTR threshold, and Darren Indyke's $7,500 branch-limit withdrawals.", "url": "https://epstein-data.com/assets/transcripts/groff.pdf"}]}, "congress": {"summary": "Official June 2026 House Committee on Oversight and Government Reform transcribed interview.", "records": [{"id": "GROFF-03", "title": "House Oversight Committee Transcribed Interview of Lesley Groff (June 9, 2026)", "status": "Official Congressional Record | oversight.house.gov PDF", "detail": "Official transcribed interview conducted under House Rule X and 18 U.S.C. § 1001 by the House Committee on Oversight and Government Reform examining Epstein's operations, scheduling, and communications network.", "url": "https://oversight.house.gov/wp-content/uploads/2026/06/Lesley-Groff-Transcript.pdf"}]}, "judicial": {"summary": "2007 S.D. Fla. NPA immunity posture and civil litigation references.", "records": [{"id": "JUD-GROFF-01", "title": "2007 NPA Co-Conspirator Immunity Boundary & Civil Discovery References", "status": "Evidentiary Boundary | Uncharged Under 2007 NPA", "detail": "Named as an immunized co-conspirator in the 2007 S.D. Fla. Non-Prosecution Agreement; never criminally charged. Referenced across USVI v. Estate and USVI v. JPMorgan civil discovery.", "url": "https://epsteinexposed.com/persons/lesley-groff"}]}}, {"id": "boa", "short": "Bank of America", "tab_main": "BANK OF AMERICA- BOA", "tab_congress": "BOA | US CONGRESS", "tab_judicial": "BOA | JUDICIAL", "badge": "PHANG Master Tab 16 (BOFA-01)", "category": "Financial Institution", "main": {"summary": "Tracks Bank of America's handling of $170 million in transfers from Leon Black's accounts to Jeffrey Epstein's Southern Trust Company, Inc. Cross-linked to frozen Track 16 (16_Bank_of_America) in PHANG_Master_Evidence_Verification_List_2026.", "records": [{"id": "BOFA-01", "title": "U.S. Senate Finance Committee Report — Wall Street & Epstein (Aug. 4, 2026)", "status": "Official Congressional Record | Primary Verified Source", "detail": "Documents $170 million in payments routed through Bank of America from Leon Black's accounts to Epstein's Southern Trust Company, Inc., concluding Bank of America likely violated federal Anti-Money Laundering (AML) laws by failing to properly screen or report the transfers.", "url": "https://www.finance.senate.gov/wp-content/uploads/2026/11/wyden_wall_street_epstein_report.pdf"}]}, "congress": {"summary": "Senate Finance Committee oversight findings and AML regulatory referral posture.", "records": [{"id": "CONG-BOA-01", "title": "Senate Finance Committee AML Compliance Findings (Sen. Ron Wyden, Aug. 4, 2026)", "status": "Official Congressional Record", "detail": "Establishes Bank of America's AML screening and Suspicious Activity Report (SAR) deficiencies on the $170M Leon Black to Southern Trust transfer channel; intersects with the queued Leon Black co-conspirator/enabler track.", "url": "https://www.finance.senate.gov/wp-content/uploads/2026/11/wyden_wall_street_epstein_report.pdf"}]}, "judicial": {"summary": "Judicial docket & civil/enforcement cross-reference status.", "records": [{"id": "JUD-BOA-01", "title": "Safe-Halt Status — Dedicated 2026 Judicial Docket Audit Pending", "status": "Pending Dedicated Docket Verification | Cross-Linked to PHANG Tab 16", "detail": "Primary evidentiary anchor currently rests on the Aug. 4, 2026 Senate Finance Committee Report (BOFA-01). No separate Bank of America EFTA PDF is yet Primary Verified in the EFTA DOWNLOAD Vault.", "url": "https://epsteinevidence.netlify.app/"}]}}, {"id": "jpmc", "short": "JPMorgan Chase", "tab_main": "JP MORGAN CHASE", "tab_congress": "JPMC | US CONGRESS", "tab_judicial": "JPMC | JUDICIAL", "badge": "PHANG Master Tab 14 (JPMC-01–02)", "category": "Financial Institution", "main": {"summary": "Tracks JPMorgan Chase's 134 Epstein-linked accounts (1998–2013), ELLMAX LLC account links, and the Primary Verified 1998 notarized acknowledgment in the EFTA DOWNLOAD Vault. Cross-linked to frozen Track 14 (14_JPMorgan_Chase).", "records": [{"id": "JPMC-01", "title": "U.S. Senate Finance Committee Report — 134 JPMC Accounts (Aug. 4, 2026)", "status": "Official Congressional Record | Primary Verified Source", "detail": "Documents 134 JPMorgan Chase accounts (1998–2013) used for thousands of suspicious transactions and executive knowledge of young women and underage girls at Epstein's residences.", "url": "https://www.finance.senate.gov/wp-content/uploads/2026/11/wyden_wall_street_epstein_report.pdf"}, {"id": "JPMC-02", "title": "EFTA01480439.pdf — Feb. 25, 1998 Notarized Acknowledgment (JPM-SDNY-00002600)", "status": "Primary Verified in EFTA DOWNLOAD Vault (58.2 KB, 1 page)", "detail": "Genuine DOJ/SDNY primary record certifying Jeffrey E. Epstein executed 'the foregoing instrument' on Feb. 25, 1998 (Notary Harry I. Beller, Rockland County), stamped 'Confidential Treatment Requested by JPMorgan Chase / CONFIDENTIAL' and SDNY_GM_00271798.", "url": "https://epsteinevidence.netlify.app/"}]}, "congress": {"summary": "Senate Finance Committee investigation and institutional banking oversight.", "records": [{"id": "CONG-JPMC-01", "title": "Senate Finance Committee Investigation of JPMorgan Chase (Aug. 4, 2026)", "status": "Official Congressional Record", "detail": "Examines 15 years of suspicious account activity across 134 accounts, internal compliance overrides, and ELLMAX LLC account channels (cross-referenced with Ghislaine Maxwell MAX-01, EFTA01517371–EFTA01517460).", "url": "https://www.finance.senate.gov/wp-content/uploads/2026/11/wyden_wall_street_epstein_report.pdf"}]}, "judicial": {"summary": "SDNY production stamps and cross-referenced civil/criminal discovery records.", "records": [{"id": "JUD-JPMC-01", "title": "SDNY Discovery Provenance (JPM-SDNY-00002600 / SDNY_GM_00271798)", "status": "Primary Verified Vault Stamp | Cross-Linked to Maxwell Discovery", "detail": "Vault PDF EFTA01480439.pdf confirms JPMorgan Chase confidential-treatment productions routed into SDNY Ghislaine Maxwell discovery (SDNY_GM_00271798); preceding pages of the 1998 instrument are not included in this 1-page release.", "url": "https://epsteinevidence.netlify.app/"}]}}, {"id": "bradkarp", "short": "Brad Karp / Paul Weiss", "tab_main": "BRAD KARP | PAUL WEISS", "tab_congress": "BRAD KARP | US CONGRESS", "tab_judicial": "BRAD KARP | JUDICIAL", "badge": "PHANG Master Tab 19 (PW-01–08)", "category": "Legal Enabler & Surveillance", "main": {"summary": "Tracks former Paul, Weiss chairman Brad S. Karp's documented EFTA correspondence with Jeffrey Epstein, surveillance/tracking emails regarding Guzel Ganieva, Leon Black representation, and his Feb. 6, 2026 resignation. Cross-linked to Tab 19_Paul_Weiss_Brad_Karp.", "records": [{"id": "PW-01", "title": "Sen. Ron Wyden Letter to Leon Black (Mar. 20, 2026 — Citing EFTA00589520 & EFTA02493136)", "status": "Official Congressional Record | Senate Finance Committee", "detail": "Cites EFTA00589520 (DS9) and EFTA02493136 (DS11) documenting emails where Epstein asked Brad Karp for a 'report on where she went after lunch' regarding 'GG' (Guzel Ganieva) and Karp replied with vehicle/license-plate tracking details, asking whether Epstein, Karp, and Paul, Weiss worked with Nardello & Co. to surveil women.", "url": "https://www.finance.senate.gov/wp-content/uploads/media/doc/senator_wyden_letter_to_leon_black_redacted.pdf"}, {"id": "PW-02 / 03 / 04", "title": "Direct Third-Party EFTA Mirrors (EFTA00587244, EFTA02216282 & EFTA02348513)", "status": "Third-Party Reported | epstein-data.com & PlainSite", "detail": "Indexes correspondence tagging Brad S. Karp, Jeffrey Epstein, Darren Indyke, and Glenn Dubin (EFTA00587244), a July 12, 2017 NY schedule entry ('2:30pm Appt w/Brad Karp', EFTA02216282), and EFTA02348513 listing Karp as Partner.", "url": "https://epstein-data.com/EFTA00587244"}, {"id": "PW-05", "title": "Brad Karp Dossier (1,507 Corpus References) & Feb. 6, 2026 Resignation", "status": "Third-Party Reported / News Verification (PBS / AP)", "detail": "Epstein Exposed indexes 1,507 document references and 14 emails across DS9–11 and House Oversight releases; PBS/AP confirmed Karp's Feb. 6, 2026 resignation as Paul, Weiss chairman (succeeded by Scott Barshay).", "url": "https://epsteinexposed.com/persons/brad-karp"}]}, "congress": {"summary": "Senate Finance Committee surveillance inquiry and intersection with House Judiciary pro bono oversight.", "records": [{"id": "CONG-BK-01", "title": "Senate Finance Committee Inquiry on Surveillance & Nardello & Co. (Mar. 20, 2026)", "status": "Official Congressional Record", "detail": "Formal Senate Finance Committee letter demanding answers from Leon Black regarding Epstein, Brad Karp, and Paul, Weiss surveillance activities and tolling-agreement coordination.", "url": "https://www.finance.senate.gov/wp-content/uploads/media/doc/senator_wyden_letter_to_leon_black_redacted.pdf"}, {"id": "CONG-BK-02", "title": "Intersecting Enforcement Road 2 — Nov. 19, 2026 Pro Bono Stonewalling Inquiry", "status": "Official Congressional Press Release | Cross-Link to Tab 22", "detail": "Connects Karp's leadership tenure and Feb. 6, 2026 departure with Ranking Members Raskin, Blumenthal, and Sen. Schiff's Nov. 19, 2026 inquiry into Paul, Weiss's $40M Trump pro bono deal (PW-07–PW-08).", "url": "https://www.pbs.org/newshour/politics/chairman-of-prominent-law-firm-paul-weiss-resigns-after-release-of-emails-linking-him-to-epstein"}]}, "judicial": {"summary": "Civil litigation filings citing EFTA disclosures involving Brad Karp and Leon Black.", "records": [{"id": "PW-06", "title": "Wigdor v. Leon Black — NY Supreme Court Complaint (Mar. 2, 2026)", "status": "Official Court Filing (Courthouse News PDF)", "detail": "New York Supreme Court complaint citing EFTA disclosures and alleging Jeffrey Epstein and Brad Karp acted together to assist Leon Black.", "url": "https://www.courthousenews.com/wp-content/uploads/2026/03/wigdor-v-leon-black-complaint-new-york-supreme-epstein-slapp.pdf"}]}}, {"id": "rkahn", "short": "Richard Kahn / HBRK", "tab_main": "RICHARD KAHN | HBRK", "tab_congress": "R KAHN | US CONGRESS", "tab_judicial": "R KAHN | JUDICIAL", "badge": "PHANG Master Tab 18 (KAHN-01–03)", "category": "Estate Co-Executor & Accountant", "main": {"summary": "Tracks Epstein's longtime accountant Richard Kahn and HBRK Associates, Inc. across the $50M+ Deutsche Bank shell network, structured cash withdrawals, and House Oversight deposition testimony. Cross-linked to Tab 18_Richard_Kahn_HBRK.", "records": [{"id": "KAHN-01", "title": "DS10 Forensic Analysis — $50M+ Deutsche Bank Shell Network", "status": "Third-Party Reported | rhowardstone/Epstein-research", "detail": "Maps Richard Kahn and HBRK Associates, Inc. alongside Darren Indyke inside Epstein's $50M+ Deutsche Bank shell-entity network (~20 entities and ~10 payrolls).", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/raw-dataset-analysis/DS10_FORENSIC_ANALYSIS.md"}, {"id": "KAHN-03", "title": "Lesley Groff Transcript (EFTA02027638) — Cash Withdrawals & Support Emails", "status": "Third-Party Reported | epstein-data.com Transcript PDF", "detail": "Documents $9,800 cash withdrawals structured below the $10,000 Currency Transaction Report (CTR) threshold, Kahn's 2006 support email, and 'embellished' marriage recommendation letters.", "url": "https://epstein-data.com/assets/transcripts/groff.pdf"}]}, "congress": {"summary": "House Oversight deposition record and subpoena/custody enforcement posture.", "records": [{"id": "KAHN-02", "title": "House Oversight Deposition Analysis — Richard Kahn (Mar. 11, 2026)", "status": "Third-Party Analysis of Congressional Deposition | epstein-data.com", "detail": "Analyzes Richard Kahn's March 11, 2026 House Oversight deposition testimony regarding Epstein's entities, payrolls, and financial controls. Also targeted as a private custodian under Track 2 of Congressional_Epstein_Enforcement_Memo.", "url": "https://epstein-data.com/reports/congressional/DEPOSITION_ANALYSIS_KAHN.html"}]}, "judicial": {"summary": "Estate co-executor posture and civil subpoena enforcement.", "records": [{"id": "JUD-KAHN-01", "title": "Private Custodian Track (28 U.S.C. § 1365(a) / § 1331 Civil Subpoena Scope)", "status": "Cross-Referenced in Congressional Enforcement Memo Track 2", "detail": "As co-executor of the Epstein Estate and a private citizen outside the 28 U.S.C. § 1365(a) executive-officer carve-out, Kahn is directly reachable by congressional civil subpoena enforcement and court-ordered preservation.", "url": "https://epsteinevidence.netlify.app/oversight/"}]}}, {"id": "dindyke", "short": "Darren Indyke", "tab_main": "DARREN INDYKE", "tab_congress": "D INDYKE | US CONGRESS", "tab_judicial": "D INDYKE | JUDICIAL", "badge": "PHANG Master Tab 17 (INDYKE-01–03)", "category": "Estate Co-Executor & Attorney", "main": {"summary": "Tracks Darren K. Indyke PLLC's central role across Epstein's Deutsche Bank shell network, ELLMAX LLC formation for Ghislaine Maxwell, branch-limit cash withdrawals, and Paul, Weiss correspondence. Cross-linked to Tab 17_Darren_Indyke.", "records": [{"id": "INDYKE-01", "title": "DS10 Forensic Analysis — EFTA01381149 & EFTA01381029", "status": "Third-Party Reported | rhowardstone/Epstein-research", "detail": "Maps Darren K. Indyke PLLC inside Epstein's $50M+ Deutsche Bank shell network and trust administration.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/raw-dataset-analysis/DS10_FORENSIC_ANALYSIS.md"}, {"id": "INDYKE-02", "title": "Lesley Groff Transcript (EFTA02027638) & ELLMAX LLC Formation (EFTA00011365)", "status": "Third-Party Reported | Cross-Linked to MAX-01", "detail": "Documents Indyke's $7,500 branch-limit cash withdrawals (EFTA02027638) and his role helping Ghislaine Maxwell form ELLMAX LLC (EFTA00011365) through which she was paid for 10+ years.", "url": "https://epstein-data.com/assets/transcripts/groff.pdf"}, {"id": "INDYKE-03", "title": "EFTA00587244 — Correspondence with Brad Karp, Epstein & Glenn Dubin", "status": "Third-Party Reported | epstein-data.com", "detail": "Direct correspondence linking Darren Indyke, Brad S. Karp (Paul, Weiss), Jeffrey Epstein, and Glenn Dubin (intersects with PW-02).", "url": "https://epstein-data.com/EFTA00587244"}]}, "congress": {"summary": "Private-custodian congressional enforcement track.", "records": [{"id": "CONG-DI-01", "title": "Track 2 Private Custodian Subpoena Target (Estate Co-Executor)", "status": "Cross-Referenced in Congressional Enforcement Memo", "detail": "Identified alongside Richard Kahn under Track 2 (28 U.S.C. § 1365(a) / § 1331) as a private estate custodian outside executive-privilege exemptions for production of trust, wire, and legal-entity records.", "url": "https://epsteinevidence.netlify.app/oversight/"}]}, "judicial": {"summary": "Post-death estate litigation and indemnification filings.", "records": [{"id": "MAX-05 / JUD-DI-01", "title": "EFTA01306528 — Ghislaine Maxwell v. Estate of Jeffrey E. Epstein & Darren K. Indyke", "status": "Third-Party PDF Mirror | epstein-data.com", "detail": "Civil case filing naming Darren K. Indyke in his capacity as Executor of the Estate of Jeffrey E. Epstein regarding post-death indemnification and legal-fee claims.", "url": "https://epstein-data.com/pdf/EFTA01306528.pdf"}]}}, {"id": "nmtc", "short": "New Mexico Truth Comm.", "tab_main": "NEW MEXICO TRUTH COMMISSION | NMTC", "tab_congress": "NMTC | US CONGRESS", "tab_judicial": "NMTC | JUDICIAL", "badge": "PHANG Master Tab 20 (NMTC-01–03)", "category": "State Inquiry & Zorro Ranch", "main": {"summary": "Tracks the New Mexico Survivors' Truth Commission, NMDOJ Attorney General Raúl Torrez's active Zorro Ranch criminal probe, and federal/state investigative failures regarding USAO-NM and FBI Albuquerque. Cross-linked to Tab 20_New_Mexico_Truth_Commission.", "records": [{"id": "NMTC-01", "title": "New Mexico Survivors' Truth Commission Interim Report (Aug. 5, 2026)", "status": "Official State Legislative Record | nmlegis.gov", "detail": "Documents active state inquiry into whether governmental and private entities—explicitly including the U.S. Attorney's Office for the District of New Mexico—failed to investigate or act on Epstein's known or suspected wrongdoing at Zorro Ranch.", "url": "https://www.nmlegis.gov/handouts/HISC%20080526%20Item%201%20Interim%20Report.pdf"}, {"id": "NMTC-03", "title": "Zorro Ranch Investigation, Part 2 (EFTA00129048 & EFTA00090036 Index)", "status": "Third-Party Reported | epstein-data.com", "detail": "Indexes USAO-NM and FBI Albuquerque EFTA records (EFTA00129048 and EFTA00090036) alongside Zorro Trust's March 4–8, 1993 Santa Fe County property purchase (EFTA00030804, cross-linked to MAX-02).", "url": "https://epstein-data.com/reports/institutional/ZORRO_RANCH_INVESTIGATION_PART2.html"}]}, "congress": {"summary": "Federal-state statutory standing under EFTA II (H.R. 185) for State AGs and state commissions.", "records": [{"id": "CONG-NMTC-01", "title": "EFTA II (H.R. 185) Section 4(a)–(d) — State AG Standing & Touhy Bar", "status": "Official Legislative Milestone (Dec. 1–2, 2026)", "detail": "Upon enactment, EFTA II grants State Attorneys General (including NM AG Raúl Torrez) expedited federal standing, retroactive applicability to pending state probes, full unredacted access without DOJ Touhy (28 C.F.R. §§ 16.21–16.29) restrictions, and secure access to classified records.", "url": "https://epsteinevidence.netlify.app/oversight/"}]}, "judicial": {"summary": "Active New Mexico criminal investigation and state enforcement actions.", "records": [{"id": "NMTC-02", "title": "NMDOJ Attorney General Raúl Torrez Zorro Ranch Criminal Investigation (Feb.–Oct. 2026)", "status": "Public Reporting Archive | KUNM", "detail": "Tracks NM AG Raúl Torrez's Feb. 19, 2026 criminal investigation launch and Aug. 5 / Oct. 21, 2026 actions probing Zorro Ranch offenses and institutional non-enforcement.", "url": "https://www.kunm.org/tags/new-mexico-attorney-general"}]}}, {"id": "ke", "short": "Kirkland & Ellis", "tab_main": "KIRKLAND & ELLIS | KE", "tab_congress": "KE | US CONGRESS", "tab_judicial": "KE | JUDICIAL", "badge": "PHANG Master Tab 21 (KE-01–06)", "category": "Outside Law Firm & Pro Bono Deal", "main": {"summary": "Maintains a strict evidentiary boundary separating Kirkland & Ellis LLP's 2007–2009 criminal-defense NPA representation from the separate Nov. 2026 congressional inquiry into its $125M Trump administration pro bono pledge ($11.8M delivered). Cross-linked to Tab 21_Kirkland_and_Ellis.", "records": [{"id": "KE-01 / 02 / 03", "title": "2007–2009 NPA Defense Boundary (EFTA00234492, EFTA00104555 & kaggle-ho-012181)", "status": "Third-Party Reported | Defense Representation Boundary Only", "detail": "Documents Jay P. Lefkowitz, P.C. defense advocacy challenging federal intervention after Epstein's state guilty plea under the 2007 NPA (EFTA00234492), a 17-page Kirkland submission (EFTA00104555), and a House Oversight statement (kaggle-ho-012181). Reflects criminal-defense advocacy, not proof of trafficking complicity.", "url": "https://epsteinexposed.com/documents/efta-efta00234492"}, {"id": "KE-04", "title": "WILLIAM_BARR_INVESTIGATION.md — Recusal Audit", "status": "Third-Party Reported | rhowardstone/Epstein-research", "detail": "Notes DOJ confirmed former AG William Barr (formerly Of Counsel at Kirkland & Ellis) remained recused from retrospective review of the 2008 S.D. Fla. resolution, though not from SDNY prosecution or BOP oversight.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/individuals/WILLIAM_BARR_INVESTIGATION.md"}]}, "congress": {"summary": "November 2026 House Judiciary & Senate inquiry into coerced law-firm pro bono deals.", "records": [{"id": "KE-05 / 06", "title": "House Judiciary & Senate Pro Bono Inquiry (Nov. 19, 2026 — $125M Pledge / $11.8M Delivered)", "status": "Official Congressional Press Release & CBS News", "detail": "Ranking Members Jamie Raskin, Richard Blumenthal, and Sen. Adam Schiff disclosed that Kirkland & Ellis pledged $125M in April 2025 and delivered $11.8M in free legal work to federal agencies while nine other firms stonewalled congressional inquiries.", "url": "https://democrats-judiciary.house.gov/media-center/press-releases/after-one-law-firm-reveals-being-coerced-into-providing-118-million-in-free-legal-work-to-trump-administration-ranking-members-raskin-and-blumenthal-and-sen-schiff-slam-nine-other-law-firms-for-stonewalling-congressional"}]}, "judicial": {"summary": "Constitutional context on Executive Orders targeting private law firms.", "records": [{"id": "JUD-KE-01", "title": "Four Federal Rulings Striking Down Law-Firm Executive Orders (May–June 2025)", "status": "Official Federal Court Precedents | Cross-Linked to Phang Memo", "detail": "Federal district courts struck down punitive Executive Orders against Perkins Coie, Jenner & Block, WilmerHale, and Susman Godfrey under the 1st, 5th, and 6th Amendments, framing the coercive backdrop of the 2025 pro bono settlements.", "url": "https://www.acludc.org/cases/perkins-coie-llp-v-us-department-justice-jenner-block-llp-v-us-dept-justice-wilmerhale-v/"}]}}, {"id": "pw", "short": "Paul Weiss (Pro Bono)", "tab_main": "PAUL WEISS | PW", "tab_congress": "PW | US CONGRESS", "tab_judicial": "PW | JUDICIARY", "badge": "PHANG Master Tab 22 (PWPB-01–04)", "category": "Enforcement Road 2 — Pro Bono Deal", "main": {"summary": "Separate Enforcement Road 2 track documenting Paul, Weiss, Rifkind, Wharton & Garrison LLP's $40M Trump pro bono pledge, congressional stonewalling, and leadership transition (Brad Karp to Scott Barshay). Cross-linked to Tab 22_Paul_Weiss_Pro_Bono and Tab 19.", "records": [{"id": "PWPB-01 / 03", "title": "Paul, Weiss $40M Trump Administration Pro Bono Deal & Firm Profile", "status": "Public Legal Reporting | LawFuel & Cross-Link to Tab 19", "detail": "Documents Paul, Weiss's $40M pro bono pledge to the Trump administration alongside partner departures and intersection with Brad Karp's Epstein correspondence (Tab 19, PW-07–PW-08).", "url": "https://www.lawfuel.com/stop-karping-says-brad-why-paul-weisss-boss-says-the-firm-is-in-good-heart-despite-departures/"}, {"id": "PWPB-04", "title": "Chairman Brad Karp Resignation & Scott Barshay Succession (Feb. 6, 2026)", "status": "News Verification | PBS NewsHour / Associated Press", "detail": "Confirms Brad Karp's Feb. 6, 2026 resignation as Paul, Weiss chairman following EFTA email disclosures and succession by Scott Barshay.", "url": "https://www.pbs.org/newshour/politics/chairman-of-prominent-law-firm-paul-weiss-resigns-after-release-of-emails-linking-him-to-epstein"}]}, "congress": {"summary": "November 19, 2026 congressional stonewalling disclosure.", "records": [{"id": "PWPB-02", "title": "House Judiciary & Senate Pro Bono Stonewalling Release (Nov. 19, 2026)", "status": "Official Congressional Press Release", "detail": "Ranking Members Raskin, Blumenthal, and Sen. Schiff slammed nine law firms—including Paul, Weiss—for stonewalling congressional oversight of coerced pro bono deals with the Trump administration.", "url": "https://democrats-judiciary.house.gov/media-center/press-releases/after-one-law-firm-reveals-being-coerced-into-providing-118-million-in-free-legal-work-to-trump-administration-ranking-members-raskin-and-blumenthal-and-sen-schiff-slam-nine-other-law-firms-for-stonewalling-congressional"}]}, "judicial": {"summary": "Intersecting litigation and anti-retaliation precedent.", "records": [{"id": "JUD-PW-01", "title": "Intersecting Civil Litigation (Wigdor v. Black) & Law-Firm EO Rulings", "status": "Cross-Linked to Tab 19 (PW-06) & Phang Memo Section II.6", "detail": "Intersects with the March 2, 2026 NY Supreme Court complaint in Wigdor v. Leon Black (citing EFTA disclosures on Karp/Epstein) and the four May–June 2025 federal rulings striking down punitive law-firm Executive Orders.", "url": "https://www.courthousenews.com/wp-content/uploads/2026/03/wigdor-v-leon-black-complaint-new-york-supreme-epstein-slapp.pdf"}]}}, {"id": "wexner", "short": "Leslie Wexner", "tab_main": "LESLIE WEXNER | L WEXNER", "tab_congress": "L WEXNER | US CONGRESS", "tab_judicial": "L WEXNER | JUDICIAL", "badge": "PHANG Master Tab 23 (WEX-01–05)", "category": "Individual Co-Conspirator Tag", "main": {"summary": "Tracks Leslie H. Wexner across the FBI secondary co-conspirator tag, House Oversight deposition transcript, EFTA records (EFTA00175080, EFTA01682059, EFTA00025533, EFTA02731465), and the Nov. 2026 Ohio State University (OSU) Review Report. Cross-linked to Tab 23_Leslie_Wexner.", "records": [{"id": "WEX-01 / 03 / 04", "title": "EFTA Corpus Records (EFTA00175080, EFTA01682059, EFTA00025533 & EFTA02731465)", "status": "Third-Party Reported | Cross-Linked to PHANG Master Tab 23", "detail": "Indexes FBI secondary co-conspirator tagging and financial/power-of-attorney records across DOJ EFTA releases (full record rows preserved in PHANG_Master_Evidence_Verification_List_2026, Tab 23_Leslie_Wexner).", "url": "https://epsteinevidence.netlify.app/"}, {"id": "WEX-05", "title": "Ohio State University (OSU) Review Report (Nov. 2026)", "status": "Institutional Review | Logged in PHANG Master Tab 23", "detail": "Documents the November 2026 Ohio State University institutional review report examining Wexner-related governance and historical ties.", "url": "https://epsteinevidence.netlify.app/"}]}, "congress": {"summary": "House Oversight deposition and Feb. 10, 2026 House Floor unredacted disclosure.", "records": [{"id": "WEX-02", "title": "House Oversight Deposition Transcript & Rep. Ro Khanna Floor Disclosure (Feb. 10, 2026)", "status": "Official Congressional Record / Third-Party Corpus Audit", "detail": "Intersects with Rep. Ro Khanna's Feb. 10, 2026 U.S. House floor disclosure of six previously redacted names and Wexner's official House Oversight deposition transcript logged in PHANG Master Tab 23.", "url": "https://github.com/rhowardstone/Epstein-research/blob/main/individuals/KHANNA_SIX_NAMES_INVESTIGATION.md"}]}, "judicial": {"summary": "Judicial / prosecutorial status boundary.", "records": [{"id": "JUD-WEX-01", "title": "Safe-Halt Judicial Boundary — Uncharged / FBI Secondary Tag Only", "status": "Evidentiary Boundary | Cross-Linked to PHANG Master Tab 23", "detail": "Tracks FBI investigative tagging and congressional deposition records without overstating criminal adjudication; exact underlying DOJ PDFs remain cross-linked for Vault primary verification.", "url": "https://epsteinevidence.netlify.app/"}]}}];
+let currentEntityId = ENTITIES[0].id;
+let currentTrack = "main";
+let showAllMatches = false;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function parseHash() {
+  const h = window.location.hash.replace(/^#/, "");
+  if (!h) return;
+  const params = new URLSearchParams(h);
+  const e = params.get("entity");
+  const t = params.get("track");
+  const q = params.get("q");
+  if (e && ENTITIES.some(x => x.id === e)) currentEntityId = e;
+  if (t && ["main", "congress", "judicial"].includes(t)) currentTrack = t;
+  if (q) document.getElementById("searchInput").value = q;
+}
+
+function updateHash() {
+  const q = document.getElementById("searchInput").value.trim();
+  const params = new URLSearchParams();
+  params.set("entity", currentEntityId);
+  params.set("track", currentTrack);
+  if (q) params.set("q", q);
+  history.replaceState(null, "", "#" + params.toString());
+}
+
+function countEntityHits(entity, query) {
+  if (!query) return 0;
+  const q = query.toLowerCase();
+  let hits = 0;
+  ["main", "congress", "judicial"].forEach(tr => {
+    entity[tr].records.forEach(r => {
+      const hay = (r.id + " " + r.title + " " + r.status + " " + r.detail + " " + entity.short).toLowerCase();
+      if (hay.includes(q)) hits++;
+    });
+  });
+  return hits;
+}
+
+function renderEntityNav() {
+  const nav = document.getElementById("entityNav");
+  const q = document.getElementById("searchInput").value.trim();
+  nav.innerHTML = "";
+  ENTITIES.forEach(ent => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = "entity-btn" + (ent.id === currentEntityId && !showAllMatches ? " active" : "");
+    btn.setAttribute("aria-selected", ent.id === currentEntityId && !showAllMatches ? "true" : "false");
+    const hits = countEntityHits(ent, q);
+    btn.innerHTML = escapeHtml(ent.short) + (q ? ` <span class="hit-badge ${hits > 0 ? 'visible' : ''}">${hits}</span>` : "");
+    btn.onclick = () => {
+      showAllMatches = false;
+      currentEntityId = ent.id;
+      document.getElementById("toggleAllBtn").textContent = "Show All Search Hits";
+      renderAll();
+    };
+    nav.appendChild(btn);
+  });
+}
+
+function renderTrackTabs() {
+  const bar = document.getElementById("trackTabs");
+  if (showAllMatches) {
+    bar.style.display = "none";
+    return;
+  }
+  bar.style.display = "flex";
+  const ent = ENTITIES.find(x => x.id === currentEntityId);
+  const tracks = [
+    { key: "main", label: ent.tab_main },
+    { key: "congress", label: ent.tab_congress },
+    { key: "judicial", label: ent.tab_judicial }
+  ];
+  bar.innerHTML = "";
+  tracks.forEach(tr => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = "track-btn" + (currentTrack === tr.key ? " active" : "");
+    btn.setAttribute("aria-selected", currentTrack === tr.key ? "true" : "false");
+    btn.textContent = tr.label;
+    btn.onclick = () => {
+      currentTrack = tr.key;
+      renderAll();
+    };
+    bar.appendChild(btn);
+  });
+}
+
+function renderRecordCard(r, prefixLabel) {
+  const low = (r.status + " " + r.title).toLowerCase();
+  const isSafeHalt = low.includes("safe-halt") || low.includes("unverified");
+  const isVerified = !isSafeHalt && (low.includes("primary verified") || low.includes("official congressional") || low.includes("official federal") || low.includes("official state") || low.includes("official legislative"));
+  const cardCls = isSafeHalt ? "safehalt" : (isVerified ? "verified" : "");
+  return `
+    <article class="record-card ${cardCls}">
+      <div class="record-top">
+        <span class="rec-id">${prefixLabel ? escapeHtml(prefixLabel) + " &bull; " : ""}${escapeHtml(r.id)}</span>
+        <span class="rec-status ${cardCls}">${escapeHtml(r.status)}</span>
+      </div>
+      <h3 class="rec-title">${escapeHtml(r.title)}</h3>
+      <p class="rec-detail">${escapeHtml(r.detail)}</p>
+      <a class="rec-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Open Verified Source &rarr;</a>
+    </article>
+  `;
+}
+
+function renderContent() {
+  const area = document.getElementById("contentArea");
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  if (showAllMatches) {
+    let cards = [];
+    ENTITIES.forEach(ent => {
+      [["main", ent.tab_main], ["congress", ent.tab_congress], ["judicial", ent.tab_judicial]].forEach(([k, lbl]) => {
+        ent[k].records.forEach(r => {
+          const hay = (r.id + " " + r.title + " " + r.status + " " + r.detail + " " + ent.short + " " + lbl).toLowerCase();
+          if (!q || hay.includes(q)) {
+            cards.push(renderRecordCard(r, lbl));
+          }
+        });
+      });
+    });
+    area.innerHTML = `
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Unified Search Across All 39 Tabs (${cards.length} Records)</h2>
+          <span class="cat-tag">${q ? 'Filter: ' + escapeHtml(q) : 'All Records'}</span>
+        </div>
+        ${cards.length ? cards.join("") : '<p class="summary-text">No matching records across the 39 tabs.</p>'}
+      </section>
+    `;
+    return;
+  }
+
+  const ent = ENTITIES.find(x => x.id === currentEntityId);
+  const trackObj = ent[currentTrack];
+  const tabName = currentTrack === "main" ? ent.tab_main : (currentTrack === "congress" ? ent.tab_congress : ent.tab_judicial);
+  const filtered = trackObj.records.filter(r => {
+    if (!q) return true;
+    const hay = (r.id + " " + r.title + " " + r.status + " " + r.detail + " " + ent.short).toLowerCase();
+    return hay.includes(q);
+  });
+
+  area.innerHTML = `
+    <section class="panel" role="tabpanel">
+      <div class="panel-header">
+        <h2 class="panel-title">${escapeHtml(tabName)}</h2>
+        <span class="cat-tag">${escapeHtml(ent.badge)} &bull; ${escapeHtml(ent.category)}</span>
+      </div>
+      <p class="summary-text">${escapeHtml(trackObj.summary)}</p>
+      ${filtered.length ? filtered.map(r => renderRecordCard(r, "")).join("") : '<p class="summary-text">No matching records in this tab for "' + escapeHtml(q) + '". Try clicking "Show All Search Hits" above.</p>'}
+    </section>
+  `;
+}
+
+function renderAll() {
+  updateHash();
+  renderEntityNav();
+  renderTrackTabs();
+  renderContent();
+}
+
+document.getElementById("searchInput").addEventListener("input", () => renderAll());
+document.getElementById("toggleAllBtn").addEventListener("click", () => {
+  showAllMatches = !showAllMatches;
+  document.getElementById("toggleAllBtn").textContent = showAllMatches ? "Back to Single Tab" : "Show All Search Hits";
+  renderAll();
+});
+document.getElementById("copyLinkBtn").addEventListener("click", () => {
+  updateHash();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const b = document.getElementById("copyLinkBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => b.textContent = "Copy Deep Link", 1500);
+    });
+  }
+});
+
+parseHash();
+renderAll();
+</script>
+
+<section class="dec-10-11-sync" style="max-width:1120px;margin:18px auto;padding:16px 20px;background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">
+  <div style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1d4ed8;margin-bottom:6px;">December 10–11, 2026 Primary-Source Sync</div>
+  <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#1e293b;">
+    <li><strong>Dec. 10, 2026 — <em>Phang v. Blanche</em> (1:26-cv-01417-EGS, ECF No. 73):</strong> DOJ status report supported by CIO Shantrell Collier's declaration disclosing <strong>5,724 responsive foreign-language records</strong> with <strong>no publication date</strong>; DOJ requested a next status report date of <strong>January 11, 2027</strong>.</li>
+    <li><strong>Dec. 11, 2026 — DOJ Epstein Library Update:</strong> Official DOJ portal updated across <strong>Data Sets 1–12</strong> (including recovered <a href="https://www.justice.gov/epstein/files/DataSet%2012/EFTA02730486.pdf" target="_blank" rel="noopener noreferrer">EFTA02730486</a>) and <strong>FBI Investigative Holdings Parts 01–16</strong> (<a href="https://www.justice.gov/epstein/doj-disclosures/data-set-12-files" target="_blank" rel="noopener noreferrer">DOJ Epstein Library — Data Set 12</a>).</li>
+  </ul>
+</section>
+
+
+<section class="hr185-veto-dec16-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#7f1d1d;font-size:17px;">H.R. 185 (Epstein Files Transparency Act II) &mdash; Vetoed Dec. 16, 2026 &mdash; Override Pending</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    President Donald J. Trump formally <strong>vetoed H.R. 185 on December 16, 2026</strong>, shortly before the midnight constitutional deadline, returning the bill to the House of Representatives without his approval (his <strong>third veto</strong> since returning to office in January 2025).
+    Official source: <a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/" target="_blank" rel="noopener noreferrer" style="color:#b91c1c;font-weight:700;">White House Veto Message (Dec. 16, 2026) &#8599;</a>.
+  </p>
+  <ul style="margin:0 0 8px;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>Veto Message Summary:</strong> Claims Congress already passed and he signed Pub. L. 119-38 (H.R. 4405), asserts over 3.5 million pages have been released, calls H.R. 185 an &ldquo;unconstitutional, anti-victim, and anti-witness disaster,&rdquo; and states he cannot let the government spend another one or two years on Epstein.</li>
+    <li><strong>Legal Effect:</strong> The veto does <strong>NOT</strong> repeal the original 2025 Epstein Files Transparency Act (<strong>Pub. L. 119-38 / H.R. 4405</strong>), which remains enacted federal law.</li>
+    <li><strong>Override Status:</strong> The House of Representatives is expected to vote on a veto override on <strong>Thursday, December 17, 2026</strong> (bill passed House 419&ndash;4 on Dec. 1 and Senate by unanimous consent on Dec. 2, 2026; two-thirds vote in both chambers required).</li>
+  </ul>
+  <p style="margin:0;font-size:12.5px;color:#475569;">
+    Corroborating coverage: <a href="https://www.washingtonpost.com/politics/2026/12/16/trump-vetoes-epstein-files-disclosure-bill/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">Washington Post (Dec. 16, 2026) &#8599;</a> &bull; <a href="https://www.gpb.org/news/2026/12/17/trump-vetoes-epstein-transparency-bill-lawmakers-look-override" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">GPB News (Dec. 17, 2026) &#8599;</a>
+  </p>
+</section>
+
+</body>
+</html>
