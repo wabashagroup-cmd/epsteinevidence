@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://epsteinevidence.netlify.app/sitemap.xml

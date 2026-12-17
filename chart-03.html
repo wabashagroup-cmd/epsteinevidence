@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart 03 — DOJ EFTA Deletions, Byte Alterations &amp; Forensic Gaps Audit (2026)</title>
+<style>
+ :root {
+ --navy: #1B365D;
+ --navy-dark: #0F172A;
+ --blue: #1D4ED8;
+ --blue-light: #EFF6FF;
+ --teal: #0F766E;
+ --teal-bg: #F0FDFA;
+ --slate: #334155;
+ --muted: #64748B;
+ --bg: #F8FAFC;
+ --card: #FFFFFF;
+ --border: #CBD5E1;
+ --amber: #B45309;
+ --amber-bg: #FFFBEB;
+ --red: #B91C1C;
+ --red-bg: #FEF2F2;
+ --green: #047857;
+ --green-bg: #ECFDF5;
+ }
+ * { box-sizing: border-box; }
+ html, body {
+ margin: 0;
+ padding: 0;
+ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+ background: var(--bg);
+ color: var(--navy-dark);
+ line-height: 1.5;
+ max-width: 100vw;
+ overflow-x: hidden;
+ }
+ .watermark-layer {
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ z-index: 9999;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-around;
+ align-items: center;
+ opacity: 0.065;
+ user-select: none;
+ }
+ .watermark-text {
+ font-size: 1.35rem;
+ font-weight: 800;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ color: var(--navy);
+ transform: rotate(-28deg);
+ white-space: nowrap;
+ }
+ .ip-banner {
+ background: var(--navy-dark);
+ color: #E2E8F0;
+ font-size: 0.75rem;
+ padding: 0.5rem 1rem;
+ border-bottom: 1px solid #334155;
+ text-align: center;
+ }
+ .ip-banner strong { color: #93C5FD; }
+ .close-back-btn {
+ position: fixed;
+ top: 0.75rem;
+ right: 0.9rem;
+ z-index: 10000;
+ background: #FFFFFF;
+ color: #000000;
+ border: 1.5px solid #000000;
+ border-radius: 0.45rem;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.8rem;
+ font-weight: 800;
+ cursor: pointer;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+ display: inline-flex;
+ align-items: center;
+ gap: 0.35rem;
+ transition: background 0.15s ease;
+ }
+ .close-back-btn:hover {
+ background: #F1F5F9;
+ color: #000000;
+ }
+ .close-back-btn:focus-visible {
+ outline: 2px solid #000000;
+ outline-offset: 2px;
+ }
+ header {
+ background: var(--navy);
+ color: #FFFFFF;
+ padding: 1.35rem 1rem;
+ border-bottom: 4px solid #DC2626;
+ }
+ .wrap {
+ max-width: 1140px;
+ margin: 0 auto;
+ padding: 0 1rem;
+ }
+ .kicker {
+ font-size: 0.74rem;
+ font-weight: 800;
+ color: #FCA5A5;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ margin-bottom: 0.35rem;
+ padding-right: 8.5rem;
+ }
+ h1 {
+ margin: 0 0 0.4rem;
+ font-size: 1.45rem;
+ line-height: 1.25;
+ }
+ .sub {
+ margin: 0;
+ font-size: 0.9rem;
+ color: #DBEAFE;
+ }
+ .nav-bar {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-top: 0.95rem;
+ }
+ .btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.35rem;
+ padding: 0.45rem 0.85rem;
+ border-radius: 0.45rem;
+ font-size: 0.8rem;
+ font-weight: 700;
+ text-decoration: none;
+ cursor: pointer;
+ transition: background 0.15s ease;
+ }
+ .btn-primary { background: var(--blue); color: #FFFFFF; border: 1px solid #3B82F6; }
+ .btn-primary:hover { background: #1E40AF; }
+ .btn-outline { background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+ .btn-outline:hover { background: rgba(255,255,255,0.2); }
+ main.wrap {
+ padding: 1.35rem 1rem 2.5rem;
+ position: relative;
+ z-index: 1;
+ }
+ .kpi-strip {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ gap: 0.75rem;
+ margin-bottom: 1.4rem;
+ }
+ .kpi {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-top: 3px solid var(--navy);
+ border-radius: 0.65rem;
+ padding: 0.85rem;
+ box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+ }
+ .kpi.alert { border-top-color: var(--red); background: var(--red-bg); }
+ .kpi.warn { border-top-color: var(--amber); background: var(--amber-bg); }
+ .kpi.safe { border-top-color: var(--green); background: var(--green-bg); }
+ .kpi-val {
+ font-size: 1.3rem;
+ font-weight: 800;
+ color: var(--navy-dark);
+ line-height: 1.2;
+ }
+ .kpi.alert .kpi-val { color: var(--red); }
+ .kpi.warn .kpi-val { color: var(--amber); }
+ .kpi.safe .kpi-val { color: var(--green); }
+ .kpi-lbl {
+ font-size: 0.76rem;
+ font-weight: 600;
+ color: var(--slate);
+ margin-top: 0.25rem;
+ }
+ .sec-title {
+ font-size: 0.8rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: var(--navy);
+ margin: 1.4rem 0 0.85rem;
+ padding-bottom: 0.35rem;
+ border-bottom: 2px solid var(--border);
+ }
+ .pipeline {
+ display: flex;
+ flex-direction: column;
+ gap: 0.55rem;
+ }
+ .stage {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-left: 5px solid var(--navy);
+ border-radius: 0.75rem;
+ padding: 1.15rem;
+ box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+ }
+ .stage.tier-1 { border-left-color: var(--red); background: #FFFDFD; }
+ .stage.tier-2 { border-left-color: var(--amber); }
+ .stage.tier-3 { border-left-color: var(--blue); }
+ .stage.tier-4 { border-left-color: var(--green); background: #FAFFFD; }
+ .stage-head {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 0.5rem;
+ margin-bottom: 0.65rem;
+ }
+ .badge {
+ display: inline-block;
+ font-size: 0.72rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ padding: 0.18rem 0.55rem;
+ border-radius: 0.35rem;
+ background: var(--blue-light);
+ color: var(--blue);
+ }
+ .tier-1 .badge { background: #FEE2E2; color: var(--red); }
+ .tier-2 .badge { background: #FEF3C7; color: var(--amber); }
+ .tier-4 .badge { background: #D1FAE5; color: var(--green); }
+ .stage h2 {
+ margin: 0.2rem 0 0;
+ font-size: 1.08rem;
+ color: var(--navy-dark);
+ }
+ .tab-link {
+ font-size: 0.78rem;
+ font-weight: 700;
+ color: var(--blue);
+ text-decoration: none;
+ }
+ .tab-link:hover { text-decoration: underline; }
+ .cards-row {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+ gap: 0.8rem;
+ margin-top: 0.75rem;
+ }
+ .node {
+ background: var(--bg);
+ border: 1px solid #E2E8F0;
+ border-radius: 0.55rem;
+ padding: 0.85rem;
+ }
+ .node.danger { background: var(--red-bg); border-color: #FECACA; }
+ .node.warn { background: var(--amber-bg); border-color: #FDE68A; }
+ .node.safe { background: var(--green-bg); border-color: #A7F3D0; }
+ .node h3 {
+ margin: 0 0 0.35rem;
+ font-size: 0.92rem;
+ color: var(--navy);
+ }
+ .node.danger h3 { color: var(--red); }
+ .node.warn h3 { color: var(--amber); }
+ .node.safe h3 { color: var(--green); }
+ .node p {
+ margin: 0 0 0.45rem;
+ font-size: 0.84rem;
+ color: var(--slate);
+ }
+ .anchor-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.35rem;
+ margin-top: 0.4rem;
+ }
+ .chip {
+ display: inline-block;
+ font-size: 0.72rem;
+ font-weight: 700;
+ padding: 0.15rem 0.45rem;
+ border-radius: 0.3rem;
+ background: #FFFFFF;
+ border: 1px solid var(--border);
+ color: var(--navy);
+ text-decoration: none;
+ }
+ .chip:hover {
+ background: var(--blue-light);
+ border-color: var(--blue);
+ color: var(--blue);
+ }
+ .arrow {
+ text-align: center;
+ font-size: 1.25rem;
+ font-weight: 800;
+ color: var(--muted);
+ line-height: 1;
+ padding: 0.1rem 0;
+ }
+ .matrix-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-top: 4px solid var(--red);
+ border-radius: 0.75rem;
+ padding: 1.15rem;
+ margin-top: 1.4rem;
+ box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+ }
+ .matrix-head {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.75rem;
+ margin-bottom: 0.9rem;
+ }
+ .matrix-head h2 {
+ margin: 0;
+ font-size: 1.04rem;
+ color: var(--navy-dark);
+ }
+ .toolbar {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.9rem;
+ }
+ .filter-group {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.4rem;
+ }
+ .fbtn {
+ appearance: none;
+ border: 1px solid var(--border);
+ background: var(--bg);
+ color: var(--navy);
+ font-size: 0.76rem;
+ font-weight: 700;
+ padding: 0.38rem 0.7rem;
+ border-radius: 0.4rem;
+ cursor: pointer;
+ }
+ .fbtn:hover { background: var(--blue-light); border-color: var(--blue); }
+ .fbtn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+ .fbtn-print { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+ .fbtn-print:hover { background: #115E59; color: #FFFFFF; }
+ .table-wrap {
+ overflow-x: auto;
+ -webkit-overflow-scrolling: touch;
+ }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ font-size: 0.82rem;
+ }
+ th {
+ background: var(--navy);
+ color: #FFFFFF;
+ text-align: left;
+ padding: 0.65rem 0.7rem;
+ font-size: 0.74rem;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ white-space: nowrap;
+ }
+ td {
+ padding: 0.7rem;
+ border-bottom: 1px solid #E2E8F0;
+ vertical-align: top;
+ }
+ tr:nth-child(even) td { background: #F8FAFC; }
+ tr.hidden-row { display: none; }
+ .del-id {
+ font-weight: 800;
+ color: var(--red);
+ white-space: nowrap;
+ }
+ .ctrl-title {
+ font-weight: 700;
+ color: var(--navy-dark);
+ display: block;
+ margin-bottom: 0.15rem;
+ }
+ .ctrl-actor {
+ font-size: 0.75rem;
+ color: var(--muted);
+ }
+ .mag-pill {
+ display: inline-block;
+ font-size: 0.73rem;
+ font-weight: 800;
+ color: var(--navy-dark);
+ background: #F1F5F9;
+ border: 1px solid var(--border);
+ padding: 0.15rem 0.45rem;
+ border-radius: 0.3rem;
+ }
+ a.src-link {
+ color: var(--blue);
+ font-weight: 700;
+ text-decoration: none;
+ white-space: nowrap;
+ }
+ a.src-link:hover { text-decoration: underline; }
+ .remedy-box {
+ margin-top: 1.4rem;
+ background: var(--green-bg);
+ border: 1px solid #A7F3D0;
+ border-left: 5px solid var(--green);
+ border-radius: 0.75rem;
+ padding: 1.05rem 1.15rem;
+ }
+ .remedy-box h2 {
+ margin: 0 0 0.45rem;
+ font-size: 1rem;
+ color: var(--green);
+ }
+ .remedy-box ul {
+ margin: 0.3rem 0 0;
+ padding-left: 1.2rem;
+ font-size: 0.86rem;
+ color: var(--navy-dark);
+ }
+ .remedy-box li { margin-bottom: 0.35rem; }
+ .note-box {
+ margin-top: 1rem;
+ background: #FFFFFF;
+ border: 1px solid var(--border);
+ border-radius: 0.65rem;
+ padding: 0.85rem 1rem;
+ font-size: 0.8rem;
+ color: var(--slate);
+ }
+ footer {
+ background: var(--navy-dark);
+ color: #CBD5E1;
+ border-top: 2px solid #DC2626;
+ padding: 1.2rem 1rem;
+ font-size: 0.78rem;
+ }
+ footer strong { color: #FFFFFF; }
+ footer a { color: #93C5FD; text-decoration: none; font-weight: 600; }
+ footer a:hover { text-decoration: underline; }
+ @media (max-width: 680px) {
+ header { padding: 1.05rem 0.75rem; }
+ .wrap, main.wrap { padding-left: 0.75rem; padding-right: 0.75rem; }
+ h1 { font-size: 1.22rem; }
+ .kicker { padding-right: 0; }
+ .close-back-btn { top: 0.5rem; right: 0.5rem; padding: 0.35rem 0.65rem; font-size: 0.75rem; }
+ }
+ @media print {
+ body { background: #FFFFFF; }
+ .toolbar, .nav-bar, .close-back-btn { display: none !important; }
+ .watermark-layer { opacity: 0.08; }
+ .stage, .kpi, .matrix-card, .remedy-box { break-inside: avoid; box-shadow: none; }
+ .btn { border: 1px solid #94A3B8; color: #0F172A; background: #F8FAFC; }
+ }
+</style>
+</head>
+<body>
+
+<div class="watermark-layer" aria-hidden="true">
+ <div class="watermark-text">THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+ <div class="watermark-text">THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+ <div class="watermark-text">THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+</div>
+
+<button type="button" class="close-back-btn" onclick="handleCloseBack()" aria-label="Close or go back to portal">Close / Back &times;</button>
+
+<div class="ip-banner">
+ <strong>&copy; 2026 Coco Chanel Turner | The Wabasha Group LLC</strong> &mdash; Original Analytical Compilation &amp; Visual Architecture. All Rights Reserved.
+</div>
+
+<header>
+ <div class="wrap">
+ <div class="kicker">Chart 03 &bull; Part 1: DOJ/FBI Forensic Stack (DEL-01 to DEL-17)</div>
+ <h1>DOJ EFTA Deletions, Byte Alterations &amp; Forensic Gaps Audit (2026)</h1>
+ <p class="sub">Verified 67,784 HTTP 404 Removals, 23,989 Silent Byte Edits, NARA Server Probe UD-2025-0040, 10.5 TB LTO-6 Backlog, Subpoena Collapse &amp; Article III Remedies</p>
+ <div class="nav-bar">
+ <a class="btn btn-primary" href="https://epsteinevidence.netlify.app" target="_blank" rel="noopener noreferrer">Open Live Oversight Portal &#8599;</a>
+ <a class="btn btn-outline" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener noreferrer">DOJ Removal Audit &#8599;</a>
+ <a class="btn btn-outline" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener noreferrer">Pub. L. 119-38 (EFTA) &#8599;</a>
+ <a class="btn btn-outline" href="https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf" target="_blank" rel="noopener noreferrer">D.C. Cir. Order (26-5299) &#8599;</a>
+ <button class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+ </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="kpi-strip">
+ <div class="kpi alert">
+ <div class="kpi-val">67,784 / 23,989</div>
+ <div class="kpi-lbl">Silent HTTP 404 Removals &amp; Byte-Size PDF Modifications</div>
+ </div>
+ <div class="kpi alert">
+ <div class="kpi-val">UD-2025-0040</div>
+ <div class="kpi-lbl">NARA Unauthorized FBI Server-Destruction Inquiry (Apr. 1, 2025)</div>
+ </div>
+ <div class="kpi warn">
+ <div class="kpi-val">48.2% / 10.5 TB</div>
+ <div class="kpi-lbl">Unreturned Grand Jury Subpoenas &amp; 0%-Reviewed LTO-6 Tapes</div>
+ </div>
+ <div class="kpi warn">
+ <div class="kpi-val">251 Days Late</div>
+ <div class="kpi-lbl">91 FR 55356 Non-Searchable Bitmap Notice (0 Bates Entries)</div>
+ </div>
+ </div>
+
+ <div class="sec-title">Four-Stage Forensic Anomaly, Spoliation &amp; Appellate Audit Architecture (DEL-01 &rarr; DEL-17)</div>
+
+ <div class="pipeline">
+ <section class="stage tier-1">
+ <div class="stage-head">
+ <div>
+ <span class="badge">Stage 1 &bull; Portal Attrition &amp; Physical Spoliation (DEL-01 to DEL-05)</span>
+ <h2>Silent Corpus Removals, Byte-Length Edits, NARA Server Probe &amp; Destroyed MCC Tapes</h2>
+ </div>
+ <a class="tab-link" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener noreferrer">Open DOJ Removal Audit &#8599;</a>
+ </div>
+ <div class="cards-row">
+ <div class="node danger">
+ <h3>DEL-01 &amp; DEL-02: 67,784 404s &amp; 23,989 Byte Edits</h3>
+ <p>Post-publication deletion of <strong>67,784 HTTP 404</strong> PDFs (~64,259 genuine; 97% in Data Set 9, incl. BOP TRUINTEL EFTA00053963, Form 583 EFTA00120010, death file EFTA00132208) plus <strong>23,989 silent byte-size modifications</strong> with zero version history or Federal Register notice.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener noreferrer">DOJ Removal Audit &#8599;</a>
+ <span class="chip">72-Hr SHA-256 Lock</span>
+ </div>
+ </div>
+ <div class="node danger">
+ <h3>DEL-03: NARA Server-Destruction Inquiry (UD-2025-0040)</h3>
+ <p>Formal National Archives unauthorized-disposition inquiry opened April 1, 2025 probing alleged wiping/destruction of FBI servers holding Epstein records&mdash;triggering mandatory disclosure under EFTA &sect; 2(a)(8) and 44 U.S.C. &sect; 3106 Archivist recovery.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://epsteinexposed.com/documents/efta-efta00172146" target="_blank" rel="noopener noreferrer">EFTA00172146 (NARA) &#8599;</a>
+ <span class="chip">44 U.S.C. &sect; 3106</span>
+ </div>
+ </div>
+ <div class="node danger">
+ <h3>DEL-04 &amp; DEL-05: Destroyed MCC LTO-6 Tapes &amp; DVR 2 Failure</h3>
+ <p>Two MCC death-file LTO-6 master tapes (90A-NY-3151227 1B60 / NYC033797) authorized for destruction 06/25/2024 with retroactive 08/26/2024 AUSA concurrence, paired with MCC SHU DVR 2 failure (Aug. 8&ndash;10, 2019) and overwritten July 23, 2019 cell footage.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://assets1.cbsnewsstatic.com/hub/hub/cms/prod_cms_alt/file/2026/02/12/f73711e3-52a5-4531-ace0-6be498b06fa2/efta00131726-pg_474_482.pdf" target="_blank" rel="noopener noreferrer">CBS 1B60 EC &#8599;</a>
+ <a class="chip" href="https://epstein-docs.github.io/document/64/" target="_blank" rel="noopener noreferrer">Noel &amp; Thomas Dkt. 64 &#8599;</a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <div class="arrow" aria-hidden="true">&darr;</div>
+
+ <section class="stage tier-2">
+ <div class="stage-head">
+ <div>
+ <span class="badge">Stage 2 &bull; Redaction Defects &amp; Survivor PII Exposure (DEL-06 to DEL-08)</span>
+ <h2>43/47 Survivor Exposure, Apple Mail PLIST Leaks &amp; 616,233 bad_overlay Separation</h2>
+ </div>
+ <a class="tab-link" href="https://pdfa.org/is-the-epstein-pdf-redaction-failure-real/" target="_blank" rel="noopener noreferrer">Open PDF Association Audit &#8599;</a>
+ </div>
+ <div class="cards-row">
+ <div class="node danger">
+ <h3>DEL-06: 43/47 Survivors Exposed vs. Unproven Redactions</h3>
+ <p>Failed to screen against the 350-victim counsel list&mdash;exposing <strong>43 of 47 tested survivors</strong> (incl. 24+ minors)&mdash;while lacking victim proof for 3 of 10 sampled associate redactions (EFTA01187999, 02504630, 01022356).</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://www.wisdoj.gov/PressReleases/press-release-epstein-files.pdf" target="_blank" rel="noopener noreferrer">WisDOJ 15-AG Release &#8599;</a>
+ <span class="chip">Rule 53 PII Firewall</span>
+ </div>
+ </div>
+ <div class="node warn">
+ <h3>DEL-07: Apple Mail .emlx PLIST &amp; Unflattened PDFs</h3>
+ <p>OmniPage CSDK 21.1 / <code>pypdf</code> pipeline blacked out top visual email headers while leaving raw XML PLIST footers unsanitized in <strong>51 PDFs</strong>, alongside <strong>285 unflattened annotations</strong> and <strong>8 Dec. 2025 copy-paste leaks</strong>.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://pdfa.org/is-the-epstein-pdf-redaction-failure-real/" target="_blank" rel="noopener noreferrer">PDF Association Study &#8599;</a>
+ <span class="chip">EFTA02648868</span>
+ </div>
+ </div>
+ <div class="node">
+ <h3>DEL-08: 616,233 bad_overlay Flags (~98% Bleed / ~2% Leak)</h3>
+ <p>Audit of 1,808,915 visual redactions proved ~98% of <code>bad_overlay</code> hits are benign Tr=3 OCR edge bleed over baked pixels, isolating ~2% (~12,325) genuine sibling/vector leaks for targeted remediation.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://github.com/rhowardstone/Epstein-research" target="_blank" rel="noopener noreferrer">GitHub Redaction Audit &#8599;</a>
+ <span class="chip">1,808,915 Audited</span>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <div class="arrow" aria-hidden="true">&darr;</div>
+
+ <section class="stage tier-3">
+ <div class="stage-head">
+ <div>
+ <span class="badge">Stage 3 &bull; Withheld Evidence, Subpoena Collapse &amp; Custody Gaps (DEL-09 to DEL-15)</span>
+ <h2>Jencks 3500/3501 Notes, 48.2% Missing Subpoenas, 10.5 TB Backlog, 1B147&ndash;148 &amp; Valuables</h2>
+ </div>
+ <a class="tab-link" href="https://github.com/rhowardstone/Epstein-research/blob/main/pqg_lines_of_investigation/03_TECH_COMPANY_GAPS.md" target="_blank" rel="noopener noreferrer">Open Tech Subpoena Audit &#8599;</a>
+ </div>
+ <div class="cards-row">
+ <div class="node warn">
+ <h3>DEL-09 &amp; DEL-10: 3500/3501 Notes &amp; Subpoena Collapse</h3>
+ <p><strong>DEL-09:</strong> 37 pages of handwritten FBI victim notes (Serial 3501.045; 3 of 4 sets <em>in camera</em>, 4th set EFTA02858495 omitted) withheld as &ldquo;duplicative.&rdquo; <strong>DEL-10:</strong> <strong>48.2% (~124 of 257)</strong> Grand Jury subpoenas missing returns&mdash;incl. 16/21 tech subpoenas, 0/6 MCC subpoenas, and a 524-day gap.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/40e7kyhs1n/" target="_blank" rel="noopener noreferrer">PlainSite ECF No. 59 &#8599;</a>
+ <a class="chip" href="https://github.com/rhowardstone/Epstein-research/blob/main/pqg_lines_of_investigation/03_TECH_COMPANY_GAPS.md" target="_blank" rel="noopener noreferrer">Tech Subpoena Gaps &#8599;</a>
+ </div>
+ </div>
+ <div class="node danger">
+ <h3>DEL-11 &amp; DEL-12: 10.5 TB Backlog &amp; Unlisted 1B147&ndash;148</h3>
+ <p><strong>DEL-11:</strong> 10.5 TB LTO-6 (0% reviewed), 16 unexamined 2005 EnCase DVD-Rs, ~50+ Book 17 discs, 6 PCs, and unimaged 1B39 USB. <strong>DEL-12:</strong> Sept. 18, 2025 email proves 1B147 &amp; 1B148 exist beyond the 152-item list (153 sealed items) with zero Series 1D ELSUR or 1E rows published.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00015823.pdf" target="_blank" rel="noopener noreferrer">EFTA00015823 &#8599;</a>
+ <a class="chip" href="https://epsteinexposed.com/documents/efta-01660646" target="_blank" rel="noopener noreferrer">EFTA01660646 &#8599;</a>
+ </div>
+ </div>
+ <div class="node">
+ <h3>DEL-13 to DEL-15: Valuables, Box Attrition &amp; 55.3 KB Stubs</h3>
+ <p><strong>DEL-13:</strong> $21,515 cash &amp; passport left FBI Records Div. 03/25/2025 with no return FD-192; &gt;$70k/48-diamond July 2019 safe seizure unreconciled. <strong>DEL-14:</strong> Portal hits dropped 406&rarr;404; Maxwell lists flag &ldquo;Missing from Assigned Box&rdquo; + Title III wiretap gaps. <strong>DEL-15:</strong> 37/94 SITREP noise hits + 15+ 55,354-byte HTML gate stubs.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00014493.pdf" target="_blank" rel="noopener noreferrer">EFTA00014493 &#8599;</a>
+ <a class="chip" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00173773.pdf" target="_blank" rel="noopener noreferrer">EFTA00173773 &#8599;</a>
+ <a class="chip" href="https://epsteinexposed.com/documents/efta-efta01660803" target="_blank" rel="noopener noreferrer">EFTA01660803 &#8599;</a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <div class="arrow" aria-hidden="true">&darr;</div>
+
+ <section class="stage tier-4">
+ <div class="stage-head">
+ <div>
+ <span class="badge">Stage 4 &bull; Statutory Non-Compliance &amp; Appellate Enforcement (DEL-16 to DEL-17)</span>
+ <h2>251-Day Late Bitmap Federal Register Notice &amp; D.C. Circuit Per Curiam Stay Denial</h2>
+ </div>
+ <a class="tab-link" style="color:var(--green);" href="https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf" target="_blank" rel="noopener noreferrer">Open D.C. Cir. Order (26-5299) &#8599;</a>
+ </div>
+ <div class="cards-row">
+ <div class="node warn">
+ <h3>DEL-16: 91 FR 55356 (251 Days Late, 0 Bates Entries)</h3>
+ <p>Published Aug. 27, 2026&mdash;251 days past the Dec. 19, 2025 statutory deadline&mdash;by pasting non-searchable bitmap images of a 4-paragraph summary with zero Bates redaction justifications, warranting APA &sect; 706(2)(A) vacatur.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://www.federalregister.gov/documents/2026/08/27/2026-17533/report-under-public-law-119-38" target="_blank" rel="noopener noreferrer">91 FR 55356 &#8599;</a>
+ <span class="chip">APA &sect; 706(2)(A)</span>
+ </div>
+ </div>
+ <div class="node safe">
+ <h3>DEL-17: D.C. Cir. Per Curiam Stay Denial (No. 26-5299)</h3>
+ <p>Oct. 28, 2026 unsigned &ldquo;by the court&rdquo; 3-judge appellate order denying DOJ's emergency stay pending appeal in <em>Phang v. Blanche</em>&mdash;leaving District Court EFTA production directives operative while appeal proceeds.</p>
+ <div class="anchor-row">
+ <a class="chip" href="https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf" target="_blank" rel="noopener noreferrer">26-5299 Per Curiam PDF &#8599;</a>
+ <span class="chip">Stay Denied Oct. 28, 2026</span>
+ </div>
+ </div>
+ </div>
+ </section>
+ </div>
+
+ <section class="matrix-card" aria-label="Complete Deletions and Forensic Anomalies Ledger">
+ <div class="matrix-head">
+ <h2>Complete Deletions, Byte Alterations &amp; Forensic Anomalies Ledger (DEL-01 to DEL-17)</h2>
+ </div>
+ <div class="toolbar">
+ <div class="filter-group" role="group" aria-label="Filter forensic anomalies">
+ <button class="fbtn active" onclick="filterDEL('all', this)">All Anomalies (17)</button>
+ <button class="fbtn" onclick="filterDEL('spoliation', this)">Portal Attrition &amp; Spoliation (5)</button>
+ <button class="fbtn" onclick="filterDEL('redaction', this)">Redaction &amp; PII Defects (3)</button>
+ <button class="fbtn" onclick="filterDEL('custody', this)">Withholding, Subpoenas &amp; Custody (7)</button>
+ <button class="fbtn" onclick="filterDEL('court', this)">FR Notice &amp; Appellate (2)</button>
+ </div>
+ <button class="fbtn fbtn-print" onclick="window.print()">Print / Save PDF</button>
+ </div>
+ <div class="table-wrap">
+ <table id="del-table">
+ <thead>
+ <tr>
+ <th>ID</th>
+ <th>Anomaly &amp; Affected System</th>
+ <th>Verified Magnitude</th>
+ <th>Technical Mechanism &amp; Primary Proof</th>
+ <th>Statutory / Judicial Remedy</th>
+ <th>Primary Anchor</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr data-cat="spoliation">
+ <td class="del-id">DEL-01</td>
+ <td><span class="ctrl-title">Silent Post-Publication HTTP 404 Removals</span><span class="ctrl-actor">justice.gov/epstein (97% in Data Set 9)</span></td>
+ <td><span class="mag-pill">67,784 404s (~64,259 genuine)</span></td>
+ <td>Post-release deletion of published PDFs&mdash;incl. BOP TRUINTEL EFTA00053963, Form 583 EFTA00120010, death file EFTA00132208, Acosta fax EFTA00176111, &amp; 2,153-p. phone logs EFTA01242527.</td>
+ <td>72-hr SHA-256 hash lock, portal deletion log subpoena, &amp; EFTA &sect; 2(c)(2) enforcement.</td>
+ <td><a class="src-link" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener noreferrer">Removal Audit &#8599;</a></td>
+ </tr>
+ <tr data-cat="spoliation">
+ <td class="del-id">DEL-02</td>
+ <td><span class="ctrl-title">Silent Post-Publication Byte-Size Modifications</span><span class="ctrl-actor">justice.gov/epstein Published Corpus</span></td>
+ <td><span class="mag-pill">23,989 Altered PDFs</span></td>
+ <td>Retroactive replacement/modification of live EFTA PDFs altering byte lengths with zero version history or Federal Register log.</td>
+ <td>Out-of-band WORM compliance ledger &amp; native version-history production.</td>
+ <td><a class="src-link" href="https://epstein-data.com/reports/institutional/DOJ_DOCUMENT_REMOVAL_AUDIT.html" target="_blank" rel="noopener noreferrer">Removal Audit &#8599;</a></td>
+ </tr>
+ <tr data-cat="spoliation">
+ <td class="del-id">DEL-03</td>
+ <td><span class="ctrl-title">NARA Unauthorized Server-Destruction Inquiry</span><span class="ctrl-actor">FBI Epstein Server Infrastructure</span></td>
+ <td><span class="mag-pill">Case UD-2025-0040 (Apr. 1, 2025)</span></td>
+ <td>Formal National Archives unauthorized-disposition inquiry probing alleged wiping/destruction of FBI servers holding Epstein records.</td>
+ <td>Mandatory disclosure under EFTA &sect; 2(a)(8) &amp; 44 U.S.C. &sect; 3106 Archivist recovery.</td>
+ <td><a class="src-link" href="https://epsteinexposed.com/documents/efta-efta00172146" target="_blank" rel="noopener noreferrer">EFTA00172146 &#8599;</a></td>
+ </tr>
+ <tr data-cat="spoliation">
+ <td class="del-id">DEL-04</td>
+ <td><span class="ctrl-title">Destruction of MCC Death-File LTO-6 Master Tapes</span><span class="ctrl-actor">90A-NY-3151227 Item 1B60 (NYC033797)</span></td>
+ <td><span class="mag-pill">2 Ultrium LTO-6 Master Tapes</span></td>
+ <td>Authorized for physical destruction 06/25/2024 (&ldquo;no longer pertinent&rdquo;) with retroactive 08/26/2024 AUSA concurrence.</td>
+ <td>Unredacted EFTA &sect; 2(a)(8)&ndash;(9) production of destruction certificates &amp; concurrence memos.</td>
+ <td><a class="src-link" href="https://assets1.cbsnewsstatic.com/hub/hub/cms/prod_cms_alt/file/2026/02/12/f73711e3-52a5-4531-ace0-6be498b06fa2/efta00131726-pg_474_482.pdf" target="_blank" rel="noopener noreferrer">CBS 1B60 EC &#8599;</a></td>
+ </tr>
+ <tr data-cat="spoliation">
+ <td class="del-id">DEL-05</td>
+ <td><span class="ctrl-title">MCC SHU DVR 2 Failure &amp; Tartaglione Video Deletion</span><span class="ctrl-actor">MCC NiceVision Surveillance System</span></td>
+ <td><span class="mag-pill">Aug. 8&ndash;10 &amp; July 23, 2019 Footage</span></td>
+ <td>DVR 2 hard-drive failure left unreplaced before Aug. 10, 2019 death; July 23 cell video overwritten via &ldquo;preservation error.&rdquo;</td>
+ <td>Full EFTA &sect; 2(a)(9) detention/death technical log disclosure.</td>
+ <td><a class="src-link" href="https://epstein-docs.github.io/document/64/" target="_blank" rel="noopener noreferrer">Dkt. 64 &#8599;</a></td>
+ </tr>
+ <tr data-cat="redaction">
+ <td class="del-id">DEL-06</td>
+ <td><span class="ctrl-title">Survivor PII Exposure vs. Unproven Associate Redactions</span><span class="ctrl-actor">Published EFTA Datasets &amp; PI Sample</span></td>
+ <td><span class="mag-pill">43/47 Survivors; 3/10 Unproven</span></td>
+ <td>Failed to screen against 350-victim list (exposing 43/47 tested survivors incl. 24+ minors) while lacking victim proof for EFTA01187999, 02504630, 01022356.</td>
+ <td>Rule 53 Special Master clean-room PII firewall &amp; REDACT Act statutory damages.</td>
+ <td><a class="src-link" href="https://www.wisdoj.gov/PressReleases/press-release-epstein-files.pdf" target="_blank" rel="noopener noreferrer">WisDOJ PDF &#8599;</a></td>
+ </tr>
+ <tr data-cat="redaction">
+ <td class="del-id">DEL-07</td>
+ <td><span class="ctrl-title">Apple Mail .emlx PLIST Leaks &amp; Unflattened PDFs</span><span class="ctrl-actor">OmniPage CSDK 21.1 / pypdf Pipeline</span></td>
+ <td><span class="mag-pill">51 PLIST; 285 Annot.; 8 Copy-Paste</span></td>
+ <td>Redacted top visual email headers while leaving raw XML PLIST footers at bottom; left 8 Dec. 2025 PDFs copy-pasteable.</td>
+ <td>Proper metadata stripping paired with verified statutory redaction review.</td>
+ <td><a class="src-link" href="https://pdfa.org/is-the-epstein-pdf-redaction-failure-real/" target="_blank" rel="noopener noreferrer">PDF Assoc. &#8599;</a></td>
+ </tr>
+ <tr data-cat="redaction">
+ <td class="del-id">DEL-08</td>
+ <td><span class="ctrl-title">OCR Bounding-Box Bleed vs. True Overlay Leaks</span><span class="ctrl-actor">1,808,915 Audited Visual Redactions</span></td>
+ <td><span class="mag-pill">616,233 Flags (~98% Bleed / ~2% Leak)</span></td>
+ <td>Tr=3 OCR word boxes slightly overlap baked black bitmap edges (~98% non-liftable noise) alongside ~2% (~12,325) genuine sibling/vector leaks.</td>
+ <td>Forensic separation of benign OCR bleed from true unflattened/duplicate leaks.</td>
+ <td><a class="src-link" href="https://github.com/rhowardstone/Epstein-research" target="_blank" rel="noopener noreferrer">GitHub Audit &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-09</td>
+ <td><span class="ctrl-title">Withheld 3500/3501 (Jencks Material) Handwritten FBI Victim Notes</span><span class="ctrl-actor">FBI Serial 3501.045 (-002, -004, -006, 02858495)</span></td>
+ <td><span class="mag-pill">37 Pages (3 of 4 Sets In Camera)</span></td>
+ <td>Withheld raw handwritten agent interview notes (federal 3500/3501 Jencks Act witness-statement material) as &ldquo;duplicative&rdquo; despite publishing ~100 other note sets; omitted 4th set EFTA02858495.</td>
+ <td>Compelled production per ECF Nos. 59 &amp; 64 (pending USCA No. 26-5389).</td>
+ <td><a class="src-link" href="https://www.plainsite.org/courts/district-of-columbia-district-court/phang-v-blanche/5yuf9vjim/40e7kyhs1n/" target="_blank" rel="noopener noreferrer">ECF No. 59 &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-10</td>
+ <td><span class="ctrl-title">Grand Jury Subpoena Return Collapse &amp; 524-Day Gap</span><span class="ctrl-actor">257 Grand Jury Subpoenas (2,018 Clauses)</span></td>
+ <td><span class="mag-pill">48.2% (~124) Missing; 16/21 Tech; 0/6 MCC</span></td>
+ <td>Zero identifiable corpus returns for 16 of 21 tech subpoenas (Google, Meta, Amazon, Apple) and 0 of 6 MCC subpoenas, plus 524-day gap (07/2017&ndash;12/2018).</td>
+ <td>Subpoena-to-return reconciliation ledger under Court/Congressional compulsion.</td>
+ <td><a class="src-link" href="https://github.com/rhowardstone/Epstein-research/blob/main/pqg_lines_of_investigation/03_TECH_COMPANY_GAPS.md" target="_blank" rel="noopener noreferrer">Subpoena Gaps &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-11</td>
+ <td><span class="ctrl-title">Stalled 10.5 TB LTO-6 &amp; Unexamined Optical/PC Media</span><span class="ctrl-actor">WFO CART, SDNY &amp; Book 17 Holdings</span></td>
+ <td><span class="mag-pill">10.5 TB (0%); 16 DVDs; ~50+ Discs; 6 PCs</span></td>
+ <td>1B144/1B145 stalled at 0% review; 16 Verbatim 2005 EnCase DVD-Rs never examined; ~50+ Book 17 discs unscanned; 1B39 USB absent from SAN.</td>
+ <td>TS/SCI Rule 53 Special Master forensic extraction &amp; USMS Court-Registry escrow.</td>
+ <td><a class="src-link" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00015823.pdf" target="_blank" rel="noopener noreferrer">EFTA00015823 &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-12</td>
+ <td><span class="ctrl-title">Unlisted 1B147&ndash;1B148, 153 Sealed Items &amp; Zero 1D/1E</span><span class="ctrl-actor">50D-NY-3027571 Master Inventory</span></td>
+ <td><span class="mag-pill">1B147&ndash;148 Unlisted; 153 Sealed; 0 1D/1E</span></td>
+ <td>Sept. 18, 2025 email proves 1B147 &amp; 1B148 exist beyond 152-item list; zero Series 1D ELSUR or header-listed Series 1E items published.</td>
+ <td>Complete 6-file crosswalk &amp; itemized EFTA &sect; 2(a)(1) / &sect; 2(c) accounting.</td>
+ <td><a class="src-link" href="https://epsteinexposed.com/documents/efta-01660646" target="_blank" rel="noopener noreferrer">EFTA01660646 &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-13</td>
+ <td><span class="ctrl-title">Post-March 25, 2025 Valuables &amp; July 2019 Safe Gap</span><span class="ctrl-actor">Items 1B76, 1B77, 1B79 &amp; Safe Seizure</span></td>
+ <td><span class="mag-pill">$21,515 Unlogged + &gt;$48,485 &amp; 48 Diamonds</span></td>
+ <td>1B76 passport &amp; $21,515 cash left FBI Records Div. 03/25/2025 without public FD-192 return receipt; &gt;$70k July 2019 safe seizure unreconciled.</td>
+ <td>Sworn 28 U.S.C. &sect; 1746 vault &amp; depository accounting.</td>
+ <td><a class="src-link" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00014493.pdf" target="_blank" rel="noopener noreferrer">EFTA00014493 &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-14</td>
+ <td><span class="ctrl-title">Portal Hit Attrition, Missing Boxes &amp; Wiretap Gap</span><span class="ctrl-actor">justice.gov Search, Maxwell Lists &amp; ELSUR</span></td>
+ <td><span class="mag-pill">406 &rarr; 404 Hits; Missing Box; Wiretap Gap</span></td>
+ <td>Live &ldquo;3027571 Serial&rdquo; search count dropped 406 to 404; Maxwell lists flag &ldquo;Missing from Assigned Box&rdquo;; 20-CRIM-1811430 lacked mandatory wiretap report data.</td>
+ <td>Audit of portal index deletions, U-Haul box barcodes, &amp; Title III 18 U.S.C. &sect; 2518 logs.</td>
+ <td><a class="src-link" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA00173773.pdf" target="_blank" rel="noopener noreferrer">EFTA00173773 &#8599;</a></td>
+ </tr>
+ <tr data-cat="custody">
+ <td class="del-id">DEL-15</td>
+ <td><span class="ctrl-title">94-Hit SITREP Search Dilution &amp; 55.3 KB Gate Stubs</span><span class="ctrl-actor">DOJ Portal Search &amp; Archival Captures</span></td>
+ <td><span class="mag-pill">37/94 Noise; 15+ 55,354-Byte Stubs</span></td>
+ <td>37 routine NYFO &ldquo;Color of the Day&rdquo; bulletins diluted ~57 real Epstein Sitreps; 18+ gate turned cold PDF downloads into 55,354-byte HTML stubs.</td>
+ <td>Separated substantive Sitreps &amp; enforced &gt;56 KB authentic PDF verification.</td>
+ <td><a class="src-link" href="https://epsteinexposed.com/documents/efta-efta01660803" target="_blank" rel="noopener noreferrer">EFTA01660803 &#8599;</a></td>
+ </tr>
+ <tr data-cat="court">
+ <td class="del-id">DEL-16</td>
+ <td><span class="ctrl-title">251-Day Late Non-Searchable Federal Register Notice</span><span class="ctrl-actor">91 FR 55356 (Doc. 2026-17533, Aug. 27, 2026)</span></td>
+ <td><span class="mag-pill">251 Days Late; 0 Bates Entries</span></td>
+ <td>Published 251 days past Dec. 19, 2025 deadline by pasting non-searchable bitmap images of a 4-paragraph summary with zero Bates justifications.</td>
+ <td>APA &sect; 706(2)(A) vacatur of boilerplate notice &amp; itemized &sect; 2(c)(2) log.</td>
+ <td><a class="src-link" href="https://www.federalregister.gov/documents/2026/08/27/2026-17533/report-under-public-law-119-38" target="_blank" rel="noopener noreferrer">91 FR 55356 &#8599;</a></td>
+ </tr>
+ <tr data-cat="court">
+ <td class="del-id">DEL-17</td>
+ <td><span class="ctrl-title">Per Curiam Appellate Order (D.C. Cir. No. 26-5299)</span><span class="ctrl-actor">U.S. Court of Appeals for the D.C. Circuit (3-Judge Panel)</span></td>
+ <td><span class="mag-pill">Oct. 28, 2026 Stay Denial</span></td>
+ <td>Unsigned &ldquo;by the court&rdquo; appellate order issued collectively by the panel without a single named author; denied DOJ's emergency stay pending appeal in <em>Phang v. Blanche</em>.</td>
+ <td>Leaves District Court EFTA production directives operative while appeal proceeds.</td>
+ <td><a class="src-link" href="https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf" target="_blank" rel="noopener noreferrer">26-5299 Order &#8599;</a></td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <div class="remedy-box">
+ <h2>Statutory &amp; Article III Preservation Remedies</h2>
+ <ul>
+ <li><strong>Cryptographic &amp; Immutable Locks (DEL-01 to DEL-02):</strong> 72-hour SHA-256 hash lock across <code>justice.gov/epstein</code>, portal deletion-log subpoena, and out-of-band WORM compliance ledger with native version history.</li>
+ <li><strong>Archivist &amp; Spoliation Recovery (DEL-03 to DEL-05):</strong> Mandatory NARA Case UD-2025-0040 disclosures under EFTA &sect; 2(a)(8) &amp; 44 U.S.C. &sect; 3106, plus unredacted MCC destruction certificates and detention technical logs (&sect; 2(a)(9)).</li>
+ <li><strong>Rule 53 Special Master &amp; Subpoena Reconciliation (DEL-06 to DEL-15):</strong> Clean-room PII firewall, TS/SCI forensic extraction of the 10.5 TB LTO-6 backlog &amp; unexamined optical media, subpoena-to-return reconciliation ledger, and sworn 28 U.S.C. &sect; 1746 valuables accounting.</li>
+ <li><strong>APA Vacatur &amp; Active Enforcement (DEL-16 to DEL-17):</strong> Vacate boilerplate 91 FR 55356 bitmap notice under APA &sect; 706(2)(A) and enforce operative District Court directives following D.C. Cir. No. 26-5299 stay denial.</li>
+ </ul>
+ </div>
+
+ <div class="note-box">
+ <strong>Source &amp; Verification Note:</strong> Every forensic anomaly, Bates number, and statutory anchor on this audit (DEL-01 through DEL-17) is grounded in verified public government records, federal court dockets, congressional filings, and independent forensic audits. All 17 primary-source hyperlinks resolve directly to live public official or preservation archive URLs. Live Portal: <a href="https://epsteinevidence.netlify.app" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:700;">epsteinevidence.netlify.app</a>.
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+ <strong>&copy; 2026 Coco Chanel Turner | The Wabasha Group LLC</strong> &mdash; Independent Policy &amp; Legislative Advisors (Updated December 11, 2026). Strictly independent non-practicing technical and primary-source research; not legal advice. &bull; Live Portal: <a href="https://epsteinevidence.netlify.app" target="_blank" rel="noopener noreferrer">epsteinevidence.netlify.app</a>
+ </div>
+</footer>
+
+<script>
+function handleCloseBack() {
+ if (window.history.length > 1) {
+ window.history.back();
+ } else {
+ window.close();
+ window.location.href = 'https://epsteinevidence.netlify.app';
+ }
+}
+
+function filterDEL(cat, btn) {
+ var rows = document.querySelectorAll('#del-table tbody tr');
+ rows.forEach(function(r) {
+ if (cat === 'all' || r.getAttribute('data-cat') === cat) {
+ r.classList.remove('hidden-row');
+ } else {
+ r.classList.add('hidden-row');
+ }
+ });
+ var btns = document.querySelectorAll('.filter-group .fbtn');
+ btns.forEach(function(b) { b.classList.remove('active'); });
+ if (btn) btn.classList.add('active');
+}
+</script>
+
+<section class="elsur-1d-1e-audit" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#0f2942;font-size:17px;">50D-NY-3027571 ELSUR (1D1–1D6), Series 1E Discrepancy &amp; Withheld FD-504a / Issuing-Judge Gap</h3>
+  <p style="margin:0 0 10px;font-size:13.5px;color:#334155;">
+    Primary-source reconciliation of the <a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">3-Page DOJ Phase 1 Evidence List (50D-NY-3027571)</a>,
+    the <a href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Miami 31E-MM-108062 ELSUR Shipment Record (July 8, 2013, Serial 251)</a>, and the
+    <a href="https://www.democracydefendersfund.org/wp-content/uploads/2026/09/FOIA-FBI-Responses-Epstein-Files_First-Tranche.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">FBI FOIA Delivery Log (First Tranche)</a>:
+  </p>
+  <ul style="margin:0 0 12px;padding-left:20px;font-size:13px;color:#1e293b;">
+    <li><strong>1D1 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> Overt non-custodial recorded interview (Aug. 13, 2019, Philadelphia) — no court warrant required.</li>
+    <li><strong>1D2 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18309</code>, Court Authorized Intercept, <code>Doc# 19-CRIM-29845156</code>, <code>Facility-917-520-3106</code>, <code>Disc# 671455</code>.</li>
+    <li><strong>1D3 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18727</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-81211</code>, <code>Facility-917-520-3106</code>, <code>Blu-Ray Disc# 694397</code>.</li>
+    <li><strong>1D4 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18399</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-21340</code>, <code>Facility-917-520-3106</code>, <code>Disc# 690612-R1</code>.</li>
+    <li><strong>1D5 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> July 2, 2020 FLIR aerial surveillance footage of Bradford, NH (SD card + Blu-ray) — no CRIM intercept docket listed.</li>
+    <li><strong>1D6 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 19236</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-1281832</code>, <code>Facility-917-520-3106</code>, <code>Blu-Ray Disc# 744655</code>.</li>
+  </ul>
+  <p style="margin:0 0 8px;font-size:13px;color:#1e293b;">
+    <strong>Miami 31E-MM-108062 &amp; FBI FOIA Turnover Confirmation:</strong> The <a href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Miami 31E-MM-108062 1D1 ELSUR shipment record (July 8, 2013, Serial 251)</a> documents prior Miami ELSUR holdings, and the <a href="https://www.democracydefendersfund.org/wp-content/uploads/2026/09/FOIA-FBI-Responses-Epstein-Files_First-Tranche.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">FBI FOIA delivery log</a> confirms <strong>4 CDs of 1D1–1D6</strong> and <strong>31E-MM-108062 1D1</strong> with cover sheets were turned over to DOJ.
+  </p>
+  <p style="margin:0;font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:6px;">
+    <strong>Withheld FD-504a / Issuing-Judge Gap &amp; Series 1E Discrepancy:</strong> While <code>19-CRIM</code> and <code>20-CRIM</code> prefixes match S.D.N.Y. criminal/magistrate numbering, neither the <strong>FD-504a cover sheets</strong> nor the underlying <code>19-CRIM</code> / <code>20-CRIM</code> orders (issuing judge or exact court header) are publicly released on the 3-page DOJ list. In addition, the <code>50D-NY-3027571</code> header lists <code>Type(s): 1B, 1D, 1E</code> with <strong>0 Series 1E rows</strong> in the 152-item log — indicating either a clerical header mislabel or an unexported sub-series.
+  </p>
+</section>
+
+
+<section class="ecf73-dec10-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#0f2942;font-size:17px;">Phang v. Blanche (1:26-cv-01417-EGS, D.D.C.) — DOJ Dec. 10, 2026 Status Report (ECF No. 73)</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    <strong>Primary Filing:</strong> <a href="https://www.pacermonitor.com/public/filings/DXVWU55A/PHANG_v_BLANCHE__dcdce-26-01417__0073.0.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">DOJ Status Report, ECF No. 73 (Dec. 10, 2026) &#8599;</a>, supported by <strong>CIO Shantrell Collier&rsquo;s declaration</strong>.
+  </p>
+  <ul style="margin:0;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>5,724 Foreign-Language Records:</strong> DOJ reports <strong>5,724 foreign-language Epstein records</strong> marked responsive with <strong>no anticipated publication date</strong>.</li>
+    <li><strong>Appellate Citation:</strong> Cites DOJ&rsquo;s <strong>Dec. 4, 2026 D.C. Circuit brief (No. 26-5299)</strong>.</li>
+    <li><strong>Next Status Report Requested:</strong> DOJ requests until <strong>January 11, 2027</strong> to submit its next status report.</li>
+  </ul>
+</section>
+
+</body>
+</html>

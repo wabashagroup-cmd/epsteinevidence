@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart 08A — Top 10 Unacknowledged / Unreconciled Evidence Items: Seizure to Current Resting Spot</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-mid: #1e3a5f;
+    --royal: #1d4ed8;
+    --royal-bg: #eff6ff;
+    --royal-border: #93c5fd;
+    --crimson: #b91c1c;
+    --crimson-bg: #fef2f2;
+    --crimson-border: #fca5a5;
+    --slate-dark: #334155;
+    --slate-mid: #475569;
+    --slate-light: #64748b;
+    --border: #cbd5e1;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: #1e293b;
+    line-height: 1.42;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Wabasha Group LLC IP Watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    align-items: center;
+    justify-items: center;
+    opacity: 0.065;
+  }
+  .watermark-text {
+    transform: rotate(-28deg);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    white-space: nowrap;
+    user-select: none;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px 30px;
+    box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 3px solid var(--navy);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .header-text h1 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+    margin-bottom: 4px;
+  }
+  .header-text p {
+    font-size: 0.86rem;
+    color: var(--slate-mid);
+    font-weight: 500;
+  }
+  .ip-badge {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .controls-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--slate-dark);
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--slate-dark);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover { background: #e2e8f0; }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  .print-btn {
+    margin-left: auto;
+    background: var(--navy);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .print-btn:hover { opacity: 0.9; }
+
+  /* Matrix Column Headers */
+  .matrix-headers {
+    display: grid;
+    grid-template-columns: 1.0fr 1.15fr 1.25fr 1.25fr;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .col-head {
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 9px 12px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .col-head.c1 { background: var(--navy); }
+  .col-head.c2 { background: var(--slate-dark); }
+  .col-head.c3 { background: var(--royal); }
+  .col-head.c4 { background: var(--crimson); }
+
+  /* Evidence Rows */
+  .evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .ev-row {
+    display: grid;
+    grid-template-columns: 1.0fr 1.15fr 1.25fr 1.25fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .ev-row.hidden { display: none; }
+
+  .cell {
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-size: 0.8rem;
+    line-height: 1.42;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cell-label {
+    display: none;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .cell.item {
+    background: #f1f5f9;
+    border: 1.5px solid #475569;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.83rem;
+  }
+  .cell.origin {
+    background: #f8fafc;
+    border: 1.5px solid #94a3b8;
+    color: #1e293b;
+  }
+  .cell.proc {
+    background: var(--royal-bg);
+    border: 1.5px solid var(--royal-border);
+    color: #1e3a8a;
+  }
+  .cell.status {
+    background: var(--crimson-bg);
+    border: 1.5px solid var(--crimson-border);
+    color: #7f1d1d;
+  }
+
+  /* Directional Flow Arrows on Desktop */
+  .cell.item::after,
+  .cell.origin::after,
+  .cell.proc::after {
+    content: "\25B6";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--slate-mid);
+    z-index: 2;
+  }
+
+  .status-head {
+    font-weight: 800;
+    color: var(--crimson);
+    margin-bottom: 2px;
+  }
+  .code-ref {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* Footer & Sources */
+  .footer {
+    border-top: 2px solid var(--border);
+    padding-top: 14px;
+    font-size: 0.74rem;
+    color: var(--slate-mid);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer strong { color: var(--navy); }
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .source-links a {
+    color: var(--royal);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dotted var(--royal);
+  }
+  .source-links a:hover { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .matrix-headers { display: none; }
+    .ev-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .cell::after { display: none; }
+    .cell-label { display: block; }
+    .cell.item .cell-label { color: var(--navy); }
+    .cell.origin .cell-label { color: var(--slate-dark); }
+    .cell.proc .cell-label { color: var(--royal); }
+    .cell.status .cell-label { color: var(--crimson); }
+  }
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .container { padding: 16px; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 10px; max-width: 100%; }
+    .controls { display: none; }
+    .watermark-layer { opacity: 0.08; }
+    .ev-row { break-inside: avoid; }
+  }
+
+  .ip-banner {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #334155;
+    text-align: center;
+    margin: -20px -20px 18px -20px;
+  }
+  .ip-banner strong { color: #93c5fd; }
+  .close-back-btn {
+    position: fixed;
+    top: 0.65rem;
+    right: 0.85rem;
+    z-index: 10000;
+    background: #ffffff;
+    color: #000000;
+    border: 1.5px solid #000000;
+    border-radius: 0.45rem;
+    padding: 0.4rem 0.82rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .close-back-btn:hover { background: #f1f5f9; color: #000000; }
+  .close-back-btn:focus-visible { outline: 2px solid #000000; outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .close-back-btn { top: 0.45rem; right: 0.5rem; padding: 0.3rem 0.6rem; font-size: 0.74rem; }
+  }
+  @media print {
+    .no-print, .close-back-btn { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+<button type="button" class="close-back-btn no-print" onclick="handleCloseBack()" aria-label="Close or go back">&times; Close / Back</button>
+<div class="ip-banner">
+  <strong>&copy; 2026 C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors</strong> &bull; Chart 08A (V4.0 Verified Text-Native HTML Master)
+</div>
+
+
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-text">&copy; 2026 C. Turner | The Wabasha Group LLC</div>
+  <div class="watermark-text">Independent Policy &amp; Legislative Advisors</div>
+  <div class="watermark-text">&copy; 2026 C. Turner | The Wabasha Group LLC</div>
+  <div class="watermark-text">Independent Policy &amp; Legislative Advisors</div>
+  <div class="watermark-text">&copy; 2026 C. Turner | The Wabasha Group LLC</div>
+  <div class="watermark-text">Independent Policy &amp; Legislative Advisors</div>
+  <div class="watermark-text">&copy; 2026 C. Turner | The Wabasha Group LLC</div>
+  <div class="watermark-text">Independent Policy &amp; Legislative Advisors</div>
+  <div class="watermark-text">&copy; 2026 C. Turner | The Wabasha Group LLC</div>
+  <div class="watermark-text">Independent Policy &amp; Legislative Advisors</div>
+  <div class="watermark-text">&copy; 2026 C. Turner | The Wabasha Group LLC</div>
+  <div class="watermark-text">Independent Policy &amp; Legislative Advisors</div>
+</div>
+
+<div class="container">
+  <header class="header">
+    <div class="header-text">
+      <h1>CHART 08A — TOP 10 UNACKNOWLEDGED / UNRECONCILED EVIDENCE ITEMS: SEIZURE &rarr; PROCESSING &rarr; CURRENT RESTING SPOT</h1>
+      <p>FBI Master File 50D-NY-3027571 &amp; Consolidated EFTA Corpus | Locations, Reviewers, Authorizations &amp; Verified Provenance (Dec. 4, 2026)</p>
+    </div>
+    <div class="ip-badge">The Wabasha Group LLC &bull; Watermarked HTML Master</div>
+  </header>
+
+  <div class="controls" role="region" aria-label="Evidence Filter Controls">
+    <span class="controls-label">Filter Status / Custody:</span>
+    <button class="filter-btn active" data-filter="all">Show All (10)</button>
+    <button class="filter-btn" data-filter="withheld">Withheld / Unlisted (4)</button>
+    <button class="filter-btn" data-filter="unreviewed">Unexamined / Unscanned (3)</button>
+    <button class="filter-btn" data-filter="unreconciled">Unreconciled / Missing Gap (3)</button>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="matrix-headers" aria-hidden="true">
+    <div class="col-head c1">Evidence Item &amp; ID</div>
+    <div class="col-head c2">1. Seizure / Origin &amp; Site</div>
+    <div class="col-head c3">2. Processing, Reviewer &amp; Auth</div>
+    <div class="col-head c4">3. Current Resting Spot &amp; Status</div>
+  </div>
+
+  <section class="evidence-list" id="evidenceList" aria-label="Top 10 Unacknowledged or Unreconciled Evidence Items">
+
+    <article class="ev-row" data-cat="withheld">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        1. Series 1E Holdings (50D-NY-3027571)
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Origin:</strong> Listed in filter header 'Type(s): 1B, 1D, 1E' (DOJ 3-p. List &amp; Sentinel <a class="code-ref" href="https://www.justice.gov/epstein/files/DataSet%2012/EFTA02730486.pdf" target="_blank" rel="noopener noreferrer">EFTA02730486</a>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>Reviewer/Auth:</strong> FBI NY / DOJ IMD; Omission authority [Undisclosed]. 0 rows itemized in public releases.
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: UNKNOWN / UNLISTED</div>
+        Withheld from public EFTA portal; 0 of N items acknowledged.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="unreviewed">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        2. 1B144 &amp; 1B145 10.5 TB LTO-6 Tapes (NYC032392 / 391)
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Collected:</strong> 05/25/2022 14:00<br>
+        <strong>Site:</strong> FBI NY / Bronx Warehouse (<span class="code-ref">EFTA02730741</span>; <span class="code-ref">EFTA01649116</span>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>03/10/25:</strong> WFO V St. ECR &rarr; WFO CART &amp; OTD (14.6 TB unpacked). Staff cut 34&rarr;4; 'requires new warrant' note.
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: FBI WFO CART / OTD</div>
+        Restored (100% / 83%) but 0% REVIEWED as of 03/31/25 (<span class="code-ref">EFTA01657136</span>).
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="withheld">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        3. Series 1D1–1D6 ELSUR Wiretaps &amp; FLIR (4-CD Set)
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Recorded:</strong> 08/13/19 – 07/02/20 (Arace, Facility 917-520-3106, Bradford NH FLIR; <a class="code-ref" href="https://www.justice.gov/epstein/files/DataSet%209/EFTA01257663.pdf" target="_blank" rel="noopener noreferrer">EFTA01257663</a> (Aug. 3, 2020 FD-1087 Collected Item Log, Boston Holding Office)).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>02/28/25:</strong> NY C-20 &rarr; WFO. <strong>03/25/25:</strong> OTD/STXU delivered 4 CDs to DOJ ODAG (FD-597); DCAP extract 04/01/25.
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: S.D.N.Y. (500 Pearl St.)</div>
+        Sealed originals + DOJ ODAG / DCAP 4-CD copies. 0 released publicly.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="withheld">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        4. Unlisted 1B147 &amp; 1B148 (Post-Trial Items &gt; 1B146 Cap)
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Origin:</strong> Post-trial 50D-NY items omitted from 3-p. list (153 sealed items in <span class="code-ref">EFTA01660622</span>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>09/18/25:</strong> FBI CART creating master &amp; derivative copies before EC to ship to D.C. (<span class="code-ref">EFTA01660646</span>; names red.).
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: UNDISCLOSED D.C. / FBI CART TRANSFER</div>
+        (post-09/18/25). Never itemized on public DOJ list.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="unreconciled">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        5. 1B76, 1B77 &amp; 1B79 Passport &amp; $21,515 USC Cash
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Collected:</strong> 07/11/2019 15:35<br>
+        <strong>Site:</strong> 9 E. 71st St. safe &rarr; 26 Fed. Plaza Vault (<span class="code-ref">EFTA00105622</span>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>02/27–28/25:</strong> Trucked to D.C. for AG Bondi 8 AM deadline; Serial 703 charge-out 03/25/25 (<a class="code-ref" href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer">DOJ 3-Page Evidence List</a> / <span class="code-ref">EFTA01730650</span>).
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: UNDISCLOSED POST-03/25/25</div>
+        (Inferred WFO/HQ safe). Zero public FD-192 return receipt.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="unreconciled">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        6. Unreconciled Safe Cash (~$48,485+), FX &amp; 48 Diamonds
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Seized:</strong> 07/06–07/2019<br>
+        <strong>Site:</strong> 9 E. 71st St. safe (&gt;$70k cash, FX, 48 diamonds; <span class="code-ref">EFTA01684300</span>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        Only $21,515 (1B77/79) &amp; 1B76 entered 50D-NY inventory. Disposition auth [Undisclosed in Public Record].
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: UNACCOUNTED FOR</div>
+        Zero published USMS Forfeiture Fund ledger or estate-return receipt.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="unreviewed">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        7. 16 Verbatim DVD-Rs ~2005 Palm Beach EnCase Image
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Origin:</strong> ~2005 Palm Beach EnCase computer image transferred into federal custody (<a class="code-ref" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00015823.pdf" target="_blank" rel="noopener noreferrer">EFTA00015823</a>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>04/09/21</strong> SDNY letter confirms federal authorities NEVER EXAMINED these 16 DVD-Rs. Auth: [Undisclosed].
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: FBI NY / SDNY ARCHIVE</div>
+        Unexamined &amp; unproduced in public EFTA library (Primary Verified).
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="unreviewed">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        8. FBI 'Book 17' 21 Unscanned Media Slips (EFTA00004800)
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Origin:</strong> Seized LSJ/boat/residence media catalog (98 pp.; 19 'NOT SCANNED' + 2 'CSAM NOT SCANNED').
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        Processed by FBI NY / IMD Winchester (Amentum/PAE R-12); media scanning withheld/skipped per slips.
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: FBI BRONX WAREHOUSE / WINCHESTER IMD PHYSICAL ARCHIVE</div>
+        ~50+ underlying discs unscanned.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="unreconciled">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        9. 1B39 (4 GB USB) &amp; 2021 'Missing from Assigned Box' Items
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Seized:</strong> 2019 NY warrants &rarr; FBI NY CART / Bronx Warehouse (2350 Lafayette Ave; <span class="code-ref">EFTA00105622</span>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>07/07/20</strong> CART email (<span class="code-ref">EFTA00157251</span> ref): 1B39 failed SAN imaging. 2021 SDNY emails log missing box items.
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: UNRECONCILED / GAP</div>
+        Absent from CART SAN; requires sworn FD-192 &amp; Winchester U-Haul crosswalk.
+      </div>
+    </article>
+
+    <article class="ev-row" data-cat="withheld">
+      <div class="cell item">
+        <span class="cell-label">Evidence Item &amp; ID</span>
+        10. ~124 Unreturned GJ Subpoenas (48.2%) &amp; Missing FD-302s
+      </div>
+      <div class="cell origin">
+        <span class="cell-label">1. Seizure / Origin &amp; Site</span>
+        <strong>Origin:</strong> 2019–2021 SDNY Grand Jury subpoenas (16/21 tech; 0/6 MCC) &amp; survivor FD-302s (<span class="code-ref">EFTA00082565</span>).
+      </div>
+      <div class="cell proc">
+        <span class="cell-label">2. Processing, Reviewer &amp; Auth</span>
+        <strong>2025–26</strong> DOJ/FBI review under DAG/AG Blanche ('in charge of release'); 24 FOIA codes &amp; Everlaw 5-tag cull.
+      </div>
+      <div class="cell status">
+        <span class="cell-label">3. Current Resting Spot &amp; Status</span>
+        <div class="status-head">Resting Spot: INTERNAL DOJ / FBI</div>
+        (Relativity / Sentinel / DOJ HQ). Exact missing 302 Bates [Unverified].
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    <div><strong>Provenance &amp; Safe-Halt Boundary:</strong> &copy; 2026 C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors (V4.0 Verified Edition &bull; Dec. 16, 2026). Strictly non-practicing research; not legal advice.</div>
+    <div><strong>Sources:</strong> Official 3-Page DOJ List, EFTA00172473, EFTA01657136, EFTA01649116, EFTA01660646, EFTA00015823, EFTA00004800, EFTA01730650, EFTA02730741, FBI Vault Parts 14–15, &amp; House Judiciary Oct. 21, 2026 Report.</div>
+    <div class="source-links">
+      <a href="https://www.justice.gov/epstein" target="_blank" rel="noopener noreferrer">DOJ EFTA Public Portal</a>
+      <a href="https://vault.fbi.gov/jeffrey-epstein" target="_blank" rel="noopener noreferrer">FBI Vault (Jeffrey Epstein Parts 14–15)</a>
+      <a href="https://judiciary.house.gov/" target="_blank" rel="noopener noreferrer">U.S. House Judiciary (Oct. 21, 2026 Report)</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function handleCloseBack() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.close();
+    window.location.href = 'https://epsteinevidence.netlify.app/';
+  }
+}
+
+  const buttons = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('.ev-row');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      rows.forEach(row => {
+        if (filter === 'all' || row.getAttribute('data-cat') === filter) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+<section class="elsur-1d-1e-audit" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#0f2942;font-size:17px;">50D-NY-3027571 ELSUR (1D1–1D6), Series 1E Discrepancy &amp; Withheld FD-504a / Issuing-Judge Gap</h3>
+  <p style="margin:0 0 10px;font-size:13.5px;color:#334155;">
+    Primary-source reconciliation of the <a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">3-Page DOJ Phase 1 Evidence List (50D-NY-3027571)</a>,
+    the <a href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Miami 31E-MM-108062 ELSUR Shipment Record (July 8, 2013, Serial 251)</a>, and the
+    <a href="https://www.democracydefendersfund.org/wp-content/uploads/2026/09/FOIA-FBI-Responses-Epstein-Files_First-Tranche.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">FBI FOIA Delivery Log (First Tranche)</a>:
+  </p>
+  <ul style="margin:0 0 12px;padding-left:20px;font-size:13px;color:#1e293b;">
+    <li><strong>1D1 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> Overt non-custodial recorded interview (Aug. 13, 2019, Philadelphia) — no court warrant required.</li>
+    <li><strong>1D2 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18309</code>, Court Authorized Intercept, <code>Doc# 19-CRIM-29845156</code>, <code>Facility-917-520-3106</code>, <code>Disc# 671455</code>.</li>
+    <li><strong>1D3 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18727</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-81211</code>, <code>Facility-917-520-3106</code>, <code>Blu-Ray Disc# 694397</code>.</li>
+    <li><strong>1D4 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 18399</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-21340</code>, <code>Facility-917-520-3106</code>, <code>Disc# 690612-R1</code>.</li>
+    <li><strong>1D5 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> July 2, 2020 FLIR aerial surveillance footage of Bradford, NH (SD card + Blu-ray) — no CRIM intercept docket listed.</li>
+    <li><strong>1D6 (<a href="https://www.justice.gov/ag/media/1391271/dl?inline" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">50D-NY-3027571</a>):</strong> <code>NY-ERF# 19236</code>, Court Authorized Intercept, <code>Doc# 20-CRIM-1281832</code>, <code>Facility-917-520-3106</code>, <code>Blu-Ray Disc# 744655</code>.</li>
+  </ul>
+  <p style="margin:0 0 8px;font-size:13px;color:#1e293b;">
+    <strong>Miami 31E-MM-108062 &amp; FBI FOIA Turnover Confirmation:</strong> The <a href="https://docs.house.gov/meetings/JU/JU00/20260211/118951/HHRG-119-JU00-20260211-SD050.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">Miami 31E-MM-108062 1D1 ELSUR shipment record (July 8, 2013, Serial 251)</a> documents prior Miami ELSUR holdings, and the <a href="https://www.democracydefendersfund.org/wp-content/uploads/2026/09/FOIA-FBI-Responses-Epstein-Files_First-Tranche.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">FBI FOIA delivery log</a> confirms <strong>4 CDs of 1D1–1D6</strong> and <strong>31E-MM-108062 1D1</strong> with cover sheets were turned over to DOJ.
+  </p>
+  <p style="margin:0;font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:6px;">
+    <strong>Withheld FD-504a / Issuing-Judge Gap &amp; Series 1E Discrepancy:</strong> While <code>19-CRIM</code> and <code>20-CRIM</code> prefixes match S.D.N.Y. criminal/magistrate numbering, neither the <strong>FD-504a cover sheets</strong> nor the underlying <code>19-CRIM</code> / <code>20-CRIM</code> orders (issuing judge or exact court header) are publicly released on the 3-page DOJ list. In addition, the <code>50D-NY-3027571</code> header lists <code>Type(s): 1B, 1D, 1E</code> with <strong>0 Series 1E rows</strong> in the 152-item log — indicating either a clerical header mislabel or an unexported sub-series.
+  </p>
+</section>
+
+</body>
+</html>

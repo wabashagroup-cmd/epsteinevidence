@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart 09 — Post-EFTA Federal Court Unsealing &amp; Protective Order Modification Register (2025–2026)</title>
+<style>
+ :root {
+ --navy: #0f2942;
+ --navy-mid: #1b365d;
+ --navy-dark: #0f172a;
+ --blue: #1d4ed8;
+ --blue-light: #eff6ff;
+ --blue-border: #93c5fd;
+ --teal: #0f766e;
+ --teal-bg: #f0fdfa;
+ --teal-border: #99f6e4;
+ --green: #047857;
+ --green-bg: #ecfdf5;
+ --green-border: #a7f3d0;
+ --amber: #b45309;
+ --amber-bg: #fffbeb;
+ --amber-border: #fcd34d;
+ --red: #b91c1c;
+ --red-bg: #fef2f2;
+ --red-border: #fca5a5;
+ --slate: #334155;
+ --muted: #64748b;
+ --bg: #f8fafc;
+ --card: #ffffff;
+ --border: #cbd5e1;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ html, body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background: var(--bg);
+ color: var(--navy-dark);
+ line-height: 1.5;
+ max-width: 100vw;
+ overflow-x: hidden;
+ }
+
+ .watermark-layer {
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ z-index: 9999;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-around;
+ align-items: center;
+ opacity: 0.065;
+ user-select: none;
+ }
+ .watermark-text {
+ font-size: 1.35rem;
+ font-weight: 800;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ color: var(--navy-mid);
+ transform: rotate(-28deg);
+ white-space: nowrap;
+ }
+
+ .ip-banner {
+ background: var(--navy-dark);
+ color: #e2e8f0;
+ font-size: 0.75rem;
+ padding: 0.5rem 1rem;
+ border-bottom: 1px solid #334155;
+ text-align: center;
+ }
+ .ip-banner strong { color: #93c5fd; }
+
+ .close-back-btn {
+ position: fixed;
+ top: 0.75rem;
+ right: 0.9rem;
+ z-index: 10000;
+ background: #ffffff;
+ color: #000000;
+ border: 1.5px solid #000000;
+ border-radius: 0.45rem;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.8rem;
+ font-weight: 800;
+ cursor: pointer;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+ display: inline-flex;
+ align-items: center;
+ gap: 0.35rem;
+ transition: background 0.15s ease, transform 0.1s ease;
+ }
+ .close-back-btn:hover {
+ background: #f1f5f9;
+ color: #000000;
+ }
+ .close-back-btn:focus-visible {
+ outline: 2px solid #000000;
+ outline-offset: 2px;
+ }
+
+ header {
+ background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+ color: #ffffff;
+ padding: 1.4rem 1rem;
+ border-bottom: 4px solid #3b82f6;
+ }
+
+ .wrap {
+ max-width: 1160px;
+ margin: 0 auto;
+ padding: 0 1rem;
+ }
+
+ .kicker {
+ font-size: 0.74rem;
+ font-weight: 800;
+ color: #93c5fd;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ margin-bottom: 0.35rem;
+ padding-right: 8.5rem;
+ }
+
+ h1 {
+ font-size: 1.48rem;
+ line-height: 1.25;
+ margin-bottom: 0.45rem;
+ font-weight: 800;
+ }
+
+ .sub {
+ font-size: 0.92rem;
+ color: #dbeafe;
+ max-width: 900px;
+ }
+
+ .nav-bar {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-top: 1rem;
+ }
+
+ .btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.35rem;
+ padding: 0.48rem 0.88rem;
+ border-radius: 0.45rem;
+ font-size: 0.8rem;
+ font-weight: 700;
+ text-decoration: none;
+ cursor: pointer;
+ border: 1px solid transparent;
+ transition: all 0.15s ease;
+ }
+ .btn-primary { background: var(--blue); color: #ffffff; border-color: #3b82f6; }
+ .btn-primary:hover { background: #1e40af; }
+ .btn-outline { background: rgba(255,255,255,0.1); color: #ffffff; border-color: rgba(255,255,255,0.3); }
+ .btn-outline:hover { background: rgba(255,255,255,0.2); }
+
+ main.wrap {
+ padding: 1.4rem 1rem 2.8rem;
+ position: relative;
+ z-index: 1;
+ }
+
+ .kpi-strip {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ gap: 0.75rem;
+ margin-bottom: 1.35rem;
+ }
+ .kpi {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-top: 3px solid var(--navy);
+ border-radius: 0.65rem;
+ padding: 0.9rem 1rem;
+ box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+ }
+ .kpi.green { border-top-color: var(--green); background: var(--green-bg); }
+ .kpi.blue { border-top-color: var(--blue); background: var(--blue-light); }
+ .kpi.amber { border-top-color: var(--amber); background: var(--amber-bg); }
+ .kpi.red { border-top-color: var(--red); background: var(--red-bg); }
+ .kpi-val {
+ font-size: 1.32rem;
+ font-weight: 800;
+ color: var(--navy-dark);
+ line-height: 1.2;
+ }
+ .kpi.green .kpi-val { color: var(--green); }
+ .kpi.blue .kpi-val { color: var(--blue); }
+ .kpi.amber .kpi-val { color: var(--amber); }
+ .kpi.red .kpi-val { color: var(--red); }
+ .kpi-lbl {
+ font-size: 0.77rem;
+ font-weight: 600;
+ color: var(--slate);
+ margin-top: 0.25rem;
+ }
+
+ .callout {
+ background: #ffffff;
+ border: 1px solid var(--blue-border);
+ border-left: 5px solid var(--blue);
+ border-radius: 0.65rem;
+ padding: 1rem 1.15rem;
+ margin-bottom: 1.35rem;
+ font-size: 0.88rem;
+ color: var(--slate);
+ }
+ .callout strong { color: var(--navy); }
+
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ align-items: center;
+ margin-bottom: 1.25rem;
+ padding: 0.75rem 1rem;
+ background: #f1f5f9;
+ border-radius: 0.65rem;
+ border: 1px solid var(--border);
+ }
+ .controls-label {
+ font-size: 0.74rem;
+ font-weight: 800;
+ color: var(--slate);
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ margin-right: 0.25rem;
+ }
+ .filter-btn {
+ border: 1px solid var(--border);
+ background: #ffffff;
+ color: var(--slate);
+ padding: 0.38rem 0.75rem;
+ border-radius: 0.45rem;
+ font-size: 0.78rem;
+ font-weight: 700;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ }
+ .filter-btn:hover { background: #e2e8f0; }
+ .filter-btn.active {
+ background: var(--navy);
+ color: #ffffff;
+ border-color: var(--navy);
+ }
+ .toggle-all-btn {
+ margin-left: auto;
+ border: 1px solid var(--navy);
+ background: #ffffff;
+ color: var(--navy);
+ padding: 0.38rem 0.75rem;
+ border-radius: 0.45rem;
+ font-size: 0.78rem;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .toggle-all-btn:hover { background: var(--blue-light); }
+
+ .sec-title {
+ font-size: 0.82rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: var(--navy);
+ margin: 1.4rem 0 0.85rem;
+ padding-bottom: 0.35rem;
+ border-bottom: 2px solid var(--border);
+ }
+
+ .timeline {
+ display: flex;
+ flex-direction: column;
+ gap: 0.9rem;
+ }
+
+ .order-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-left: 5px solid var(--green);
+ border-radius: 0.75rem;
+ padding: 1.15rem 1.25rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+ transition: transform 0.12s ease;
+ }
+ .order-card.jurisdiction { border-left-color: var(--amber); }
+ .order-card.civil { border-left-color: var(--blue); }
+ .order-card.hidden { display: none; }
+
+ .card-top {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 0.6rem;
+ margin-bottom: 0.65rem;
+ }
+
+ .badges {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.4rem;
+ align-items: center;
+ }
+
+ .badge {
+ display: inline-block;
+ font-size: 0.72rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ padding: 0.2rem 0.55rem;
+ border-radius: 0.35rem;
+ }
+ .badge-id { background: var(--navy); color: #ffffff; }
+ .badge-date { background: #e2e8f0; color: var(--navy-dark); }
+ .badge-unseal { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+ .badge-juris { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+ .badge-civil { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+ .badge-primary { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+
+ .card-title {
+ font-size: 1.08rem;
+ font-weight: 800;
+ color: var(--navy);
+ margin-bottom: 0.2rem;
+ }
+
+ .card-meta {
+ font-size: 0.82rem;
+ color: var(--muted);
+ font-weight: 600;
+ margin-bottom: 0.7rem;
+ }
+
+ .card-summary {
+ font-size: 0.88rem;
+ color: var(--navy-dark);
+ margin-bottom: 0.8rem;
+ }
+
+ .details-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+ gap: 0.7rem;
+ margin-top: 0.75rem;
+ padding-top: 0.75rem;
+ border-top: 1px dashed var(--border);
+ }
+ .details-grid.collapsed { display: none; }
+
+ .detail-box {
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 0.5rem;
+ padding: 0.7rem 0.85rem;
+ font-size: 0.82rem;
+ }
+ .detail-box h4 {
+ font-size: 0.72rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ color: var(--navy);
+ margin-bottom: 0.3rem;
+ }
+ .detail-box p { color: var(--slate); }
+
+ .card-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ align-items: center;
+ margin-top: 0.85rem;
+ }
+
+ .src-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.35rem;
+ padding: 0.42rem 0.8rem;
+ border-radius: 0.45rem;
+ font-size: 0.78rem;
+ font-weight: 700;
+ text-decoration: none;
+ background: var(--blue-light);
+ color: var(--blue);
+ border: 1px solid var(--blue-border);
+ transition: all 0.15s ease;
+ }
+ .src-btn:hover { background: var(--blue); color: #ffffff; }
+ .src-btn.official { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+ .src-btn.official:hover { background: var(--green); color: #ffffff; }
+
+ .expand-btn {
+ margin-left: auto;
+ background: transparent;
+ border: 1px solid var(--border);
+ color: var(--slate);
+ padding: 0.38rem 0.72rem;
+ border-radius: 0.45rem;
+ font-size: 0.76rem;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .expand-btn:hover { background: #f1f5f9; color: var(--navy); }
+
+ .matrix-wrap {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 0.75rem;
+ overflow: hidden;
+ margin-top: 0.5rem;
+ }
+ .matrix-row {
+ display: grid;
+ grid-template-columns: 0.9fr 1.2fr 1.4fr;
+ border-bottom: 1px solid #e2e8f0;
+ }
+ .matrix-row:last-child { border-bottom: none; }
+ .matrix-row.head {
+ background: var(--navy);
+ color: #ffffff;
+ font-size: 0.75rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ }
+ .m-cell {
+ padding: 0.75rem 0.9rem;
+ font-size: 0.82rem;
+ border-right: 1px solid #e2e8f0;
+ }
+ .m-cell:last-child { border-right: none; }
+ .matrix-row.head .m-cell { border-right-color: rgba(255,255,255,0.18); }
+
+ footer {
+ background: var(--navy-dark);
+ color: #cbd5e1;
+ border-top: 2px solid #3b82f6;
+ padding: 1.2rem 1rem;
+ font-size: 0.78rem;
+ margin-top: 2rem;
+ }
+ footer .wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 0.35rem;
+ }
+ footer strong { color: #ffffff; }
+ footer a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+ footer a:hover { text-decoration: underline; }
+
+ @media (max-width: 760px) {
+ h1 { font-size: 1.22rem; }
+ .kicker { padding-right: 0; }
+ .close-back-btn { top: 0.5rem; right: 0.5rem; padding: 0.35rem 0.65rem; font-size: 0.75rem; }
+ .matrix-row { grid-template-columns: 1fr; }
+ .matrix-row.head { display: none; }
+ .m-cell { border-right: none; border-bottom: 1px dashed #e2e8f0; }
+ .m-cell:last-child { border-bottom: none; }
+ .expand-btn, .toggle-all-btn { margin-left: 0; }
+ }
+
+ @media print {
+ .controls, .nav-bar, .expand-btn, .close-back-btn { display: none !important; }
+ .details-grid.collapsed { display: grid !important; }
+ body { background: #ffffff; }
+ .watermark-layer { opacity: 0.08; }
+ .order-card { break-inside: avoid; box-shadow: none; }
+ }
+</style>
+</head>
+<body>
+
+<div class="watermark-layer" aria-hidden="true">
+ <div class="watermark-text">THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+ <div class="watermark-text">THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+ <div class="watermark-text">THE WABASHA GROUP LLC &bull; C. TURNER &bull; PROPRIETARY ANALYSIS</div>
+</div>
+
+<button type="button" class="close-back-btn" onclick="handleCloseBack()" aria-label="Close or go back to portal">Close / Back &times;</button>
+
+<div class="ip-banner">
+ <strong>&copy; 2026 Coco Chanel Turner | The Wabasha Group LLC</strong> &mdash; Original Analytical Compilation &amp; Visual Architecture. All Rights Reserved.
+</div>
+
+<header>
+ <div class="wrap">
+ <div class="kicker">Chart 09 &bull; Epstein Files Transparency Act (Pub. L. No. 119-38) Judicial Compliance Audit</div>
+ <h1>Post-EFTA Federal Court Unsealing &amp; Protective Order Modification Register (ORD-01 to ORD-04)</h1>
+ <p class="sub">Interactive chronological register of Southern District of New York (S.D.N.Y.) orders modifying criminal and civil protective orders after enactment of the Epstein Files Transparency Act (Nov. 19, 2025), with direct primary-source court links.</p>
+ <div class="nav-bar">
+ <a class="btn btn-primary" href="https://epsteinevidence.netlify.app" target="_blank" rel="noopener noreferrer">Open Live Oversight Portal</a>
+ <a class="btn btn-outline" href="https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE" target="_blank" rel="noopener noreferrer">Phang v. Blanche Docket (D.D.C.)</a>
+ <a class="btn btn-outline" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener noreferrer">Pub. L. 119-38 (EFTA)</a>
+ <button class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+ </div>
+ </div>
+</header>
+
+<main class="wrap">
+
+ <section class="kpi-strip" aria-label="Summary Metrics">
+ <div class="kpi green">
+ <div class="kpi-val">3 of 4 Orders</div>
+ <div class="kpi-lbl">Modified Protective Orders or Ordered Unsealing Post-EFTA</div>
+ </div>
+ <div class="kpi blue">
+ <div class="kpi-val">3 S.D.N.Y. Judges</div>
+ <div class="kpi-lbl">Engelmayer (PAE), Berman (RMB) &amp; Preska (LAP)</div>
+ </div>
+ <div class="kpi amber">
+ <div class="kpi-val">1 Jurisdiction Ruling</div>
+ <div class="kpi-lbl">Dkt. 844 Left Civil Enforcement &amp; Congressional Oversight Open</div>
+ </div>
+ <div class="kpi red">
+ <div class="kpi-val">~3.0M+ Files</div>
+ <div class="kpi-lbl">Disputed Unreleased Volume Despite Post-EFTA Unsealing Orders</div>
+ </div>
+ </section>
+
+ <div class="callout">
+ <strong>Oversight Significance:</strong> Following enactment of the Epstein Files Transparency Act (Pub. L. No. 119-38, signed Nov. 19, 2025), three federal judges in the Southern District of New York issued orders modifying both criminal discovery protective orders and the 2016 civil protective order to permit EFTA disclosures subject to victim-privacy safeguards. These docketed orders directly test claims that blanket court-ordered restrictions prevent DOJ release of non-victim-identifying Epstein records.
+ </div>
+
+ <div class="controls" role="toolbar" aria-label="Filter Court Orders">
+ <span class="controls-label">Filter:</span>
+ <button class="filter-btn active" data-filter="all">All Orders (4)</button>
+ <button class="filter-btn" data-filter="unseal">Unsealing / PO Modified (3)</button>
+ <button class="filter-btn" data-filter="jurisdiction">Oversight / Jurisdiction (1)</button>
+ <button class="filter-btn" data-filter="criminal">Criminal Dockets (3)</button>
+ <button class="filter-btn" data-filter="civil">Civil Docket (1)</button>
+ <button class="toggle-all-btn" id="toggleAllBtn">Collapse All Details</button>
+ </div>
+
+ <div class="sec-title">Chronological S.D.N.Y. Order Register (December 2025 &ndash; August 2026)</div>
+
+ <section class="timeline" id="orderList">
+
+ <article class="order-card" data-cats="unseal criminal">
+ <div class="card-top">
+ <div class="badges">
+ <span class="badge badge-id">ORD-01</span>
+ <span class="badge badge-date">Dec. 9, 2025</span>
+ <span class="badge badge-unseal">Protective Order Modified &amp; Unsealing Granted</span>
+ <span class="badge badge-primary">Primary Verified (.gov PDF)</span>
+ </div>
+ </div>
+ <div class="card-title">United States v. Ghislaine Maxwell &mdash; Opinion &amp; Order (Dkt. 820)</div>
+ <div class="card-meta">No. 1:20-cr-00330-PAE (S.D.N.Y.) &bull; Hon. Paul A. Engelmayer &bull; 24 Pages</div>
+ <p class="card-summary">Granted the Department of Justice's post-EFTA motion to unseal grand jury records and explicitly modified the July 30, 2020 criminal discovery protective order so DOJ could release covered materials under the Epstein Files Transparency Act, subject to statutory victim-privacy protections.</p>
+ <div class="details-grid">
+ <div class="detail-box">
+ <h4>Protective Order Action</h4>
+ <p>Modified the July 30, 2020 criminal discovery protective order to remove court-imposed barriers to EFTA disclosure while requiring strict victim-privacy redactions under Pub. L. No. 119-38.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Evidentiary &amp; Oversight Impact</h4>
+ <p>Directly contradicts sweeping claims that the 2020 <em>Maxwell</em> criminal protective order prevents DOJ from releasing non-victim-identifying discovery records to the public or Congress.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Record Verification</h4>
+ <p>Verified directly against the official docketed S.D.N.Y. Opinion &amp; Order PDF (Dkt. 820, 24 pages, Dec. 9, 2025).</p>
+ </div>
+ </div>
+ <div class="card-actions">
+ <a class="src-btn official" href="https://www.nysd.uscourts.gov/sites/default/files/2025-12/PAE%20Maxwell%20Opinion%202025.12.09%20%28As%20Docketed%29.pdf" target="_blank" rel="noopener noreferrer">Open Official S.D.N.Y. PDF (Dkt. 820)</a>
+ <button class="expand-btn" onclick="toggleDetails(this)">Hide Details</button>
+ </div>
+ </article>
+
+ <article class="order-card" data-cats="unseal criminal">
+ <div class="card-top">
+ <div class="badges">
+ <span class="badge badge-id">ORD-02</span>
+ <span class="badge badge-date">Dec. 10, 2025</span>
+ <span class="badge badge-unseal">Parallel Unsealing Order Granted</span>
+ <span class="badge badge-primary">Verified Archive &amp; Press Record</span>
+ </div>
+ </div>
+ <div class="card-title">United States v. Jeffrey Epstein &mdash; Order Granting Unsealing (Dkt. 92)</div>
+ <div class="card-meta">No. 1:19-cr-00490-RMB (S.D.N.Y.) &bull; Hon. Richard M. Berman</div>
+ <p class="card-summary">Issued one day after Judge Engelmayer's order in <em>Maxwell</em>, granting DOJ's post-EFTA request to unseal grand jury and case records in <em>United States v. Epstein</em>. Reversed the Court's pre-EFTA August 2025 denial based on the newly enacted statutory mandate of Pub. L. No. 119-38, subject to victim safety and privacy safeguards.</p>
+ <div class="details-grid">
+ <div class="detail-box">
+ <h4>Protective Order &amp; Sealing Action</h4>
+ <p>Authorized unsealing of Epstein criminal case and grand jury records ahead of EFTA's December 19, 2025 statutory disclosure deadline, conditioned on protecting victim identities and privacy.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Evidentiary &amp; Oversight Impact</h4>
+ <p>Eliminated sealing barriers in the primary 2019 SDNY criminal docket against Epstein, confirming federal courts aligned docket rules with Congress's EFTA disclosure mandate.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Record Verification</h4>
+ <p>Official S.D.N.Y. hosted PDF not publicly indexed on nysd.uscourts.gov; verified via primary filing archive and Dec. 10, 2025 court reporting.</p>
+ </div>
+ </div>
+ <div class="card-actions">
+ <a class="src-btn" href="https://www.thethreatwire.com/wire/epstein-unsealing-orders-archive/" target="_blank" rel="noopener noreferrer">Open Unsealing Orders Archive (Dkt. 92)</a>
+ <a class="src-btn" href="https://www.courthousenews.com/new-york-federal-judge-orders-doj-to-unseal-jeffrey-epstein-case-files/" target="_blank" rel="noopener noreferrer">Courthouse News Report</a>
+ <a class="src-btn" href="https://www.cbsnews.com/news/epstein-files-new-york-judge-unsealing-justice-department/" target="_blank" rel="noopener noreferrer">CBS News Report</a>
+ <button class="expand-btn" onclick="toggleDetails(this)">Hide Details</button>
+ </div>
+ </article>
+
+ <article class="order-card jurisdiction" data-cats="jurisdiction criminal">
+ <div class="card-top">
+ <div class="badges">
+ <span class="badge badge-id">ORD-03</span>
+ <span class="badge badge-date">Jan. 21, 2026</span>
+ <span class="badge badge-juris">Jurisdiction Ruling &bull; Amici Motion Denied Without Prejudice</span>
+ <span class="badge badge-primary">Primary Verified (.gov PDF)</span>
+ </div>
+ </div>
+ <div class="card-title">United States v. Ghislaine Maxwell &mdash; Opinion &amp; Order on Reps. Massie &amp; Khanna Motion (Dkt. 844)</div>
+ <div class="card-meta">No. 1:20-cr-00330-PAE (S.D.N.Y.) &bull; Hon. Paul A. Engelmayer &bull; 7 Pages</div>
+ <p class="card-summary">Denied the January 13, 2026 <em>amici</em> request by Representatives Thomas Massie and Ro Khanna to appoint a special master or independent monitor to oversee DOJ's EFTA compliance inside the closed criminal case. Held that the criminal docket lacked jurisdiction to police nationwide EFTA compliance, expressly leaving intact separate civil enforcement actions and congressional oversight remedies.</p>
+ <div class="details-grid">
+ <div class="detail-box">
+ <h4>Jurisdictional Boundary</h4>
+ <p>Clarified that while the Court modified the criminal protective order in Dkt. 820, ongoing supervision of DOJ's broader EFTA production belongs outside the closed criminal prosecution.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Pathway to Civil Enforcement</h4>
+ <p>Expressly noted the ruling did not foreclose civil litigation or congressional oversight &mdash; directly framing the procedural basis for subsequent EFTA enforcement in <em>Phang v. Blanche</em> (D.D.C.).</p>
+ </div>
+ <div class="detail-box">
+ <h4>Record Verification</h4>
+ <p>Verified directly against the official docketed S.D.N.Y. Opinion &amp; Order PDF (Dkt. 844, 7 pages, Jan. 21, 2026).</p>
+ </div>
+ </div>
+ <div class="card-actions">
+ <a class="src-btn official" href="https://www.nysd.uscourts.gov/sites/default/files/2026-01/Maxwell%2020cr330%20-%20Opinion%20%26%20Order%201.21.26.pdf" target="_blank" rel="noopener noreferrer">Open Official S.D.N.Y. PDF (Dkt. 844)</a>
+ <a class="src-btn" href="https://www.plainsite.org/articles/20261005/judge-says-maxwell-case-is-the-wrong-place-to-police-the-epstein-files-law/" target="_blank" rel="noopener noreferrer">PlainSite Docket Analysis</a>
+ <button class="expand-btn" onclick="toggleDetails(this)">Hide Details</button>
+ </div>
+ </article>
+
+ <article class="order-card civil" data-cats="unseal civil">
+ <div class="card-top">
+ <div class="badges">
+ <span class="badge badge-id">ORD-04</span>
+ <span class="badge badge-date">Aug. 11, 2026</span>
+ <span class="badge badge-civil">2016 Civil Protective Order Modified</span>
+ <span class="badge badge-primary">Primary Verified (Justia Opinion)</span>
+ </div>
+ </div>
+ <div class="card-title">Giuffre v. Maxwell &mdash; Opinion &amp; Order Modifying 2016 Protective Order (Dkt. 1367)</div>
+ <div class="card-meta">No. 1:15-cv-07433-LAP (S.D.N.Y.) &bull; Hon. Loretta A. Preska &bull; Re: Motion Dkt. 1353</div>
+ <p class="card-summary">Granted motion (Dkt. 1353) modifying the longstanding 2016 civil protective order in <em>Giuffre v. Maxwell</em> to allow post-EFTA disclosure of remaining sealed civil discovery materials, subject to established victim-privacy and non-party privacy protocols.</p>
+ <div class="details-grid">
+ <div class="detail-box">
+ <h4>Protective Order Action</h4>
+ <p>Amended the 2016 civil protective order &mdash; closing the final major civil-litigation sealing obstacle cited in connection with Epstein-related discovery records in S.D.N.Y.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Evidentiary &amp; Oversight Impact</h4>
+ <p>Together with Dkts. 820 and 92, confirms that both criminal and civil S.D.N.Y. dockets were actively modified to accommodate EFTA transparency rather than block it.</p>
+ </div>
+ <div class="detail-box">
+ <h4>Record Verification</h4>
+ <p>Verified directly against the published S.D.N.Y. Opinion &amp; Order on Justia (Dkt. 1367, Aug. 11, 2026).</p>
+ </div>
+ </div>
+ <div class="card-actions">
+ <a class="src-btn official" href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2015cv07433/447706/1367/" target="_blank" rel="noopener noreferrer">Open Official Opinion on Justia (Dkt. 1367)</a>
+ <button class="expand-btn" onclick="toggleDetails(this)">Hide Details</button>
+ </div>
+ </article>
+
+ </section>
+
+ <div class="sec-title">Oversight Comparison: Court-Order Claims vs. Docketed Record</div>
+
+ <div class="matrix-wrap">
+ <div class="matrix-row head">
+ <div class="m-cell">Docket / Scope</div>
+ <div class="m-cell">Common Withholding Claim</div>
+ <div class="m-cell">Verified Post-EFTA Judicial Record</div>
+ </div>
+ <div class="matrix-row">
+ <div class="m-cell"><strong>Maxwell Criminal Discovery</strong><br>No. 1:20-cr-00330-PAE</div>
+ <div class="m-cell">2020 protective order bars DOJ release of criminal discovery materials.</div>
+ <div class="m-cell"><strong>Modified Dec. 9, 2025 (Dkt. 820):</strong> Judge Engelmayer explicitly modified the July 30, 2020 protective order for EFTA compliance subject to victim privacy.</div>
+ </div>
+ <div class="matrix-row">
+ <div class="m-cell"><strong>Epstein Criminal Case</strong><br>No. 1:19-cr-00490-RMB</div>
+ <div class="m-cell">Grand jury and criminal case sealing bars disclosure of Epstein files.</div>
+ <div class="m-cell"><strong>Unsealed Dec. 10, 2025 (Dkt. 92):</strong> Judge Berman granted DOJ's post-EFTA unsealing motion, finding disclosure warranted under Pub. L. No. 119-38.</div>
+ </div>
+ <div class="matrix-row">
+ <div class="m-cell"><strong>Giuffre Civil Discovery</strong><br>No. 1:15-cv-07433-LAP</div>
+ <div class="m-cell">2016 civil protective order restricts remaining civil discovery files.</div>
+ <div class="m-cell"><strong>Modified Aug. 11, 2026 (Dkt. 1367):</strong> Judge Preska modified the 2016 protective order to permit disclosure of remaining materials with privacy safeguards.</div>
+ </div>
+ <div class="matrix-row">
+ <div class="m-cell"><strong>EFTA Compliance Monitoring</strong><br>S.D.N.Y. vs. D.D.C.</div>
+ <div class="m-cell">Denial of Reps. Massie &amp; Khanna's motion ended judicial oversight of EFTA.</div>
+ <div class="m-cell"><strong>Procedural Only (Dkt. 844, Jan. 21, 2026):</strong> Denied solely for lack of jurisdiction in a closed criminal case; civil enforcement continues in <em>Phang v. Blanche</em> (D.D.C.).</div>
+ </div>
+ </div>
+
+</main>
+
+<footer>
+ <div class="wrap">
+ <div><strong>&copy; 2026 Coco Chanel Turner | The Wabasha Group LLC</strong> &mdash; Independent Policy &amp; Legislative Advisors (Updated December 11, 2026). Strictly independent non-practicing public-records research; not legal advice.</div>
+ <div>All external hyperlinks resolve directly to official federal court dockets, published judicial opinions, or verified public archives. &bull; Live Portal: <a href="https://epsteinevidence.netlify.app" target="_blank" rel="noopener noreferrer">epsteinevidence.netlify.app</a></div>
+ </div>
+</footer>
+
+<script>
+ function handleCloseBack() {
+ if (window.history.length > 1) {
+ window.history.back();
+ } else {
+ window.close();
+ window.location.href = 'https://epsteinevidence.netlify.app';
+ }
+ }
+
+ const filterBtns = document.querySelectorAll('.filter-btn');
+ const cards = document.querySelectorAll('.order-card');
+ const toggleAllBtn = document.getElementById('toggleAllBtn');
+ let allExpanded = true;
+
+ filterBtns.forEach(btn => {
+ btn.addEventListener('click', () => {
+ filterBtns.forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+ const filter = btn.dataset.filter;
+ cards.forEach(card => {
+ if (filter === 'all') {
+ card.classList.remove('hidden');
+ } else {
+ const cats = (card.dataset.cats || '').split(' ');
+ card.classList.toggle('hidden', !cats.includes(filter));
+ }
+ });
+ });
+ });
+
+ function toggleDetails(btn) {
+ const card = btn.closest('.order-card');
+ const grid = card.querySelector('.details-grid');
+ const isCollapsed = grid.classList.toggle('collapsed');
+ btn.textContent = isCollapsed ? 'Show Details' : 'Hide Details';
+ }
+
+ toggleAllBtn.addEventListener('click', () => {
+ allExpanded = !allExpanded;
+ document.querySelectorAll('.details-grid').forEach(grid => {
+ grid.classList.toggle('collapsed', !allExpanded);
+ });
+ document.querySelectorAll('.expand-btn').forEach(btn => {
+ btn.textContent = allExpanded ? 'Hide Details' : 'Show Details';
+ });
+ toggleAllBtn.textContent = allExpanded ? 'Collapse All Details' : 'Expand All Details';
+ });
+</script>
+
+</body>
+</html>

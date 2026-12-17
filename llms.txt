@@ -1,0 +1,13 @@
+# Epstein Evidence, Oversight and Enforcement
+> Publisher: C. Turner | The Wabasha Group LLC (Independent Policy & Legislative Advisors — Non-Practicing Research)
+
+## Core Scope
+Primary-source evidentiary ledger, statutory tracking (EFTA Pub. L. 119-38, EFTA II), Phang v. Blanche (1:26-cv-01417-EGS) docket records, and FBI Case File 50D-NY-3027571 audits.
+
+## Key URLs
+- Main Portal: https://epsteinevidence.netlify.app/
+- Co-Conspirators & Linked Entities: https://epsteinevidence.netlify.app/institutions/
+- Oversight & Filings: https://epsteinevidence.netlify.app/oversight/
+- Forensic Tech: https://epsteinevidence.netlify.app/forensic-tech/
+- V4.1 Timeline: https://epsteinevidence.netlify.app/timeline/
+- H.R. 185 Veto & Override Tracker: https://epsteinevidence.netlify.app/hr185-countdown/

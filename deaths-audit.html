@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epstein Circle Deaths Audit &amp; Primary Source Timeline (2019–2026) | Epstein Evidence</title>
+  <style>
+  :root {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --surface-2: #16223b;
+    --border: #253556;
+    --text: #e8eef8;
+    --muted: #9eb0cc;
+    --accent: #3b82f6;
+    --accent-2: #60a5fa;
+    --warn: #f59e0b;
+    --ok: #10b981;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    position: relative;
+  }
+  body::before {
+    content: "C. Turner | The Wabasha Group LLC — Independent Policy & Legislative Research";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-28deg);
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.032);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 18, 32, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ee-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1d4ed8, #0f172a);
+    border: 1px solid #60a5fa;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { background: #1f3154; border-color: var(--accent-2); }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .pill.active {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .hero {
+    background: linear-gradient(180deg, #13203b, #10192d);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.25; }
+  .meta-line {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .tag-verified { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .tag-audit { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .tag-new { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: #fff; }
+  .card p { margin: 0 0 10px; font-size: 0.94rem; color: #dbe5f5; }
+  .card ul { margin: 8px 0 12px 18px; padding: 0; }
+  .card li { margin-bottom: 6px; font-size: 0.92rem; color: #dbe5f5; }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: #1d4ed8;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid #3b82f6;
+  }
+  .btn:hover { background: #2563eb; }
+  .btn-sec {
+    background: var(--surface-2);
+    border: 1px solid #354c78;
+    color: #dbeafe;
+  }
+  .btn-sec:hover { background: #1e3054; }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    color: #fff;
+    font-weight: 700;
+  }
+  td a { color: var(--accent-2); text-decoration: none; font-weight: 600; }
+  td a:hover { text-decoration: underline; }
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    background: #090f1c;
+    color: var(--muted);
+    padding: 18px 16px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  footer strong { color: #dbe5f5; }
+  @media print {
+    header .close-btn, .nav-pills { display: none; }
+    body { background: #fff; color: #111; }
+    .card, .hero { border: 1px solid #ccc; background: #fff; color: #111; }
+    .card h3, .card p, .card li { color: #111; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="ee-badge">EE</div>
+      <div class="brand-text">
+        <h1>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT</h1>
+        <p>Primary-Source Audit &bull; Deaths Timeline (2019&ndash;2026)</p>
+      </div>
+    </div>
+    <a class="close-btn" href="./index.html" aria-label="Return to Main Portal">&#10005; Portal</a>
+  </header>
+
+  <main>
+    <div class="nav-pills">
+      <a class="pill" href="./index.html">&larr; Main Portal</a>
+      <a class="pill" href="./updates-dec-2026.html">Dec. 5&ndash;6 Integrated Core &amp; Oversight Updates</a>
+      <a class="pill active" href="./deaths-audit.html">Epstein Circle Deaths Audit (2019&ndash;2026)</a>
+    </div>
+
+    <section class="hero">
+      <div>
+        <span class="tag tag-verified">Primary Verified</span>
+        <span class="tag tag-new">Added Dec. 6, 2026</span>
+      </div>
+      <h2>Epstein Circle Deaths Audit &amp; Primary Source Timeline (2019&ndash;2026)</h2>
+      <p class="meta-line">Compiled by C. Turner | The Wabasha Group | Policy and Legislative Advisors &bull; Cross-referenced against DOJ OIG records, Congressional transcripts, and third-party Epstein document repositories.</p>
+      <p><strong>Source Reliability Audit:</strong> Viral social media compilations of &ldquo;Epstein circle deaths&rdquo; are unverified secondary summaries rather than primary evidentiary records. While several individuals died under heavily disputed custodial or investigative circumstances, viral lists routinely group together documented suicides, accidental substance overdoses, and natural illnesses alongside varying degrees of connection to Jeffrey Epstein.</p>
+    </section>
+
+    <article class="card">
+      <h3>1. Jeffrey Epstein (Died August 10, 2019 &mdash; Age 66)</h3>
+      <p><strong>Connection &amp; Claim Audited:</strong> Financier and federal sex-trafficking defendant; viral claim alleged he was &ldquo;hanged in jail cell with a mysterious vanishing noose &ndash; 2019.&rdquo;</p>
+      <p><strong>Official Finding &amp; Audit:</strong> Ruled a suicide by hanging by the NYC Office of the Chief Medical Examiner and affirmed by the FBI and DOJ Office of the Inspector General (OIG). While the noose did not vanish, DOJ OIG Report 23-085 and subsequent forensic reviews documented severe prison negligence, falsified guard logs, failure to photograph the scene before moving the body, and disputed ligature/fabric handling.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://oig.justice.gov/sites/default/files/reports/23-085.pdf" target="_blank" rel="noopener">DOJ OIG Report 23-085 (Direct PDF)</a>
+        <a class="btn btn-sec" href="https://int.nyt.com/data/documenttools/a-report-by-the-justice-department-s-inspector-general-on-jeffrey-epstein/3863371a6a5d4eaf/full.pdf" target="_blank" rel="noopener">NYT DocumentTools Mirror (Full OIG PDF)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>2. Jean-Luc Brunel (Died February 19, 2022 &mdash; Age 75)</h3>
+      <p><strong>Connection &amp; Claim Audited:</strong> French modeling agency head (MC2 Model Management) and close Epstein associate detained in France on charges of raping and trafficking minors; viral claim noted he was &ldquo;also hanged in his jail cell &ndash; 2022.&rdquo;</p>
+      <p><strong>Official Finding &amp; Audit:</strong> Found hanged in his cell at La Sant&eacute; Prison in Paris. A French judicial inquiry closed in March 2023 concluded he died by suicide with no foul play suspected, noting prior suicide attempts in custody, though the parallel to Epstein&rsquo;s death fueled public skepticism.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://epsteinexposed.com/persons/jean-luc-brunel" target="_blank" rel="noopener">Epstein Exposed: Brunel Profile &amp; EFTA Index</a>
+        <a class="btn btn-sec" href="https://epstein.observer/person/jean-luc-brunel" target="_blank" rel="noopener">Epstein Observer: Flight Logs &amp; Fallout</a>
+        <a class="btn btn-sec" href="https://epstein-data.com/assets/transcripts/groff.pdf" target="_blank" rel="noopener">House Oversight Lesley Groff Transcript (PDF)</a>
+        <a class="btn btn-sec" href="https://epstein-data.com/assets/transcripts/staley.pdf" target="_blank" rel="noopener">House Oversight Jes Staley Transcript (PDF)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>3. Carolyn Andriano (Died May 23, 2023 &mdash; Age 36)</h3>
+      <p><strong>Connection &amp; Claim Audited:</strong> Epstein trafficking survivor who testified as a key witness (<em>Minor Victim 4</em>) in the 2021 federal sex-trafficking trial of Ghislaine Maxwell.</p>
+      <p><strong>Official Finding &amp; Audit:</strong> Died at a DoubleTree hotel in West Palm Beach, Florida. Police and medical examiner reports determined the cause was an accidental drug overdose involving fentanyl, methadone, and alprazolam (Xanax), with no foul play suspected.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://epstein.observer/person/carolyn-andriano" target="_blank" rel="noopener">Epstein Observer: Trial Role, Flights &amp; Case Notes</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>4. Virginia Giuffre (Died April 25, 2025 &mdash; Age 41)</h3>
+      <p><strong>Connection &amp; Claim Audited:</strong> Epstein&rsquo;s most prominent accuser, survivor advocate, and plaintiff in civil suits against Ghislaine Maxwell and Prince Andrew; viral claim noted she &ldquo;stated publicly she would never take her own life &ndash; then took her own life &ndash; this came months after surviving a bus hitting her &ndash; 2025.&rdquo;</p>
+      <p><strong>Official Finding &amp; Audit:</strong> Died at her farm in Neergabby, Western Australia. Her family and publicist publicly confirmed she died by suicide, and Western Australian authorities found no evidence of foul play.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://epstein-data.com/assets/transcripts/groff.pdf" target="_blank" rel="noopener">House Oversight Lesley Groff Transcript (PDF)</a>
+        <a class="btn btn-sec" href="https://epstein-data.com/assets/transcripts/band.pdf" target="_blank" rel="noopener">House Oversight Doug Band Transcript (PDF)</a>
+        <a class="btn btn-sec" href="https://epsteinexposed.com/persons/jean-luc-brunel" target="_blank" rel="noopener">Epstein Exposed: SDNY Cross-Reference Filings</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>5. Daniel Siad (Died July 20, 2026 &mdash; Age 69)</h3>
+      <p><strong>Connection &amp; Claim Audited:</strong> Swedish modeling scout named in over 1,000 declassified DOJ Epstein files who recruited young women for Brunel and Epstein, and was under active French investigation for rape and human trafficking at the time of his death.</p>
+      <p><strong>Official Finding &amp; Audit:</strong> Died at his home near Paris. An autopsy ordered by French prosecutors found no signs of violence or foul play, attributing his death to degraded health and a cardiac condition.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://epstein.observer/person/daniel-siad" target="_blank" rel="noopener">Epstein Observer: DOJ Release &amp; French Probe</a>
+        <a class="btn btn-sec" href="https://epsteinexposed.com/news/svetlana-pozhidaeva-epstein-mc2-model-management-pipeline" target="_blank" rel="noopener">Epstein Exposed: MC2 &amp; Siad Pipeline</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h3>Chronological Timeline of Audited Deaths (2019&ndash;2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Individual</th>
+              <th>Role / Connection</th>
+              <th>Location</th>
+              <th>Official Cause of Death &amp; Primary Anchor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Aug. 10, 2019</td>
+              <td>Jeffrey Epstein (66)</td>
+              <td>Financier; federal sex-trafficking defendant</td>
+              <td>MCC New York, Manhattan, NY</td>
+              <td>Suicide by hanging. Affirmed by NYC Medical Examiner and <a href="https://oig.justice.gov/sites/default/files/reports/23-085.pdf" target="_blank" rel="noopener">DOJ OIG Report 23-085</a>, documenting severe guard negligence and falsified logs.</td>
+            </tr>
+            <tr>
+              <td>Feb. 19, 2022</td>
+              <td>Jean-Luc Brunel (75)</td>
+              <td>French modeling agent (MC2); FBI-designated co-conspirator charged with rape &amp; trafficking</td>
+              <td>La Sant&eacute; Prison, Paris, France</td>
+              <td>Suicide by hanging. French judicial inquiry closed March 2023 with no foul play suspected (<a href="https://epsteinexposed.com/persons/jean-luc-brunel" target="_blank" rel="noopener">Epstein Exposed</a>).</td>
+            </tr>
+            <tr>
+              <td>May 23, 2023</td>
+              <td>Carolyn Andriano (36)</td>
+              <td>Epstein survivor; key witness (<em>Minor Victim 4</em>) in 2021 Maxwell trial</td>
+              <td>DoubleTree Hotel, West Palm Beach, FL</td>
+              <td>Accidental drug overdose (fentanyl, methadone, alprazolam). Foul play ruled out (<a href="https://epstein.observer/person/carolyn-andriano" target="_blank" rel="noopener">Epstein Observer</a>).</td>
+            </tr>
+            <tr>
+              <td>Apr. 25, 2025</td>
+              <td>Virginia Giuffre (41)</td>
+              <td>Prominent Epstein accuser; plaintiff against Maxwell &amp; Prince Andrew</td>
+              <td>Neergabby, Western Australia</td>
+              <td>Suicide. Confirmed by family; Western Australian detectives prepared standard coroner report (<a href="https://epstein-data.com/assets/transcripts/groff.pdf" target="_blank" rel="noopener">Groff Transcript</a>).</td>
+            </tr>
+            <tr>
+              <td>Jul. 20, 2026</td>
+              <td>Daniel Siad (69)</td>
+              <td>Swedish modeling scout named in 1,000+ EFTA files; under French rape/trafficking probe</td>
+              <td>Near Paris, France</td>
+              <td>Natural causes / cardiac condition. Autopsy found no signs of violence; French prosecutors moved to close death probe (<a href="https://epstein.observer/person/daniel-siad" target="_blank" rel="noopener">Epstein Observer</a>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  
+<footer>
+  <p><strong>Non-Practicing Research &amp; Governance Notice:</strong> Compiled independently by C. Turner | The Wabasha Group LLC | Policy &amp; Legislative Advisors. Strictly primary-source public-records research and statutory auditing; not legal advice, legal representation, or an official court or congressional filing.</p>
+  <p>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT &bull; Version 4.0 Additive Release (December 5&ndash;6, 2026) &bull; Direct Public Primary-Source Links Only</p>
+</footer>
+
+</body>
+</html>

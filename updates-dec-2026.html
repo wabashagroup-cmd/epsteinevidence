@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 5–6, 2026 Integrated Core Editions &amp; Oversight Updates | Epstein Evidence</title>
+  <style>
+  :root {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --surface-2: #16223b;
+    --border: #253556;
+    --text: #e8eef8;
+    --muted: #9eb0cc;
+    --accent: #3b82f6;
+    --accent-2: #60a5fa;
+    --warn: #f59e0b;
+    --ok: #10b981;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    position: relative;
+  }
+  body::before {
+    content: "C. Turner | The Wabasha Group LLC — Independent Policy & Legislative Research";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-28deg);
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.032);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 18, 32, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ee-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1d4ed8, #0f172a);
+    border: 1px solid #60a5fa;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { background: #1f3154; border-color: var(--accent-2); }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .pill.active {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .hero {
+    background: linear-gradient(180deg, #13203b, #10192d);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.25; }
+  .meta-line {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .tag-verified { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .tag-audit { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .tag-new { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: #fff; }
+  .card p { margin: 0 0 10px; font-size: 0.94rem; color: #dbe5f5; }
+  .card ul { margin: 8px 0 12px 18px; padding: 0; }
+  .card li { margin-bottom: 6px; font-size: 0.92rem; color: #dbe5f5; }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: #1d4ed8;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid #3b82f6;
+  }
+  .btn:hover { background: #2563eb; }
+  .btn-sec {
+    background: var(--surface-2);
+    border: 1px solid #354c78;
+    color: #dbeafe;
+  }
+  .btn-sec:hover { background: #1e3054; }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    color: #fff;
+    font-weight: 700;
+  }
+  td a { color: var(--accent-2); text-decoration: none; font-weight: 600; }
+  td a:hover { text-decoration: underline; }
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    background: #090f1c;
+    color: var(--muted);
+    padding: 18px 16px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  footer strong { color: #dbe5f5; }
+  @media print {
+    header .close-btn, .nav-pills { display: none; }
+    body { background: #fff; color: #111; }
+    .card, .hero { border: 1px solid #ccc; background: #fff; color: #111; }
+    .card h3, .card p, .card li { color: #111; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="ee-badge">EE</div>
+      <div class="brand-text">
+        <h1>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT</h1>
+        <p>December 5&ndash;6, 2026 Additive Release &bull; Integrated Core Editions</p>
+      </div>
+    </div>
+    <a class="close-btn" href="./index.html" aria-label="Return to Main Portal">&#10005; Portal</a>
+  </header>
+
+  <main>
+    <div class="nav-pills">
+      <a class="pill" href="./index.html">&larr; Main Portal</a>
+      <a class="pill active" href="./updates-dec-2026.html">Dec. 5&ndash;6 Integrated Core &amp; Oversight Updates</a>
+      <a class="pill" href="./deaths-audit.html">Epstein Circle Deaths Audit (2019&ndash;2026)</a>
+    </div>
+
+    <section class="hero">
+      <div>
+        <span class="tag tag-verified">Primary Verified</span>
+        <span class="tag tag-new">December 5&ndash;6, 2026</span>
+      </div>
+      <h2>December 5&ndash;6, 2026 Integrated Core Editions &amp; Congressional Oversight Supplement</h2>
+      <p class="meta-line">Additive release preserving 100% of prior portal content &bull; Zero removals &bull; Direct public primary-source PDF and statutory links only.</p>
+      <p>This supplement integrates three verified December 5&ndash;6, 2026 additions into the public portal: (1) Ranking Member Robert Garcia&rsquo;s November 18, 2026 EFTA &amp; 120th Congress preservation demand to Attorney General Todd Blanche; (2) the December 6 Integrated Core Editions of all five PHANG and Congressional oversight master instruments; and (3) the December 6 Epstein Circle Deaths Audit &amp; Primary Source Timeline.</p>
+    </section>
+
+    <article class="card">
+      <div>
+        <span class="tag tag-verified">Official Congressional Record</span>
+        <span class="tag tag-new">Added Dec. 5, 2026</span>
+      </div>
+      <h3>House Oversight Democrats Letter to AG Todd Blanche (November 18, 2026)</h3>
+      <p><strong>Issuing Official:</strong> Ranking Member Robert Garcia, House Committee on Oversight and Government Reform (cc: Chairman James Comer), pursuant to House Rule X, clause 4(c)(2).</p>
+      <ul>
+        <li><strong>EFTA Statutory Default &amp; Page Deficit:</strong> Documents that following the Committee&rsquo;s August 5, 2025 subpoena and enactment of the Epstein Files Transparency Act (Pub. L. No. 119-38, Nov. 19, 2025), DOJ published only 3.5 million of 6 million responsive pages, offered blanket privilege claims instead of itemized written justifications, and exposed dozens of survivors&rsquo; personally identifiable information.</li>
+        <li><strong>Direct Involvement &amp; Maxwell Transfer Inquiry:</strong> Cites former AG Pamela J. Bondi&rsquo;s May 29, 2026 transcribed interview confirming Todd Blanche directly oversaw DOJ&rsquo;s subpoena and EFTA compliance, and flags potential quid pro quo questions surrounding Blanche&rsquo;s unusual interview of Ghislaine Maxwell shortly before her transfer to a minimum-security prison camp.</li>
+        <li><strong>Mandatory Preservation &amp; Deadline:</strong> Demands full responses by <strong>December 2, 2026</strong> and issues a formal <strong>Federal Records Act (44 U.S.C. &sect; 3301; 18 U.S.C. &sect; 2071)</strong> preservation directive covering all official and personal accounts/devices ahead of 120th Congress oversight.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="https://oversightdemocrats.house.gov/imo/media/doc/2026-11-18garciatoblanchedojre120thcongressefta.pdf" target="_blank" rel="noopener">Nov. 18, 2026 Garcia-to-Blanche Letter (Official PDF)</a>
+        <a class="btn btn-sec" href="https://oversight.house.gov/wp-content/uploads/2025/08/2025.08.05-Subpoena-and-Schedule-to-DOJ.pdf" target="_blank" rel="noopener">Aug. 5, 2025 Subpoena &amp; Schedule (PDF)</a>
+        <a class="btn btn-sec" href="https://oversight.house.gov/wp-content/uploads/2026/06/Final-Bondi-Transcript.pdf" target="_blank" rel="noopener">May 29, 2026 Bondi Transcribed Interview (PDF)</a>
+        <a class="btn btn-sec" href="https://www.justice.gov/opa/media/1434856/dl?inline" target="_blank" rel="noopener">Feb. 14, 2026 DOJ Section 3 Report (PDF)</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <div>
+        <span class="tag tag-verified">Integrated Core Editions</span>
+        <span class="tag tag-new">Consolidated Dec. 6, 2026</span>
+      </div>
+      <h3>Five PHANG &amp; Congressional Master Instruments (Integrated Core Editions &mdash; Zero Removals)</h3>
+      <p>On December 6, 2026, all trailing post-November 23 through December 4 addendums (including H.R. 185 EFTA II passage, Executive Order 14438 contract-oversight analysis, third interlocutory appeal USCA No. 26-5389, and primary-source mirror audits) were seamlessly integrated into the core body of each master document with zero removals:</p>
+      <ul>
+        <li><strong>1. 03_PHANG_Core_Distribution_Master (Integrated Core Edition):</strong> All Nov. 23&ndash;Dec. 4 evidentiary, docket, legislative, and mirror-audit addendums integrated directly into core Sections 2&ndash;4; duplicate Section 3/4 numbering resolved; anchors EFTA Pub. L. No. 119-38, APA 5 U.S.C. &sect;&sect; 706(1)&ndash;(2)(A), CVRA 18 U.S.C. &sect; 3771, FRE 502(d), FRCP 53, and 28 U.S.C. &sect; 566(c).</li>
+        <li><strong>2. Phang v. Blanche Supplemental Legal Memorandum &amp; [Proposed] Order (V2.5 Integrated Core Edition):</strong> Sections IV&ndash;VI integrated directly into Part I, Section II; incorporates House (419&ndash;4, Dec. 1) and Senate unanimous-consent (Dec. 2) passage of EFTA II (H.R. 185), unaccounted-for FBI currency audit, EO 14438 contractor anti-interference protections, and USCA No. 26-5389 docket record.</li>
+        <li><strong>3. Congressional Oversight &amp; Immediate Enforcement Memorandum (V2.4 Integrated Core Edition):</strong> Sections V&ndash;IX integrated directly into core body as Sections II-B through II-E; details Article I countermeasures against EO 14438, withheld FBI file 50D-NY-3027571 holdings, and Sergeant-at-Arms / U.S. Marshals custodial protection.</li>
+        <li><strong>4. Vector 4 &mdash; Model Referrals &amp; Impeachment: Model Criminal Referrals, Impeachment &amp; Subpoena Resolutions (Integrated Core Edition):</strong> Sections V&ndash;VIII integrated directly into Instruments I&ndash;III and Evidentiary Schedule A; anchors 18 U.S.C. &sect;&sect; 1001, 1621, 1505, 2 U.S.C. &sect;&sect; 192 &amp; 194, and mandatory 28 C.F.R. &sect; 600.1 Special Counsel recusal trigger.</li>
+        <li><strong>5. Congressional Subpoena Duces Tecum &amp; Custodial Protection Protocol (V2.4 Integrated Core Edition):</strong> Section III EFTA II Addendum integrated directly into Instruments A &amp; B; covers DOJ, FBI HQ/WFO/NYFO/RIDS, federal e-discovery cloud contractors, and third-party estate/device custodians with 72-hour offline SHA-256 hash manifest return.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="https://www.govinfo.gov/content/pkg/COMPS-18284/pdf/COMPS-18284.pdf" target="_blank" rel="noopener">EFTA Statute (Pub. L. 119-38 PDF)</a>
+        <a class="btn btn-sec" href="https://www.pacermonitor.com/public/case/64339399/PHANG_v_BLANCHE" target="_blank" rel="noopener">Phang v. Blanche Live Docket (1:26-cv-01417)</a>
+        <a class="btn btn-sec" href="https://media.cadc.uscourts.gov/orders/docs/2026/10/26-5299LDSN2.pdf" target="_blank" rel="noopener">D.C. Cir. Stay Denial Order (Oct. 28, 2026 PDF)</a>
+        <a class="btn btn-sec" href="https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/" target="_blank" rel="noopener">Executive Order 14438 (Official Text)</a>
+        <a class="btn btn-sec" href="https://www.ecfr.gov/current/title-28/chapter-VI/part-600/section-600.1" target="_blank" rel="noopener">28 C.F.R. &sect; 600.1 Special Counsel Rule</a>
+      </div>
+    </section>
+
+    <article class="card">
+      <div>
+        <span class="tag tag-audit">New Primary-Source Audit</span>
+        <span class="tag tag-new">Added Dec. 6, 2026</span>
+      </div>
+      <h3>Epstein Circle Deaths Audit &amp; Primary Source Timeline (2019&ndash;2026)</h3>
+      <p>Full primary-source verification and chronological timeline auditing viral claims regarding Jeffrey Epstein (2019), Jean-Luc Brunel (2022), Carolyn Andriano (2023), Virginia Giuffre (2025), and Daniel Siad (2026), with direct links to DOJ OIG Report 23-085, Congressional transcripts, and third-party Epstein document repositories.</p>
+      <div class="btn-row">
+        <a class="btn" href="./deaths-audit.html">Open Full Deaths Audit &amp; Timeline Page &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  
+<footer>
+  <p><strong>Non-Practicing Research &amp; Governance Notice:</strong> Compiled independently by C. Turner | The Wabasha Group LLC | Policy &amp; Legislative Advisors. Strictly primary-source public-records research and statutory auditing; not legal advice, legal representation, or an official court or congressional filing.</p>
+  <p>EPSTEIN EVIDENCE, OVERSIGHT AND ENFORCEMENT &bull; Version 4.0 Additive Release (December 5&ndash;6, 2026) &bull; Direct Public Primary-Source Links Only</p>
+</footer>
+
+
+<section class="dec-10-11-sync" style="max-width:1120px;margin:18px auto;padding:16px 20px;background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">
+  <div style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1d4ed8;margin-bottom:6px;">December 10–11, 2026 Primary-Source Sync</div>
+  <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#1e293b;">
+    <li><strong>Dec. 10, 2026 — <em>Phang v. Blanche</em> (1:26-cv-01417-EGS, ECF No. 73):</strong> DOJ status report supported by CIO Shantrell Collier's declaration disclosing <strong>5,724 responsive foreign-language records</strong> with <strong>no publication date</strong>; DOJ requested a next status report date of <strong>January 11, 2027</strong>.</li>
+    <li><strong>Dec. 11, 2026 — DOJ Epstein Library Update:</strong> Official DOJ portal updated across <strong>Data Sets 1–12</strong> (including recovered <a href="https://www.justice.gov/epstein/files/DataSet%2012/EFTA02730486.pdf" target="_blank" rel="noopener noreferrer">EFTA02730486</a>) and <strong>FBI Investigative Holdings Parts 01–16</strong> (<a href="https://www.justice.gov/epstein/doj-disclosures/data-set-12-files" target="_blank" rel="noopener noreferrer">DOJ Epstein Library — Data Set 12</a>).</li>
+  </ul>
+</section>
+
+<div class="cat1-watermark" style="max-width:1120px;margin:18px auto 24px;padding:12px 16px;text-align:center;font-size:12.5px;color:#475569;border-top:1px solid #cbd5e1;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;"><strong>© 2026 C. Turner | The Wabasha Group LLC | Independent Policy &amp; Legislative Advisors</strong> • Independent Policy Research Only (Non-Practicing; Not Legal Advice)</div>
+
+    <section style="margin-top:20px;padding:14px 18px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+      <h3>Dec. 13–16, 2026 Deep Research Audit &amp; Docket Sync</h3>
+      <ul>
+        <li><strong>Undisclosed Evidence Audit Plan (12 Locations / 42 Items):</strong> <a href="docs/Undisclosed_Epstein_Evidence_Audit_Plan_V4.0_CLEAN.html">HTML</a> | <a href="viewer.html?src=pdfs/Undisclosed_Epstein_Evidence_Audit_Plan_V4.0.pdf&title=Undisclosed%20Epstein%20Evidence%20Audit%20Plan%20(V4.0)">PDF</a></li>
+        <li><strong>Docket Sync:</strong> Added <em>Phang v. Blanche</em> D.C. Cir. No. <code>26-5418</code> (Dec. 7) and Dec. 10 ECF No. 66 foreign-language status report check. (H.R. 185 <strong>Vetoed Dec. 16, 2026 — Override Pending</strong>; House vote expected Dec. 17, 2026.)</li>
+      </ul>
+    </section>
+    
+
+    <section style="max-width:1100px;margin:18px auto;padding:14px 18px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+      <h3 style="margin:0 0 6px;color:#0f2942;font-size:16px;">Master Agency, Case &amp; Investigation Numbers Audit Timeline (43 Files, 1993–2026)</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;color:#334155;">Includes all 43 tracked files (with <code>93 Civ. 0744 / 94 Cr. 0273</code>, <code>1:96-cv-08307</code>, <code>1:19-cr-00830-AT</code>, and <code>1:26-cv-05327</code>), agency/jurisdiction rollups, and the 30-entry File Number Decoder &amp; OCR Collision Traps.</p>
+      <div>
+        <a href="docs/Epstein_Master_Agency_Case_Numbers_Timeline_V4.0_CLEAN.html" style="display:inline-block;padding:7px 13px;background:#0f2942;color:#fff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;margin-right:8px;">Open Agency Case Numbers Timeline (HTML)</a>
+        <a href="viewer.html?src=pdfs/Epstein_Master_Agency_Case_Numbers_Timeline_V4.0.pdf&title=Epstein%20Master%20Agency%20Case%20Numbers%20Timeline%20(V4.0)" style="display:inline-block;padding:7px 13px;background:#fff;color:#0f2942;border:1px solid #0f2942;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Agency Case Numbers Timeline (PDF)</a>
+      </div>
+    </section>
+    
+
+<section class="ecf73-dec10-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #1d4ed8;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#0f2942;font-size:17px;">Phang v. Blanche (1:26-cv-01417-EGS, D.D.C.) — DOJ Dec. 10, 2026 Status Report (ECF No. 73)</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    <strong>Primary Filing:</strong> <a href="https://www.pacermonitor.com/public/filings/DXVWU55A/PHANG_v_BLANCHE__dcdce-26-01417__0073.0.pdf" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;">DOJ Status Report, ECF No. 73 (Dec. 10, 2026) &#8599;</a>, supported by <strong>CIO Shantrell Collier&rsquo;s declaration</strong>.
+  </p>
+  <ul style="margin:0;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>5,724 Foreign-Language Records:</strong> DOJ reports <strong>5,724 foreign-language Epstein records</strong> marked responsive with <strong>no anticipated publication date</strong>.</li>
+    <li><strong>Appellate Citation:</strong> Cites DOJ&rsquo;s <strong>Dec. 4, 2026 D.C. Circuit brief (No. 26-5299)</strong>.</li>
+    <li><strong>Next Status Report Requested:</strong> DOJ requests until <strong>January 11, 2027</strong> to submit its next status report.</li>
+  </ul>
+</section>
+
+
+<section class="hr185-veto-dec16-2026-update" style="max-width:1120px;margin:20px auto;padding:18px 20px;background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #991b1b;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;line-height:1.5;">
+  <h3 style="margin:0 0 8px;color:#7f1d1d;font-size:17px;">H.R. 185 (Epstein Files Transparency Act II) &mdash; Vetoed Dec. 16, 2026 &mdash; Override Pending</h3>
+  <p style="margin:0 0 8px;font-size:13.5px;color:#1e293b;">
+    President Donald J. Trump formally <strong>vetoed H.R. 185 on December 16, 2026</strong>, shortly before the midnight constitutional deadline, returning the bill to the House of Representatives without his approval (his <strong>third veto</strong> since returning to office in January 2025).
+    Official source: <a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/" target="_blank" rel="noopener noreferrer" style="color:#b91c1c;font-weight:700;">White House Veto Message (Dec. 16, 2026) &#8599;</a>.
+  </p>
+  <ul style="margin:0 0 8px;padding-left:20px;font-size:13px;color:#334155;">
+    <li><strong>Veto Message Summary:</strong> Claims Congress already passed and he signed Pub. L. 119-38 (H.R. 4405), asserts over 3.5 million pages have been released, calls H.R. 185 an &ldquo;unconstitutional, anti-victim, and anti-witness disaster,&rdquo; and states he cannot let the government spend another one or two years on Epstein.</li>
+    <li><strong>Legal Effect:</strong> The veto does <strong>NOT</strong> repeal the original 2025 Epstein Files Transparency Act (<strong>Pub. L. 119-38 / H.R. 4405</strong>), which remains enacted federal law.</li>
+    <li><strong>Override Status:</strong> The House of Representatives is expected to vote on a veto override on <strong>Thursday, December 17, 2026</strong> (bill passed House 419&ndash;4 on Dec. 1 and Senate by unanimous consent on Dec. 2, 2026; two-thirds vote in both chambers required).</li>
+  </ul>
+  <p style="margin:0;font-size:12.5px;color:#475569;">
+    Corroborating coverage: <a href="https://www.washingtonpost.com/politics/2026/12/16/trump-vetoes-epstein-files-disclosure-bill/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">Washington Post (Dec. 16, 2026) &#8599;</a> &bull; <a href="https://www.gpb.org/news/2026/12/17/trump-vetoes-epstein-transparency-bill-lawmakers-look-override" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">GPB News (Dec. 17, 2026) &#8599;</a>
+  </p>
+</section>
+
+</body>
+</html>
